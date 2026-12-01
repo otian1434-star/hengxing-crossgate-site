@@ -24,3 +24,39 @@
 @media(max-width:700px){.atlas-preview-inner{grid-template-columns:1fr}.atlas-preview-list{gap:11px}.atlas-preview-list a{min-height:132px;padding:17px}.atlas-preview-list strong{font-size:1.02rem}.atlas-preview-list small{font-size:.76rem}}
 
 .start-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}.start-actions .guide-home-link{margin-top:0}.guide-home-link.secondary{background:#fff;color:#315fba;border:1px solid #a9bee5;box-shadow:none}
+
+/* 官網下載櫃台：各平台網址由 site-config.js 管理。 */
+.download{background:radial-gradient(circle at 12% 10%,#425383 0,#182c58 47%,#101c3a 100%)}
+.download-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.download-intro h2{font-size:clamp(2.5rem,4.5vw,4.6rem);line-height:1.32}
+.download-intro p:not(.eyebrow){max-width:450px}
+.download-help{display:inline-block;color:#ffe6a7;font-weight:800;border-bottom:1px solid #ffdf8c;padding-bottom:7px}
+.download-panel{padding:27px;background:#fff8e9;color:#273254;border:5px solid #b98a4c;outline:2px solid #efcc86;border-radius:14px;box-shadow:0 18px 0 #0c153496,0 28px 40px #0007}
+.download-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;border-bottom:2px dashed #d9ba83;padding-bottom:14px}
+.download-panel-heading h3{margin:0;font:800 1.3rem 'Noto Serif TC',serif}
+.download-panel-heading span{font-size:.78rem;font-weight:900;color:#8c6c42}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.platform-button{position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:10px;min-height:110px;align-content:center;padding:15px 15px 14px;color:#3b2b39;background:#f7e8c6;border:2px solid #ab8046;border-radius:10px;box-shadow:inset 0 2px #fff9,0 4px #775735;transition:transform .2s,filter .2s}
+.platform-button:not([aria-disabled]):hover{transform:translateY(-3px);filter:brightness(1.06)}
+.platform-button[aria-disabled]{cursor:default;filter:saturate(.68)}
+.platform-icon{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;background:#fdf4df;border:1px solid #d6b57d;border-radius:8px;color:#5d4b64;font-size:1.45rem;font-weight:900}
+.platform-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.platform-copy strong{font-size:1.04rem}.platform-copy small{font-size:.73rem;color:#6b6380}
+.download-status{grid-column:2;align-self:end;margin-top:8px;font-size:.8rem;font-style:normal;font-weight:900;color:#7e674b}
+.platform-button:not([aria-disabled]) .download-status{color:#94521a}
+.download-note{margin:18px 0 0!important;color:#6d654f!important;font-size:.76rem!important;line-height:1.5!important}
+.button-gold{background:#f7dcaa url('./assets/button-parchment.png') center/100% 100% no-repeat;border:0;box-shadow:0 7px 0 #4b2b23,0 13px 22px #081b4270;color:#4a2b3a;text-shadow:0 1px #fff8;padding-inline:35px}
+.button-gold:hover{box-shadow:0 9px 0 #4b2b23,0 15px 25px #081b4270}
+@media(max-width:950px){.download-layout{grid-template-columns:1fr;gap:32px}.download-panel{max-width:650px}}
+@media(max-width:520px){.download-grid{grid-template-columns:1fr}.download-panel{padding:17px}.platform-button{min-height:83px;grid-template-columns:42px 1fr auto;align-items:center}.download-status{grid-column:3;grid-row:1 / span 2;margin-top:0}.platform-icon{grid-row:1 / span 2}.download-intro h2{font-size:2.4rem}}
+.atlas-preview-list a{position:relative;min-height:145px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:15px;align-content:center;background:#fffaf0;border:2px solid #d7bd8c;border-radius:10px;box-shadow:inset 0 2px #fff,0 5px #aa835c40}
+.atlas-preview-list a:hover{box-shadow:inset 0 2px #fff,0 8px #aa835c66}
+.atlas-preview-icon{grid-row:1 / span 2;align-self:center;width:64px;height:64px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 2px #4d351e33)}
+.atlas-preview-list strong{margin:0 0 4px}.atlas-preview-list small{align-self:start}
+.news-empty{background:#fff8ea;border:2px solid #e5c999;border-radius:9px}
+.news-mascot{width:112px;height:112px;object-fit:contain;flex:none}
+.news-empty .text-link{margin-top:16px}
+@media(max-width:700px){.atlas-preview-list a{min-height:110px;grid-template-columns:43px 1fr;gap:0 10px;padding:13px}.atlas-preview-icon{width:43px;height:43px}.news-mascot{width:65px;height:65px;align-self:start}}
+.feature-icon-image{width:50px;height:50px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 2px #46382240)}
+.start-icon{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 2px #4b3b2240)}
+.steps article{border-top-color:#caa46b}

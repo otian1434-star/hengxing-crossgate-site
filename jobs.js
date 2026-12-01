@@ -33,7 +33,12 @@ function render() {
     const section = element('section', 'job-group');
     section.id = `group-${group.id}`;
     const heading = element('div', 'job-group-head');
-    const symbol = element('span', 'job-group-icon', group.icon);
+    const symbol = element('span', 'job-group-icon');
+    const groupArt = {battle:'adventurer-sword.png',magic:'item-potion.gif',pet:'pet-water-mouse.png',gather:'item-wheat.gif',support:'item-potion.gif',craft:'item-sword.gif'};
+    const image = element('img', 'job-group-art');
+    image.src = `./assets/${groupArt[group.id] || 'adventurer-sword.png'}`;
+    image.alt = '';
+    symbol.append(image);
     const text = element('div');
     text.append(element('h3', '', group.name), element('p', '', group.intro));
     heading.append(symbol, text, element('span', 'job-group-count', `${matches.length} 種職業`));

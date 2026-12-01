@@ -45,4 +45,20 @@ document.querySelectorAll('[data-social]').forEach(link => {
     link.querySelector('.social-state').textContent = '前往社群';
   } catch { /* An incomplete URL stays unavailable. */ }
 });
+const downloadLinks = window.HENGXING_DOWNLOADS || {};
+document.querySelectorAll('[data-download]').forEach(link => {
+  const url = downloadLinks[link.dataset.download];
+  if (!url) return;
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (!['https:', 'http:', 'file:'].includes(parsed.protocol)) return;
+    link.href = parsed.href;
+    if (['https:', 'http:'].includes(parsed.protocol)) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    link.removeAttribute('aria-disabled');
+    link.querySelector('.download-status').textContent = '點我下載';
+  } catch { /* An incomplete download address stays unavailable. */ }
+});
 document.getElementById('year').textContent = new Date().getFullYear();
