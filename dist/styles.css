@@ -60,3 +60,12 @@
 .feature-icon-image{width:50px;height:50px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 2px #46382240)}
 .start-icon{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 2px #4b3b2240)}
 .steps article{border-top-color:#caa46b}
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.header-wiki{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border:1px solid #ffffffaa;border-radius:7px;background:#0f29566b;color:#fff;font-weight:800;white-space:nowrap;backdrop-filter:blur(7px)}
+.header-wiki:hover{background:#ffffff30}
+.hero-platforms{margin:22px 0 0;font-size:.82rem;font-weight:800;letter-spacing:.06em;color:#f3e6c9;text-shadow:0 2px 8px #09204b}
+.download-intro h2{font-size:clamp(2.3rem,3.4vw,3.7rem);line-height:1.35}
+.download-intro h2 span{display:block;white-space:nowrap}
+@media(max-width:1000px){.header-actions{gap:7px}.header-wiki{padding:0 10px;font-size:.83rem}}
+@media(max-width:700px){.header{gap:8px;padding:0 12px}.brand{width:96px}.header-actions{margin-left:auto;gap:6px}.header-wiki{min-height:38px;padding:0 8px;font-size:.74rem}.header-cta{margin-left:0;padding:9px 9px;font-size:.74rem}.menu-toggle{width:39px;height:39px}.hero-actions{gap:8px}.hero-actions .button{padding:0 12px;font-size:.78rem}.hero-platforms{font-size:.7rem;margin-top:16px}.download-intro h2{font-size:clamp(2.15rem,8.2vw,3rem)}}
+@media(max-width:360px){.header-wiki{padding:0 5px;font-size:.7rem}.header-cta{padding:8px 6px;font-size:.7rem}.hero-actions .button{padding:0 9px;font-size:.73rem}}
