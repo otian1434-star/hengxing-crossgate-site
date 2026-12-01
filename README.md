@@ -1,10 +1,12 @@
 # 恆星魔力網站
 
-此資料夾是恆星魔力的獨立網站專案。**請編輯最外層的 `index.html`、`styles.css`、`script.js` 和 `assets/`。** 它們都是一般檔案，可用 VS Code 等編輯器開啟。直接雙擊 `index.html` 也能在瀏覽器查看主要版面；若要檢查完整網站行為，建議使用編輯器的本機伺服器功能。
+此資料夾是恆星魔力的獨立網站專案。**請編輯最外層的 `index.html`、`guide.html`、`styles.css`、`guide.css`、`site-config.js`、`script.js` 和 `assets/`。** 它們都是一般檔案，可用 VS Code 等編輯器開啟。直接雙擊 `index.html` 也能在瀏覽器查看主要版面；若要檢查完整網站行為，建議使用編輯器的本機伺服器功能。
 
 修改完成後，在此資料夾執行 `npm run build`，便會將檔案同步到 `dist/`。`dist/` 是網站部署用的副本，平時不必直接修改。最初提供的圖片保存在 `圖片素材/`，網站使用的圖片在 `assets/`。
 
 本機檔案不依賴登入哪個 ChatGPT 帳號；切換帳號後，仍可在同一個資料夾繼續編輯。
+
+`guide.html` 是新朋友與回鍋玩家的新手導覽。`site-config.js` 集中管理 LINE 官方帳號、LINE 社群與 Discord 網址；網址留空時，首頁會顯示「連結即將公布」。頁尾的私服123 GIF 副本保存在本站的 `assets/`，與其他專案分開。
 
 目前為網站展示稿，未提供正式下載、註冊、社群網址或遊戲營運設定；相關入口待確認後再上線。
 
@@ -13,5 +15,6 @@
 - [魔力寶貝台灣官網](https://cg.softstar.com.tw/)：清楚提供下載、帳號與公告入口。
 - [魔力寶貝：新世界](https://crossgate.movergames.com/index.html)：主視覺、特色介紹、公告和新手攻略。
 - [魔力寶貝・起源](https://www.cgorig.com/?lang=zh-Hant)：版本說明、下載、消息與攻略的導覽結構。
+- [大宇《魔力寶貝》新手啟程](https://cg.softstar.com.tw/Guide/introduce.html)：新手導覽中法蘭城、職業、回合戰鬥、名片與採集生產等經典玩法的參考。
 
 本站使用此資料夾中既有的恆星魔力圖片製作版面，沒有複製上述網站的圖片或程式碼。

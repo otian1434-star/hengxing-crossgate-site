@@ -25,9 +25,24 @@ function showSlide(index) {
   });
 }
 function startSlides() {
+  if (!slides.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   timer = setInterval(() => showSlide((current + 1) % slides.length), 6500);
 }
 dots.forEach((dot, i) => dot.addEventListener('click', () => { clearInterval(timer); showSlide(i); startSlides(); }));
 startSlides();
+const socialLinks = window.HENGXING_LINKS || {};
+document.querySelectorAll('[data-social]').forEach(link => {
+  const url = socialLinks[link.dataset.social];
+  if (!url) return;
+  try {
+    const parsed = new URL(url);
+    if (!['https:', 'http:'].includes(parsed.protocol)) return;
+    link.href = parsed.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.removeAttribute('aria-disabled');
+    link.querySelector('.social-state').textContent = '前往社群';
+  } catch { /* An incomplete URL stays unavailable. */ }
+});
 document.getElementById('year').textContent = new Date().getFullYear();
