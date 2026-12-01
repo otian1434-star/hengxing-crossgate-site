@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142b5b">
+  <meta name="description" content="恆星魔力全職業介紹：依經典魔力寶貝官方職業分類，探索戰鬥、法術、寵物、採集、後勤與裝備製造職業。">
+  <title>全職業介紹｜恆星魔力</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./jobs.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="header jobs-header"><a class="brand" href="./index.html" aria-label="恆星魔力，回到首頁"><img src="./assets/logo.png" alt="恆星魔力"></a><button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主要導覽"><a href="./index.html">首頁</a><a href="./guide.html">新手導覽</a><a href="./atlas.html">冒險手冊</a><a href="#directory" aria-current="page">全職業介紹</a><a href="./index.html#community">玩家社群</a></nav><a class="header-cta" href="#directory">探索職業 <span aria-hidden="true">✦</span></a></header>
+  <main id="main">
+    <section class="jobs-hero"><div class="jobs-hero-art"></div><div class="jobs-hero-shade"></div><div class="wrap jobs-hero-inner"><p class="eyebrow light">FIND YOUR PLACE IN THE PARTY</p><h1>這次冒險，<br><em>你想成為誰？</em></h1><p>從前線戰鬥到後勤製作，每一種職業都有自己的故事。先看見喜歡的玩法，再慢慢找出最適合你的路。</p><a class="button button-gold" href="#directory">探索全職業</a></div></section>
+    <section class="jobs-intro"><div class="wrap jobs-intro-grid"><div><p class="eyebrow">MANY PATHS, ONE WORLD</p><h2>冒險從不只<br>有一種答案。</h2></div><p>經典《魔力寶貝》把戰鬥、寵物、生產與玩家交易串在一起。前線需要補給，工匠需要素材，而每個人都能用自己的方式參與這個世界。</p></div></section>
+    <section class="jobs-directory" id="directory"><div class="wrap"><div class="jobs-heading"><div><p class="eyebrow">CLASS DIRECTORY</p><h2>全職業一覽</h2><p>依大宇《魔力寶貝》新手啟程頁面的六大類別整理，共 <strong id="job-total">43</strong> 種職業。</p></div><label class="job-search"><span>搜尋職業或玩法</span><input id="job-search" type="search" placeholder="例如：弓箭手、封印、料理" autocomplete="off"></label></div>
+      <div class="job-filters" role="group" aria-label="篩選職業類型"><button type="button" data-filter="all" aria-pressed="true">全部職業</button><button type="button" data-filter="battle" aria-pressed="false">戰士戰鬥系</button><button type="button" data-filter="magic" aria-pressed="false">法術戰鬥系</button><button type="button" data-filter="pet" aria-pressed="false">寵物系</button><button type="button" data-filter="gather" aria-pressed="false">原料採集系</button><button type="button" data-filter="support" aria-pressed="false">後援醫護系</button><button type="button" data-filter="craft" aria-pressed="false">裝備製造系</button></div>
+      <p class="job-result" id="job-result" role="status" aria-live="polite"></p>
+      <div id="job-groups"></div>
+      <div class="job-empty" id="job-empty" hidden><span>✧</span><h3>沒有找到符合的職業</h3><p>換一個名稱、技能或類別再試試。</p><button type="button" id="job-reset">清除搜尋</button></div>
+    </div></section>
+    <section class="jobs-next"><div class="wrap jobs-next-inner"><div><p class="eyebrow light">YOUR STORY STARTS HERE</p><h2>選好了方向，<br>就去認識這個世界。</h2><p>看看第一次出發該準備什麼，也別忘了為旅途帶上需要的道具與裝備。</p></div><div><a class="button button-gold" href="./guide.html">閱讀新手導覽</a><a class="button button-outline" href="./atlas.html">查看冒險手冊</a></div></div></section>
+    <section class="jobs-sources"><div class="wrap"><strong>資料來源與版本說明</strong><p>職業名稱與分類參考大宇《魔力寶貝》新手教學；玩法介紹參考其技能頁，並重新撰寫。這份頁面是經典職業導覽，恆星魔力的實際職業開放範圍、技能上限、就職任務與裝備限制，以遊戲內及後續公告為準。</p><a href="https://cg.softstar.com.tw/Guide/introduce.html" target="_blank" rel="noopener noreferrer">大宇官方｜職業分類</a><a href="https://cg.softstar.com.tw/Information/skill.html" target="_blank" rel="noopener noreferrer">大宇官方｜技能介紹</a><a href="https://cg.softstar.com.tw/Guide/jobs.htm" target="_blank" rel="noopener noreferrer">大宇官方｜職業任務</a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="./index.html"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="./index.html#community">玩家社群</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>職業細節以恆星魔力實際遊戲內容為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
+  <script src="./script.js" defer></script><script src="./jobs-data.js" defer></script><script src="./jobs.js" defer></script>
+</body>
+</html>

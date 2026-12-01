@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 mkdirSync(output, { recursive: true });
 
-for (const file of ['index.html', 'guide.html', 'atlas.html', 'styles.css', 'guide.css', 'atlas.css', 'site-config.js', 'script.js']) {
+for (const file of ['index.html', 'guide.html', 'atlas.html', 'jobs.html', 'styles.css', 'guide.css', 'atlas.css', 'jobs.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs.js']) {
   copyFileSync(path.join(root, file), path.join(output, file));
 }
 mkdirSync(path.join(output, 'assets'), { recursive: true });
