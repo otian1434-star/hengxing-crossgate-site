@@ -34,9 +34,9 @@ function render() {
     section.id = `group-${group.id}`;
     const heading = element('div', 'job-group-head');
     const symbol = element('span', 'job-group-icon');
-    const groupArt = {battle:'adventurer-sword.png',magic:'item-potion.gif',pet:'pet-water-mouse.png',gather:'item-wheat.gif',support:'item-potion.gif',craft:'item-sword.gif'};
+    const groupArt = {battle:'item-extra-bow.gif',magic:'item-extra-stone.gif',pet:'item-pet-card.gif',gather:'item-extra-egg.gif',support:'item-extra-bandage.gif',craft:'item-copper-bar.gif'};
     const image = element('img', 'job-group-art');
-    image.src = `./assets/${groupArt[group.id] || 'adventurer-sword.png'}`;
+    image.src = `./assets/${groupArt[group.id]}`;
     image.alt = '';
     symbol.append(image);
     const text = element('div');

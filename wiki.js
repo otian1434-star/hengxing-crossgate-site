@@ -13,12 +13,13 @@ const icon = (file, alt) => {
   image.loading = 'lazy';
   return image;
 };
-const recipeIcons = {'麵包':'item-bread.gif','法國麵包':'item-french-bread.gif','生命力回復藥（100）':'item-potion.gif','生命力回復藥（150）':'item-potion.gif','長劍':'item-sword.gif','硬皮頭盔':'item-helmet.gif'};
-const materialIcons = {'銅':'item-copper-bar.gif','印度輕木':'item-lightwood.gif','蘋果薄荷':'item-herb-apple.gif','檸檬草':'item-herb-lemon.gif','小麥粉':'item-wheat.gif','牛奶':'item-milk.gif','鹽':'item-salt.gif'};
+const recipeIcons = {'麵包':'item-recipe-bread.gif','法國麵包':'item-recipe-french-bread.gif','生命力回復藥（100）':'item-recipe-potion-100.gif','生命力回復藥（150）':'item-recipe-potion-150-herb.gif','長劍':'item-recipe-sword.gif','硬皮頭盔':'item-recipe-helmet.gif'};
+const materialIcons = {'銅':'item-atlas-ore.gif','鐵':'item-iron.gif','銀':'item-silver.gif','孟宗竹':'item-bamboo.gif','印度輕木':'item-lightwood.gif','蘋果薄荷':'item-herb-apple.gif','檸檬草':'item-herb-lemon.gif','鹿皮':'item-deer-hide.gif','蕃茄':'item-tomato.gif','小麥粉':'item-wheat.gif','牛奶':'item-milk.gif','鹽':'item-salt.gif','麻布':'item-hemp-cloth.gif'};
+const dropIcons = {'魔石':'item-magic-stone.gif','綠頭盔':'item-green-helmet.gif','紅頭盔':'item-red-helmet.gif','怪物圖鑑卡':'item-goblin-card.gif','艾裡克的大劍／樹苗':'item-eric-sword.gif','神聖油':'item-holy-oil.gif'};
 
 for (const item of wiki.recipes) {
   const card = make('article', 'wiki-entry wiki-recipe');
-  if (recipeIcons[item.name]) card.append(icon(recipeIcons[item.name], `${item.name}的原版道具圖示`));
+  if (recipeIcons[item.name]) card.append(icon(recipeIcons[item.name], item.name === '生命力回復藥（150）' ? '藥草材料圖示' : `${item.name}的原版道具圖示`));
   card.append(make('span', 'wiki-tag', item.type), make('h3', '', item.name), make('p', 'wiki-material-line', `所需材料｜${item.materials}`), make('p', '', item.result), make('p', 'wiki-detail', item.note), make('small', '', `資料：${sourceName(item.source)}`));
   document.getElementById('wiki-recipes').append(card);
 }
@@ -32,11 +33,28 @@ for (const item of wiki.materials) {
 }
 for (const item of wiki.drops) {
   const card = make('article', 'wiki-entry wiki-drop');
-  if (item.target.includes('哥布林')) card.append(icon('monster-goblin.png', '哥布林原型小怪物'));
-  else if (item.name === '怪物圖鑑卡') card.append(icon('pet-water-mouse.png', '水藍鼠原型小怪物'));
+  if (dropIcons[item.name]) card.append(icon(dropIcons[item.name], `${item.name}的遊戲道具圖示`));
   card.append(make('span', 'wiki-tag', `目標｜${item.target}`), make('h3', '', item.name), make('p', '', `原版地點｜${item.where}`), make('p', 'wiki-detail', item.use), make('small', '', `資料：${sourceName(item.source)}`));
   document.getElementById('wiki-drops').append(card);
 }
+function renderGear(items, target, kind) {
+  const container = document.getElementById(target);
+  for (const item of items) {
+    const card = make('article', 'wiki-entry wiki-gear-card');
+    card.append(icon(item.icon, `${item.example || item.name}的遊戲道具圖示`));
+    card.append(make('span', 'wiki-tag', kind === 'weapon' ? `${item.skill} · ${item.hands}` : kind === 'equipment' ? `${item.slot} · ${item.skill}` : item.grade));
+    card.append(make('h3', '', item.name));
+    if (item.example) card.append(make('p', 'wiki-gear-example', `原版實例｜${item.example}`));
+    card.append(make('p', 'wiki-material-line', `材料｜${item.materials}`));
+    card.append(make('p', 'wiki-gear-effect', `原版效果｜${item.effect}`));
+    card.append(make('p', 'wiki-detail', item.guide));
+    card.append(make('small', '', `資料：${sourceName(item.source)}`));
+    container.append(card);
+  }
+}
+renderGear(wiki.weapons, 'wiki-weapons', 'weapon');
+renderGear(wiki.equipment, 'wiki-equipment', 'equipment');
+renderGear(wiki.accessories, 'wiki-accessories', 'accessory');
 for (const item of wiki.leveling) {
   const card = make('article', 'wiki-entry wiki-level');
   const head = make('div', 'wiki-level-head');

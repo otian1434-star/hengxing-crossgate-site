@@ -8,7 +8,7 @@
 
 `guide.html` 是新朋友與回鍋玩家的新手導覽。`site-config.js` 集中管理 LINE 官方帳號、LINE 社群、Discord，以及 Windows、macOS、Android、iOS 的下載網址。網址留空時按鈕會顯示「即將開放」；填入網址後顯示「點我下載」。頁尾的私服123 GIF 副本保存在本站的 `assets/`，與其他專案分開。
 
-`atlas.html` 是遊戲百科，提供站內搜尋、經典配方、材料採集地點、武器、防具、掉落、1～80 級練功方向與常見問題。條目在 `wiki-data.js`，畫面邏輯在 `wiki.js`。原版資料和玩家心得只作經典版參考；恆星魔力實際數值、開放地圖與掉落條件仍須在遊戲內核對。
+`atlas.html` 是遊戲百科，提供站內搜尋、製作步驟與經典配方、材料採集地點、七種武器、八種裝備、獨立飾品介紹、掉落、1～80 級練功方向與常見問題。條目在 `wiki-data.js`，畫面邏輯在 `wiki.js`。原版資料和玩家心得只作經典版參考；恆星魔力實際數值、開放地圖與掉落條件仍須在遊戲內核對。
 
 `jobs.html` 是全職業介紹，提供六類篩選、關鍵字搜尋，以及 43 個職業的站內就職、升階流程。`jobs-data.js` 管職業清單與簡介；`jobs-guides.js` 管各職業就職步驟；`jobs-ranks.js` 管共通晉階任務與職業提醒。修改這三個檔即可更新攻略。職業清單依大宇官網的新手啟程頁整理，恆星魔力實際開放範圍與條件請依遊戲設定調整。
 
@@ -16,7 +16,7 @@
 
 ## 圖片來源
 
-`assets/` 中的原版小道具 GIF 取自[蔚藍幻境製作資料](https://cg.skyey.tw/made/03/17.htm)，對應料理、藥水、劍、斧、槍、弓、杖、投具、小刀、頭盔及材料頁；僅用於辨認遊戲道具。百科新增的封印卡、水晶、戒指小圖分別取自[御劍軒封印卡](https://atlantis.cgsword.com/item/!封印卡（特殊系）)、[完美水晶](https://atlantis.cgsword.com/item/!完美水晶)與[死者的戒指](https://atlantis.cgsword.com/item/!死者的戒指)道具頁；戒指僅作「待鑑定物品」的外觀示例。`圖片素材/網路參考/` 保存了[魔力百科角色圖](https://molibaike.cn/index/role.html)、[巴哈姆特角色一覽](https://forum.gamer.com.tw/C.php?bsn=71753&snA=436)、[新浪網原版哥布林圖鑑](https://games.sina.com.cn/zhqu/cross/cwtj/cwtj10_7.shtml)及水藍鼠參考圖。`adventurer-sword.png`、`monster-goblin.png`、`pet-water-mouse.png` 是依上述造型參考另外繪製的透明背景網站素材。
+`assets/` 中的原版小道具 GIF 取自[蔚藍幻境製作資料](https://cg.skyey.tw/made/03/17.htm)、[御劍軒道具庫](https://atlantis.cgsword.com/item.php)與[樹精長老任務道具圖](https://cg.skyey.tw/errand/maae01.htm)，檔案已存於本站，不依賴外部圖片網址。原版圖片只用來辨認遊戲道具；「未鑑定物品」等分類卡採同類道具作外觀示例。`圖片素材/網路參考/` 保存了[魔力百科角色圖](https://molibaike.cn/index/role.html)、[巴哈姆特角色一覽](https://forum.gamer.com.tw/C.php?bsn=71753&snA=436)、[新浪網原版哥布林圖鑑](https://games.sina.com.cn/zhqu/cross/cwtj/cwtj10_7.shtml)及水藍鼠參考圖。`adventurer-sword.png`、`monster-goblin.png`、`pet-water-mouse.png` 是依上述造型參考另外繪製的透明背景網站素材。首頁、職業頁與百科顯示的 76 張小圖各用不同檔案，並已檢查圖檔內容沒有重複。
 
 ## 設計參考
 
@@ -28,5 +28,7 @@
 - [大宇《魔力寶貝》職業任務](https://cg.softstar.com.tw/Guide/jobs.htm)：各職業就職任務的原版參考。
 - [御劍軒職業總覽](https://cgsword.com/jobs)：職業就職 NPC、路線與階級條件的交叉參考。
 - [蔚藍幻境晉階任務](https://cg.skyey.tw/errand/maae02.htm)：生產系任務的流程參考；其他晉階任務可由該站任務頁查找。
+- [蔚藍幻境生產教學](https://cg.skyey.tw/made/03/21.htm)：製作視窗的實際操作順序。
+- [蔚藍幻境武器、防具、飾品資料](https://cg.skyey.tw/made/03/index.htm)：七種武器、八種裝備與飾品的原版實例、材料與能力；各條目的直接來源也列在遊戲百科頁尾。
 
 本站保留既有的恆星魔力主視覺；百科文字在本站重新撰寫，圖片來源如上。正式公開前請確認所有遊戲美術素材的使用權與最終版本設定。

@@ -9,6 +9,32 @@ window.HENGXING_WIKI = {
     {name:'長劍',type:'鑄劍 R1',materials:'銅條 ×4、印度輕木 ×20',result:'原版單手劍，攻擊約 +12～24',note:'先挖銅礦並壓成銅條，再與木材交給鑄劍工匠。',source:'sword'},
     {name:'硬皮頭盔',type:'製頭盔 R1',materials:'鹿皮 ×20、麻布 ×2',result:'原版頭部防具，防禦約 +6～11',note:'鹿皮由狩獵取得；麻先剪取，再到織布工坊加工。',source:'helmet'}
   ],
+  weapons: [
+    {name:'劍',icon:'item-weapon-sword.gif',skill:'鑄劍',hands:'單手示例',example:'闊劍（R1）',materials:'銅條 ×4、鐵條 ×3、印度輕木 ×20',effect:'攻擊 +18～36',guide:'先確認劍士等職業的裝備上限與技能，再比較攻擊與耐久。單手劍可再檢查盾牌配置。',source:'sword'},
+    {name:'斧',icon:'item-weapon-axe.gif',skill:'造斧',hands:'單手示例',example:'手斧（R1）',materials:'銅條 ×4、印度輕木 ×20',effect:'攻擊 +15～29；防禦 -2、敏捷 -5～-6、必殺 +18',guide:'斧類常用攻擊與必殺換取部分防禦、速度；組隊前看清單件道具的增減值。',source:'axe'},
+    {name:'槍',icon:'item-weapon-spear.gif',skill:'造槍',hands:'單手示例',example:'短矛（R1）',materials:'銅條 ×4、印度輕木 ×20',effect:'攻擊 +10～20；反擊 +6、命中 +3',guide:'槍的原版示例兼顧命中與反擊。選用前核對職業可裝等級與手持欄位。',source:'spear'},
+    {name:'弓',icon:'item-weapon-bow.gif',skill:'造弓',hands:'雙手示例',example:'威力短弓（R1）',materials:'銅條 ×2、印度輕木 ×20、樅 ×20、麻布 ×3、木棉布 ×2',effect:'攻擊 +17～33',guide:'弓是遠距武器；此例佔雙手，準備裝備時先看是否仍能配盾。',source:'bow'},
+    {name:'杖',icon:'item-weapon-staff.gif',skill:'造杖',hands:'單手示例',example:'權杖（R1）',materials:'銅條 ×6、鐵條 ×2、印度輕木 ×20',effect:'攻擊 +5～10；精神 +5、魔攻 +11～12',guide:'施法職業除了攻擊力，更要核對精神、魔攻與可裝備等級。',source:'staff'},
+    {name:'小刀',icon:'item-weapon-knife.gif',skill:'造小刀',hands:'雙手示例',example:'銳刃小刀（R1）',materials:'銅條 ×4、鐵條 ×4、樅 ×20',effect:'攻擊 +14～27；必殺 +3',guide:'小刀走投擲武器路線；此例為雙手，和劍的持法、技能配合須分開看。',source:'knife'},
+    {name:'回力鏢',icon:'item-weapon-boomerang.gif',skill:'造投擲武器',hands:'雙手示例',example:'青銅回力鏢（R1）',materials:'銅條 ×7、印度輕木 ×20、樅 ×20',effect:'攻擊 +18～35',guide:'回力鏢是另一種投具。先核對角色職業與技能，再挑選適合的等級。',source:'boomerang'}
+  ],
+  equipment: [
+    {name:'頭盔',icon:'item-equip-helmet.gif',slot:'頭部',skill:'造頭盔',example:'銅製頭盔（R1）',materials:'銅條 ×3、麻布 ×3',effect:'防禦 +9～17；抗魔 +3～5',guide:'偏向重裝頭部路線；與帽子相比要注意職業裝備限制。',source:'helmet'},
+    {name:'帽子',icon:'item-equip-hat.gif',slot:'頭部',skill:'造帽子',example:'麻布帽（R1）',materials:'鹿皮 ×20、麻布 ×2',effect:'防禦 +4～7；命中 +5',guide:'這個輕裝示例同時提供命中；別只按防禦數字選頭部裝備。',source:'hat'},
+    {name:'鎧甲',icon:'item-equip-armor.gif',slot:'身體',skill:'造鎧甲',example:'軟皮甲（R1）',materials:'銅條 ×3、印度輕木 ×20、鹿皮 ×20',effect:'防禦 +11～21；閃躲 -10、抗魔 +6～8',guide:'鎧甲防禦較高，但此例會降低閃躲；先確認角色能否穿重裝。',source:'armor'},
+    {name:'衣服',icon:'item-equip-clothes.gif',slot:'身體',skill:'製衣服',example:'旅人之服（R1）',materials:'鹿皮 ×20、麻布 ×4、印度輕木 ×10',effect:'防禦 +7～14；閃躲 +5',guide:'想兼顧基礎防禦與閃躲時，可先比較衣服和鎧甲的差異。',source:'clothes'},
+    {name:'長袍',icon:'item-equip-robe.gif',slot:'身體',skill:'造長袍',example:'羽毛袍（R1）',materials:'鹿皮 ×20、麻布 ×4、印度輕木 ×10',effect:'防禦 +4～8；魔力 +40～50',guide:'長袍的這個示例增加魔力，適合先看施法與補給需求。',source:'robe'},
+    {name:'靴子',icon:'item-equip-boots.gif',slot:'足部',skill:'造靴子',example:'軟皮靴（R1）',materials:'鹿皮 ×20、麻布 ×4',effect:'防禦 +5～10；抗魔 +3～5',guide:'重視防禦時可看靴子；仍要與鞋子的敏捷取向比較。',source:'boots'},
+    {name:'鞋子',icon:'item-equip-shoes.gif',slot:'足部',skill:'造鞋子',example:'運動鞋（R1）',materials:'鹿皮 ×20、麻布 ×4',effect:'防禦 +2～3；敏捷 +3～4',guide:'此例以敏捷換取較低防禦；依隊伍位置和先後手需求選擇。',source:'shoes'},
+    {name:'盾牌',icon:'item-equip-shield.gif',slot:'手持',skill:'造盾',example:'小圓盾（R1）',materials:'銅條 ×4、麻布 ×1',effect:'防禦 +6～11；閃躲 -5、抗魔 +10～12',guide:'確認目前武器是否佔雙手，再看盾的防禦、抗魔與閃躲變化。',source:'shield'}
+  ],
+  accessories: [
+    {name:'鹿皮手套',icon:'item-accessory-gloves.gif',grade:'飾品 R1',materials:'鹿皮 ×20、麻 ×20、麻布 ×1',effect:'防傷害一次；耐久 3/3',guide:'低階飾品示例，使用前要看耐久與一次性效果。',source:'accessories'},
+    {name:'薰香包',icon:'item-accessory-sachet.gif',grade:'飾品 R2',materials:'蘋果薄荷 ×10、檸檬草 ×10、麻布 ×1、木棉布 ×1',effect:'精神 -3～+5、魅力 +5',guide:'香草與布料製成的飾品；效果有浮動，製作後再檢查成品。',source:'accessories'},
+    {name:'雪之結晶',icon:'item-accessory-snow.gif',grade:'飾品 R3',materials:'永久冰石 ×10、鹽 ×20、鐵條 ×1',effect:'精神 -3～+8',guide:'飾品也會用到採集與金屬材料；特殊材料先確認來源。',source:'accessories'},
+    {name:'銀折扇',icon:'item-accessory-fan.gif',grade:'飾品 R3',materials:'蝴蝶花 ×10、銀條 ×5、茱萸木 ×20',effect:'閃躲 -1～+6、反擊 -5～+10',guide:'此例的閃躲與反擊都有正負浮動，拿到成品後逐項看數值。',source:'accessories'},
+    {name:'黑魔法之戒',icon:'item-accessory-ring.gif',grade:'飾品 R6',materials:'魔力手環 ×1、純銀條 ×1、金條 ×3、蠶絲 ×2',effect:'魔力 +110～200；耐久 100/100',guide:'進階飾品可能要以前一件飾品再製；先核對材料、稱號與等級。',source:'accessories'}
+  ],
   materials: [
     {name:'銅',method:'挖掘 R1／體驗',where:'國營第 24 號坑道地下 1 樓入口附近',use:'先壓成銅條，供基礎武器與防具製作。',source:'ore'},
     {name:'鐵',method:'挖掘 R2',where:'國營第 24 號坑道地下 4 樓東北側；地下 2 樓可混採',use:'進階金屬裝備原料。',source:'ore'},
@@ -45,10 +71,25 @@ window.HENGXING_WIKI = {
   sources: {
     officialSkill:{title:'大宇《魔力寶貝》角色技能',url:'https://cg.softstar.com.tw/Information/skill.aspx'},
     officialJobs:{title:'大宇《魔力寶貝》職業任務',url:'https://cg.softstar.com.tw/Guide/jobs.htm'},
+    production:{title:'蔚藍幻境｜生產教學',url:'https://cg.skyey.tw/made/03/21.htm'},
+    accessories:{title:'蔚藍幻境｜飾品配方',url:'https://cg.skyey.tw/made/03/19.htm'},
     food:{title:'蔚藍幻境｜料理配方',url:'https://cg.skyey.tw/made/03/17.htm'},
     potion:{title:'蔚藍幻境｜藥水配方',url:'https://cg.skyey.tw/made/03/18.htm'},
     sword:{title:'蔚藍幻境｜劍配方',url:'https://cg.skyey.tw/made/03/01.htm'},
+    axe:{title:'蔚藍幻境｜斧配方',url:'https://cg.skyey.tw/made/03/02.htm'},
+    spear:{title:'蔚藍幻境｜槍配方',url:'https://cg.skyey.tw/made/03/03.htm'},
+    bow:{title:'蔚藍幻境｜弓配方',url:'https://cg.skyey.tw/made/03/04.htm'},
+    staff:{title:'蔚藍幻境｜杖配方',url:'https://cg.skyey.tw/made/03/05.htm'},
+    boomerang:{title:'蔚藍幻境｜投具配方',url:'https://cg.skyey.tw/made/03/06.htm'},
+    knife:{title:'蔚藍幻境｜小刀配方',url:'https://cg.skyey.tw/made/03/07.htm'},
     helmet:{title:'蔚藍幻境｜頭盔配方',url:'https://cg.skyey.tw/made/03/09.htm'},
+    hat:{title:'蔚藍幻境｜帽子配方',url:'https://cg.skyey.tw/made/03/10.htm'},
+    armor:{title:'蔚藍幻境｜鎧甲配方',url:'https://cg.skyey.tw/made/03/11.htm'},
+    clothes:{title:'蔚藍幻境｜衣服配方',url:'https://cg.skyey.tw/made/03/12.htm'},
+    robe:{title:'蔚藍幻境｜長袍配方',url:'https://cg.skyey.tw/made/03/13.htm'},
+    boots:{title:'蔚藍幻境｜靴子配方',url:'https://cg.skyey.tw/made/03/14.htm'},
+    shoes:{title:'蔚藍幻境｜鞋子配方',url:'https://cg.skyey.tw/made/03/15.htm'},
+    shield:{title:'蔚藍幻境｜盾牌配方',url:'https://cg.skyey.tw/made/03/16.htm'},
     ore:{title:'御劍軒｜挖掘資料',url:'https://cgsword.com/Digores.htm'},
     wood:{title:'御劍軒｜伐木資料',url:'https://cgsword.com/Lumbering.htm'},
     hunt:{title:'御劍軒｜狩獵資料',url:'https://cgsword.com/Collection.htm'},
