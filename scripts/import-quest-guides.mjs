@@ -30,10 +30,14 @@ function digest(text) {
   const unquotedItem = raw.match(/(?:買|購買|取得|獲得|換取|交出|交給)([\p{Script=Han}A-Za-z0-9]{2,12})(?=[，。；\s]|$)/u)?.[1];
   if (!items.length && unquotedItem) items.push(unquotedItem);
   const time = raw.match(/清晨|白天|黃昏|夜晚|晚上|早上|現實時間/u)?.[0];
+  const choices = unique([...raw.matchAll(/(?:選|選擇)[「"『]([^」"』]{1,15})[」"』]/g)].map(match => match[1])).slice(0, 3);
+  const battle = raw.match(/(?:擊敗|打倒|戰勝)([\p{Script=Han}A-Za-z0-9·]{2,18})/u)?.[1];
   const parts = [];
   if (time) parts.push(`時段：${time}`);
   if (places.length) parts.push(`地點：${places.join(' → ')}`);
   if (items.length) parts.push(`物品：${items.join('、')}`);
+  if (choices.length) parts.push(`選項：${choices.join('、')}`);
+  if (battle) parts.push(`戰鬥：${battle}`);
   if (!places.length && !items.length) {
     const topic = raw.split(/[，。；：]/)[0].replace(/^\d+[.．、,，]/, '').slice(0, 28);
     if (topic) parts.push(`線索：${topic}`);

@@ -17,7 +17,7 @@ GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、Jav
 
 `database.html` 是玩家用的「法蘭資料室」。可用關鍵字、主分類與細分類搜尋目前整理的 **2,236 筆**經典資料：463 筆製作配方、156 種製作材料、160 筆採集資訊、129 項人物技能、874 筆寵物、332 項任務索引、65 張地圖，以及原有的 43 種職業、6 筆掉落線索和 8 段練功建議。點擊條目會在本站顯示材料數量、能力、採集點、技能學習地點、寵物屬性及出沒地點、任務條件與獎賞或地圖圖片。任務詳情可連到 `quests.html` 任務手冊；就職任務可連到職業流程頁。
 
-`quests.html` 是獨立的任務手冊，整理 332 筆可逐筆查證的經典任務，支援名稱、地點、道具、獎賞搜尋與地區、玩法篩選。`data/quest-guides.json` 記錄各任務的必要等級、職業限制、可否重複，以及從來源詳頁萃取的地點、道具、操作關鍵點；它是路線摘要，不是完整的對話與支線攻略。原始攻略連結保留在每筆詳情中。`node scripts/import-quest-guides.mjs` 可重新整理路線資料，`npm run build` 會生成 `quests-data.js` 並同步至 `dist/`。
+`quests.html` 是獨立的任務手冊，整理 332 筆可逐筆查證的經典任務，支援名稱、地點、道具、獎賞搜尋與地區、玩法篩選。`data/quest-guides.json` 記錄各任務的必要等級、職業限制、可否重複，以及從來源詳頁萃取的地點、道具、選項與操作關鍵點；它是路線摘要。玩家頁面只提供站內任務內容與站內連結，不導向其他攻略網站。`node scripts/import-quest-guides.mjs` 可重新整理路線資料，`npm run build` 會生成 `quests-data.js` 並同步至 `dist/`。
 
 `data/classic.json`、`data/gathering.json`、`data/pets.json`、`data/quests.json`、`data/maps.json` 是結構化資料。`scripts/import-classic-*.mjs` 可從列明的來源重新整理經典資料；`npm run build` 將它們合成 `database-data.js`，再同步到 `dist/`。資料庫道具、寵物及地圖圖片都在本站 `assets/database/`，不依賴遠端圖片載入。**經典資料集不是恆星服資料庫的匯出；實際開放、數值、捕捉與掉落仍須以遊戲內資料校正。**
 

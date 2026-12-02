@@ -5,7 +5,6 @@ const make = (tag, className, value) => {
   if (value != null) node.textContent = value;
   return node;
 };
-const sourceName = key => wiki.sources[key]?.title || '原版資料';
 const icon = (file, alt) => {
   const image = make('img', 'wiki-item-icon');
   image.src = `./assets/${file}`;
@@ -20,7 +19,7 @@ const dropIcons = {'魔石':'item-magic-stone.gif','綠頭盔':'item-green-helme
 for (const item of wiki.recipes) {
   const card = make('article', 'wiki-entry wiki-recipe');
   if (recipeIcons[item.name]) card.append(icon(recipeIcons[item.name], item.name === '生命力回復藥（150）' ? '藥草材料圖示' : `${item.name}的原版道具圖示`));
-  card.append(make('span', 'wiki-tag', item.type), make('h3', '', item.name), make('p', 'wiki-material-line', `所需材料｜${item.materials}`), make('p', '', item.result), make('p', 'wiki-detail', item.note), make('small', '', `資料：${sourceName(item.source)}`));
+  card.append(make('span', 'wiki-tag', item.type), make('h3', '', item.name), make('p', 'wiki-material-line', `所需材料｜${item.materials}`), make('p', '', item.result), make('p', 'wiki-detail', item.note));
   document.getElementById('wiki-recipes').append(card);
 }
 for (const item of wiki.materials) {
@@ -34,7 +33,7 @@ for (const item of wiki.materials) {
 for (const item of wiki.drops) {
   const card = make('article', 'wiki-entry wiki-drop');
   if (dropIcons[item.name]) card.append(icon(dropIcons[item.name], `${item.name}的遊戲道具圖示`));
-  card.append(make('span', 'wiki-tag', `目標｜${item.target}`), make('h3', '', item.name), make('p', '', `原版地點｜${item.where}`), make('p', 'wiki-detail', item.use), make('small', '', `資料：${sourceName(item.source)}`));
+  card.append(make('span', 'wiki-tag', `目標｜${item.target}`), make('h3', '', item.name), make('p', '', `原版地點｜${item.where}`), make('p', 'wiki-detail', item.use));
   document.getElementById('wiki-drops').append(card);
 }
 function renderGear(items, target, kind) {
@@ -48,7 +47,6 @@ function renderGear(items, target, kind) {
     card.append(make('p', 'wiki-material-line', `材料｜${item.materials}`));
     card.append(make('p', 'wiki-gear-effect', `原版效果｜${item.effect}`));
     card.append(make('p', 'wiki-detail', item.guide));
-    card.append(make('small', '', `資料：${sourceName(item.source)}`));
     container.append(card);
   }
 }
@@ -59,15 +57,8 @@ for (const item of wiki.leveling) {
   const card = make('article', 'wiki-entry wiki-level');
   const head = make('div', 'wiki-level-head');
   head.append(make('span', '', item.range), make('h3', '', item.place));
-  card.append(head, make('p', '', item.plan), make('p', 'wiki-tip', `玩家提醒｜${item.tip}`), make('small', '', `資料：${sourceName(item.source)}`));
+  card.append(head, make('p', '', item.plan), make('p', 'wiki-tip', `玩家提醒｜${item.tip}`));
   document.getElementById('wiki-leveling').append(card);
-}
-for (const source of Object.values(wiki.sources)) {
-  const link = make('a', '', source.title);
-  link.href = source.url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  document.getElementById('wiki-sources').append(link);
 }
 const query = document.getElementById('wiki-query');
 const result = document.getElementById('wiki-result');

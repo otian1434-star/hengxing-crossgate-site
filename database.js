@@ -139,18 +139,6 @@
     block.append(create('h3', '', title));
     return block;
   }
-  function sourceLink(item) {
-    if (item.category === '職業') return;
-    const foot = create('div', 'db-detail-source');
-    foot.append(create('span', '', '經典版資料來源：'));
-    const wikiSource = window.HENGXING_WIKI?.sources?.[item.record.source];
-    const link = create('a', '', item.category === '寵物' ? '御劍軒寵物圖鑑' : wikiSource?.title || '蔚藍幻境資料頁');
-    link.href = wikiSource?.url || (item.category === '材料' ? 'https://cg.skyey.tw/made/03/index.htm' : item.record.source);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    foot.append(link);
-    dialogContent.append(foot);
-  }
   function makeLookupButton(label, keyword, category) {
     const button = create('button', 'db-related', label);
     button.type = 'button';
@@ -228,7 +216,6 @@
         dialogContent.append(mapImage);
       }
     }
-    sourceLink(item);
     dialog.showModal();
     dialog.scrollTop = 0;
   }

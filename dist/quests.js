@@ -93,10 +93,10 @@
     detail.append(fields);
     const route = node('section', 'quest-route');
     route.append(node('h3', '', '路線關鍵點'));
-    route.append(node('p', 'quest-route-note', `依原始攻略的 ${entry.guide.sourceStepCount} 個段落整理地點、道具與操作；對話選項、戰鬥細節及支線請查看原始攻略。`));
+    route.append(node('p', 'quest-route-note', `共 ${entry.guide.sourceStepCount} 個路線段落，依序整理地點、道具與操作。遇到不同分支或版本差異時，請以遊戲內資訊為準。`));
     const list = node('ol', 'quest-route-list');
     entry.guide.route.slice(0, 10).forEach(point => list.append(node('li', '', point)));
-    if (!entry.guide.route.length) list.append(node('li', '', '這筆任務的路線仍待整理，請先查閱原始攻略。'));
+    if (!entry.guide.route.length) list.append(node('li', '', '這筆任務的路線仍待整理，請以遊戲內引導為準。'));
     route.append(list);
     if (entry.guide.route.length > 10) {
       const extra = node('details', 'quest-route-extra');
@@ -113,14 +113,6 @@
       job.href = `./jobs.html#job-${encodeURIComponent(entry.name.slice(0, -2))}`;
       detail.append(job);
     }
-    const source = node('p', 'quest-source');
-    source.append('經典版資料：');
-    const link = node('a', '', '查看蔚藍幻境原始攻略 ↗');
-    link.href = entry.source;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    source.append(link);
-    detail.append(source);
     if (setHash) {
       try { history.replaceState(null, '', `#${entry.id}`); }
       catch { location.hash = entry.id; }
