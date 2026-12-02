@@ -29,6 +29,8 @@ for (const entry of gathering) {
   addAcquisition(entry.name, { type: '採集', method: entry.method, rank: entry.rank, location: entry.location, recommended: entry.recommended, note: entry.extra });
 }
 for (const shop of shops) {
+  const item = get(shop.name);
+  if (!item.image) item.image = shop.image;
   const route = { type: shop.price ? '商店' : '其他線索', method: shop.price ? '購買' : '任務／商店', rank: shop.rank, location: shop.location, price: shop.price };
   addAcquisition(shop.name, route);
 }

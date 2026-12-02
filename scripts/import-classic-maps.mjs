@@ -43,7 +43,17 @@ async function enrich() {
       const target = path.join(imageDir, filename);
       if (!existsSync(target)) {
         const asset = await fetch(new URL(imageUrl, map.source));
-        if (asset.ok && asset.headers.get('content-type')?.includes('image')) writeFileSync(target, Buffer.from(await asset.arrayBuffer()));
+        if (asset.ok && asset.headers.get('content-type')?.includes('image')) {
+          const bytes = Buffer.from(await asset.arrayBuffer());
+          const signature = bytes.subarray(0, 6).toString();
+          const isKnownAd = bytes.length === 95502 && bytes.subarray(1, 4).toString() === 'PNG';
+          const valid = !isKnownAd && (filename.endsWith('.gif') ? ['GIF87a', 'GIF89a'].includes(signature)
+            : filename.endsWith('.png') ? bytes.subarray(1, 4).toString() === 'PNG'
+            : filename.match(/\.jpe?g$/i) ? bytes[0] === 0xff && bytes[1] === 0xd8
+            : filename.endsWith('.bmp') ? bytes.subarray(0, 2).toString() === 'BM' : false);
+          if (valid) writeFileSync(target, bytes);
+          else console.warn(`略過格式不符的地圖圖片：${asset.url}`);
+        }
       }
       if (existsSync(target)) map.image = `assets/database/maps/${filename}`;
     } catch { /* Preserve the index entry when an older map page is unavailable. */ }

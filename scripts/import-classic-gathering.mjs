@@ -39,7 +39,10 @@ for (const [filename, url] of images) {
   const target = path.join(imageDir, filename);
   if (!existsSync(target)) {
     const response = await fetch(url);
-    if (response.ok) writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+    if (!response.ok) throw new Error(`${response.status} ${url}`);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (!['GIF89a', 'GIF87a'].includes(bytes.subarray(0, 6).toString())) throw new Error(`採集圖片格式不符：${url} → ${response.url}`);
+    writeFileSync(target, bytes);
   }
 }
 writeFileSync(path.join(dataDir, 'gathering.json'), JSON.stringify(records));
