@@ -1,5 +1,10 @@
 # 恆星魔力網站
 
+獨立 GitHub 專案：<https://github.com/otian1434-star/hengxing-crossgate-site>
+網站網址：<https://otian1434-star.github.io/hengxing-crossgate-site/>
+
+GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、JavaScript 和 `assets/` 是網站來源；`npm run build` 會另外同步一份到 `dist/`，供本機預覽或其他靜態託管使用。
+
 此資料夾是恆星魔力的獨立網站專案。**請編輯最外層的 `index.html`、`guide.html`、`atlas.html`、`jobs.html`、`database.html`、對應的 CSS 與 JavaScript、`data/`、`site-config.js` 和 `assets/`。** 它們都是一般檔案，可用 VS Code 等編輯器開啟。直接雙擊 `index.html` 或 `database.html` 也能在瀏覽器查看；資料庫不需要網路 API 或登入帳號。
 
 修改完成後，在此資料夾執行 `npm run build`，便會將檔案同步到 `dist/`。`dist/` 是網站部署用的副本，平時不必直接修改。最初提供的圖片保存在 `圖片素材/`，網站使用的圖片在 `assets/`。
