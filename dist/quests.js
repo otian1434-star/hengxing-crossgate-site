@@ -11,6 +11,7 @@
     if (/活動|春節|聖誕|拜年|彩券/.test(text)) return '活動／兌換';
     return '地區／支線';
   };
+  const typeArt = { '職業':'item-sword.gif', '主線／系列':'item-crystal.gif', '寵物':'item-pet-card.gif', '技能':'item-staff.gif', '活動／兌換':'item-atlas-ring.gif', '地區／支線':'item-atlas-crystal.gif' };
   const entries = payload.quests.map(quest => {
     const guide = guides.get(quest.id) || { route: [] };
     return { ...quest, guide, type: typeFor(quest), search: [quest.name, quest.region, quest.requirement, quest.summary, quest.start, quest.reward, ...guide.route].join(' ').toLowerCase() };
@@ -44,6 +45,11 @@
     button.type = 'button';
     const top = node('span', 'quest-card-tags');
     top.append(node('small', '', entry.region), node('small', '', entry.type));
+    const art = node('img', 'quest-card-icon');
+    art.src = `./assets/${typeArt[entry.type]}`;
+    art.alt = '';
+    art.loading = 'lazy';
+    top.append(art);
     button.append(top, node('strong', '', entry.name), node('span', 'quest-card-summary', entry.summary || '查看起點、條件與獎賞'));
     const foot = node('span', 'quest-card-foot');
     foot.append(node('span', '', entry.suggestedLevel && !/^[-—╳]+$/.test(entry.suggestedLevel) ? entry.suggestedLevel : '等級未標示'), node('span', '', '閱讀任務 →'));

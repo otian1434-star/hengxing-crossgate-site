@@ -45,11 +45,15 @@ function render() {
     const grid = element('div', 'job-card-grid');
     for (const [name, focus, intro] of matches) {
       const card = element('article', 'job-card');
+      const cardArt = element('img', 'job-card-art');
+      cardArt.src = `./assets/${groupArt[group.id]}`;
+      cardArt.alt = '';
+      cardArt.loading = 'lazy';
       const open = element('button', 'job-card-open', '閱讀就職與升階攻略');
       open.type = 'button';
       open.setAttribute('aria-label', `查看${name}就職與升階攻略`);
       open.addEventListener('click', () => showGuide(name));
-      card.append(element('span', 'job-card-category', group.name), element('h4', '', name), element('p', '', intro), element('span', 'job-card-focus', `相關玩法｜${focus}`), open);
+      card.append(cardArt, element('span', 'job-card-category', group.name), element('h4', '', name), element('p', '', intro), element('span', 'job-card-focus', `相關玩法｜${focus}`), open);
       grid.append(card);
     }
     section.append(heading, grid);

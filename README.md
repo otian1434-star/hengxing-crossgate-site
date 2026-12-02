@@ -22,6 +22,7 @@ GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、Jav
 `data/classic.json`、`data/gathering.json`、`data/cloth-shops.json`、`data/materials.json`、`data/pets.json`、`data/quests.json`、`data/maps.json` 是結構化資料。`scripts/import-classic-*.mjs` 可從列明的來源重新整理經典資料；`npm run build` 會重建材料索引、合成 `database-data.js`，再同步到 `dist/`。資料庫道具、寵物及地圖圖片都在本站 `assets/database/`，不依賴遠端圖片載入。**經典資料集不是恆星服資料庫的匯出；實際開放、數值、捕捉與掉落仍須以遊戲內資料校正。**
 
 圖片檢查已納入 `npm run build`；也可單獨執行 `npm run check:images`。檢查會核對圖檔格式及資料引用，避免來源站的宣傳橫幅再次被當成 `.gif` 道具或地圖圖片存入。若舊資料已有此類橫幅，可執行 `node scripts/repair-database-images.mjs` 重新取得原圖後再建置。
+技能、任務與職業卡片沒有逐筆的原版圖像時，使用本站既有道具圖作分類示意；個別寵物原版造型未能核實時，顯示明確的通用圖示與提示。這些示意圖不代表該任務或技能的遊戲內物品。
 
 `jobs.html` 是全職業介紹，提供六類篩選、關鍵字搜尋，以及 43 個職業的站內就職、升階流程。`jobs-data.js` 管職業清單與簡介；`jobs-guides.js` 管各職業就職步驟；`jobs-ranks.js` 管共通晉階任務與職業提醒。修改這三個檔即可更新攻略。職業清單依大宇官網的新手啟程頁整理，恆星魔力實際開放範圍與條件請依遊戲設定調整。
 

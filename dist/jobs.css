@@ -6,5 +6,6 @@
 @media(max-width:700px){.job-guide{padding:65px 0}.job-guide-top{display:block}.job-guide-back{display:inline-block;margin-top:8px}.job-guide-switch button{flex:1;padding:12px}.job-guide-heading h3{font-size:1.45rem}.job-steps li{padding:16px;gap:12px}.job-rank-content{padding:18px}.job-rank-stage summary{padding:18px}}
 .job-group-icon{width:68px;height:68px;background:#fff8e9;border:2px solid #d8bd8c;border-radius:8px}
 .job-group-art{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 3px 2px #523c2440)}
+.job-card{position:relative}.job-card-art{position:absolute;right:20px;top:15px;width:48px;height:48px;object-fit:contain;image-rendering:pixelated}.job-card-category{padding-right:52px}
 .job-card{background:#fffdf8;border:2px solid #dfcda9;border-radius:9px;box-shadow:inset 0 2px #fff,0 5px #9173431c}
 

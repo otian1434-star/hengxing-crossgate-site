@@ -9,6 +9,9 @@
   const add = (category, subtype, record, title, image, description, haystack) => {
     items.push({ category, subtype, record, title, image, description, haystack: [title, subtype, description, haystack].join(' ').toLowerCase() });
   };
+  const skillArt = { 戰鬥攻擊:'item-sword.gif', 戰鬥防禦:'item-equip-shield.gif', 戰鬥輔助:'item-potion.gif', 屬性攻擊魔法:'item-crystal.gif', 狀態變化魔法:'item-staff.gif', 戰鬥輔助魔法:'item-staff.gif', 特殊技能:'item-seal-card.gif', 生產製作:'item-axe.gif' };
+  const jobArt = { 戰士戰鬥系:'item-sword.gif', 法術戰鬥系:'item-staff.gif', 寵物系:'item-pet-card.gif', 原料採集系:'item-atlas-ore.gif', 後援醫護系:'item-extra-bandage.gif', 裝備製造系:'item-copper-bar.gif' };
+  const questArt = quest => /就職|轉職|晉階|升階/.test(quest.name) ? 'item-sword.gif' : /寵物|改造|封印|捕捉/.test(quest.name) ? 'item-pet-card.gif' : quest.boss ? 'item-weapon-sword.gif' : quest.maze ? 'item-crystal.gif' : 'item-atlas-crystal.gif';
   source.classic.recipes.forEach(recipe => add(recipe.category, recipe.type, recipe, recipe.name, recipe.image, `R${recipe.rank} · ${recipe.effect || recipe.kind}`, recipe.materials.map(material => material.name).join(' ')));
   source.materials.forEach(material => {
     const routes = material.acquisition;
@@ -18,14 +21,14 @@
     add('材料', subtype, material, material.name, material.image, description, [material.usedBy.join(' '), material.categories.join(' '), ...routes.flatMap(route => Object.values(route).filter(value => typeof value === 'string'))].join(' '));
   });
   source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.recommended || entry.location || '請看詳情'}`, [entry.location, entry.recommended].join(' ')));
-  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.name, '', `${skill.category} · ${skill.job || '一般職業'}`, [skill.learn, skill.description].join(' ')));
-  source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite, `${pet.group} · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
-  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, '', `${quest.region} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
+  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.name, `assets/${skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.job || '一般職業'}`, [skill.learn, skill.description].join(' ')));
+  source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite || 'assets/pet-unknown.svg', `${pet.group} · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
+  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${quest.region} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
   source.maps.forEach(map => add('地圖', map.region, map, map.name, map.image || '', `${map.region} · ${map.summary || '查看地圖與抵達資訊'}`, map.route));
   const dropIcons = { '魔石':'item-magic-stone.gif', '綠頭盔':'item-green-helmet.gif', '紅頭盔':'item-red-helmet.gif', '怪物圖鑑卡':'item-goblin-card.gif', '艾裡克的大劍／樹苗':'item-eric-sword.gif', '神聖油':'item-holy-oil.gif' };
-  (window.HENGXING_WIKI?.drops || []).forEach(drop => add('掉落', drop.target, drop, drop.name, dropIcons[drop.name] ? `assets/${dropIcons[drop.name]}` : '', `${drop.target} · ${drop.where}`, drop.use));
-  (window.HENGXING_WIKI?.leveling || []).forEach(route => add('練功', route.range, route, route.range, '', route.place, [route.plan, route.tip].join(' ')));
-  (window.HENGXING_JOBS || []).forEach(group => group.jobs.forEach(job => add('職業', group.name, { name: job[0], play: job[1], description: job[2], group: group.name }, job[0], '', `${group.name} · ${job[1]}`, job[2])));
+  (window.HENGXING_WIKI?.drops || []).forEach(drop => add('掉落', drop.target, drop, drop.name, `assets/${dropIcons[drop.name] || 'item-atlas-crystal.gif'}`, `${drop.target} · ${drop.where}`, drop.use));
+  (window.HENGXING_WIKI?.leveling || []).forEach(route => add('練功', route.range, route, route.range, 'assets/item-weapon-sword.gif', route.place, [route.plan, route.tip].join(' ')));
+  (window.HENGXING_JOBS || []).forEach(group => group.jobs.forEach(job => add('職業', group.name, { name: job[0], play: job[1], description: job[2], group: group.name }, job[0], `assets/${jobArt[group.name] || 'item-sword.gif'}`, `${group.name} · ${job[1]}`, job[2])));
 
   const create = (tag, className, value) => {
     const node = document.createElement(tag);
@@ -198,7 +201,7 @@
     } else if (item.category === '技能') {
       dialogContent.append(fieldList([['分類', entry.category], ['專屬職業', entry.job], ['技能格數', entry.slots], ['學習價格', entry.cost], ['初級耗魔', entry.firstRankMp], ['學習地點', entry.learn], ['技能作用', entry.description]]));
     } else if (item.category === '寵物') {
-      dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], ['屬性', entry.element], ['最高成長檔', entry.growth], ['圖鑑標記', entry.flags], ['一級出沒地點', entry.location], ['初始技能', entry.startingSkills], ['其他出沒線索', entry.notes]]));
+      dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], ['屬性', entry.element], ['最高成長檔', entry.growth], ['圖鑑標記', entry.flags], ['一級出沒地點', entry.location], ['初始技能', entry.startingSkills], ['其他出沒線索', entry.notes], ['造型圖', entry.sprite ? '' : '原版造型待核實；目前顯示本站通用圖示']]));
       const block = section('成長檔分配');
       block.append(fieldList(Object.entries(entry.stats)));
       dialogContent.append(block);

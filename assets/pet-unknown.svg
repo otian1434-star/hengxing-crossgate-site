@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="造型待查的寵物示意圖">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#e5f2fb" stroke="#8fb2ca" stroke-width="2"/>
+  <path d="M15 20 12 9l12 6M49 20l3-11-12 6" fill="#9ac4d6" stroke="#507e9a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M14 31c0-12 8-20 18-20s18 8 18 20v10c0 9-8 15-18 15s-18-6-18-15Z" fill="#9ac4d6" stroke="#507e9a" stroke-width="2"/>
+  <circle cx="24" cy="31" r="2.5" fill="#234963"/><circle cx="40" cy="31" r="2.5" fill="#234963"/>
+  <path d="M29 39q3 3 6 0" fill="none" stroke="#234963" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="48" cy="49" r="11" fill="#fff4d9" stroke="#c59149" stroke-width="2"/>
+  <text x="48" y="55" text-anchor="middle" font-size="18" font-family="sans-serif" font-weight="700" fill="#8a5b22">?</text>
+</svg>
