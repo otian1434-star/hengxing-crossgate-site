@@ -10,6 +10,7 @@ body{background:#edf3fc;color:var(--db-ink)}
 .db-hero-count{position:absolute;right:0;bottom:66px;display:flex;align-items:baseline;gap:12px;background:#fffdf3ee;color:var(--db-ink);padding:14px 22px;border:3px solid #d5a765;box-shadow:7px 7px 0 #0f244a77}
 .db-hero-count strong{font-family:'Noto Serif TC',serif;font-size:2rem}.db-hero-count span{font-weight:700}
 .db-intro{background:#fff8e9;border-bottom:1px solid var(--db-line)}.db-intro p{padding:20px 0;margin:0;line-height:1.8;color:#4b5870}.db-intro strong{color:#8b5428}
+.db-material-entry{display:inline-block;margin:0 0 20px;color:#245397;font-weight:800;text-decoration:underline;text-underline-offset:4px}.db-acquisition{padding:12px 15px;margin:10px 0;background:#fff5df;border:1px solid #e2cda7;border-radius:6px}.db-acquisition>strong{display:block;color:#6e4b1d}.db-acquisition .db-detail-fields{margin:8px 0 0}
 .db-shell{padding-top:78px;padding-bottom:90px;scroll-margin-top:90px}
 .db-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.db-heading h2{font:800 clamp(2rem,3vw,3rem)/1.25 'Noto Serif TC',serif;margin:8px 0 0}.db-heading>p{max-width:480px;color:var(--db-muted);line-height:1.8}
 .db-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:25px}

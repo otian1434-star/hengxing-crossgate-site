@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => JSON.parse(readFileSync(path.join(root, 'data', name), 'utf8'));
-const payload = { classic: read('classic.json'), gathering: read('gathering.json'), pets: read('pets.json'), quests: read('quests.json'), maps: read('maps.json') };
+const payload = { updatedAt: new Date().toISOString().slice(0, 10), classic: read('classic.json'), materials: read('materials.json'), gathering: read('gathering.json'), pets: read('pets.json'), quests: read('quests.json'), maps: read('maps.json') };
 const publicPayload = JSON.parse(JSON.stringify(payload, (key, value) => key === 'source' ? undefined : value));
 writeFileSync(path.join(root, 'database-data.js'), `window.HENGXING_DATABASE = ${JSON.stringify(publicPayload)};\n`);
 writeFileSync(path.join(root, 'quests-data.js'), `window.HENGXING_QUESTS = ${JSON.stringify({ quests: payload.quests.map(({ source, ...quest }) => quest), guides: read('quest-guides.json') })};\n`);

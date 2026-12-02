@@ -10,7 +10,13 @@
     items.push({ category, subtype, record, title, image, description, haystack: [title, subtype, description, haystack].join(' ').toLowerCase() });
   };
   source.classic.recipes.forEach(recipe => add(recipe.category, recipe.type, recipe, recipe.name, recipe.image, `R${recipe.rank} · ${recipe.effect || recipe.kind}`, recipe.materials.map(material => material.name).join(' ')));
-  source.classic.materials.forEach(material => add('材料', material.categories.join('、'), material, material.name, material.image, `用於 ${material.usedBy.length} 個配方`, material.usedBy.join(' ')));
+  source.materials.forEach(material => {
+    const routes = material.acquisition;
+    const subtype = routes.length ? [...new Set(routes.map(route => route.type))].join('／') : '途徑待核實';
+    const methods = [...new Set(routes.map(route => route.method).filter(Boolean))].join('、');
+    const description = routes.length ? `${methods || subtype} · ${material.usedBy.length} 個配方` : `取得途徑待核實 · ${material.usedBy.length} 個配方`;
+    add('材料', subtype, material, material.name, material.image, description, [material.usedBy.join(' '), material.categories.join(' '), ...routes.flatMap(route => Object.values(route).filter(value => typeof value === 'string'))].join(' '));
+  });
   source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.recommended || entry.location || '請看詳情'}`, [entry.location, entry.recommended].join(' ')));
   source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.name, '', `${skill.category} · ${skill.job || '一般職業'}`, [skill.learn, skill.description].join(' ')));
   source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite, `${pet.group} · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
@@ -39,7 +45,7 @@
   const dialog = document.getElementById('db-dialog');
   const dialogContent = document.getElementById('db-dialog-content');
   total.textContent = items.length.toLocaleString('zh-TW');
-  date.textContent = source.classic.generatedAt;
+  date.textContent = source.updatedAt || source.classic.generatedAt;
   let activeCategory = '全部';
   let shown = 0;
   let matched = [];
@@ -169,13 +175,24 @@
       block.append(list);
       dialogContent.append(block);
     } else if (item.category === '材料') {
-      const gather = source.gathering.find(record => record.name === entry.name || (entry.name.endsWith('條') && record.name === entry.name.slice(0, -1)));
-      dialogContent.append(fieldList([['取得方式', gather ? `${gather.method}${entry.name.endsWith('條') ? '後加工' : ''}` : '本站尚未核實此材料的取得途徑'], ['原版採集地點', gather?.recommended || gather?.location || '尚無已核實的採集地點'], ['涉及配方', `${entry.usedBy.length} 個`]]));
-      const block = section('可製作的物品');
-      const list = create('div', 'db-related-list');
-      entry.usedBy.forEach(name => list.append(makeLookupButton(name, name, '全部')));
-      block.append(list);
-      dialogContent.append(block);
+      dialogContent.append(fieldList([['涉及配方', `${entry.usedBy.length} 個`], ['資料狀態', entry.acquisition.length ? '有經典版取得線索；請以恆星魔力遊戲內設定為準' : '本站尚未核實此材料的取得途徑']]));
+      if (entry.acquisition.length) {
+        const block = section('取得途徑');
+        entry.acquisition.forEach(route => {
+          const routeBlock = create('div', 'db-acquisition');
+          routeBlock.append(create('strong', '', `${route.type} · ${route.method}`));
+          routeBlock.append(fieldList([['所需等級', route.rank], ['建議地點', route.recommended], ['採集地點／販售點／加工點', route.location], ['價格', route.price], ['原料', route.raw], ['配方材料', route.materials], ['補充', route.note]]));
+          block.append(routeBlock);
+        });
+        dialogContent.append(block);
+      }
+      if (entry.usedBy.length) {
+        const block = section('可製作的物品');
+        const list = create('div', 'db-related-list');
+        entry.usedBy.forEach(name => list.append(makeLookupButton(name, name, '全部')));
+        block.append(list);
+        dialogContent.append(block);
+      }
     } else if (item.category === '採集') {
       dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['一般地點', entry.location], ['建議地點', entry.recommended], ['加工／補充', entry.extra]]));
     } else if (item.category === '技能') {

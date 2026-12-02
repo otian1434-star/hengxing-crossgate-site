@@ -19,8 +19,9 @@ for (let index = 1; index <= 4; index++) {
   const $ = cheerio.load(await response.text());
   $('table.table').each((_, table) => {
     const rows = $(table).find('tr').toArray();
-    if (rows.length < 4 || !clean($(rows[1]).text()).includes('採集地點')) return;
-    for (let i = 2; i + 1 < rows.length; i += 2) {
+    const headerIndex = rows.findIndex(row => clean($(row).text()).includes('物品名稱') && clean($(row).text()).includes('採集地點'));
+    if (headerIndex < 0) return;
+    for (let i = headerIndex + 1; i + 1 < rows.length; i += 2) {
       const cells = $(rows[i]).children('td').toArray();
       const name = clean($(rows[i + 1]).children('td').first().text());
       if (!name || cells.length < 4) continue;
