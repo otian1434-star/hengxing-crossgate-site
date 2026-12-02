@@ -1,3 +1,4 @@
 圖片素材/
 *.tar.gz
 outputs/
+node_modules/

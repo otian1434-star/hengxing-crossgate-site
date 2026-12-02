@@ -6,11 +6,18 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 mkdirSync(output, { recursive: true });
 
-for (const file of ['index.html', 'guide.html', 'atlas.html', 'jobs.html', 'styles.css', 'guide.css', 'atlas.css', 'jobs.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js']) {
+for (const file of ['index.html', 'guide.html', 'atlas.html', 'jobs.html', 'database.html', 'styles.css', 'guide.css', 'atlas.css', 'jobs.css', 'database.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js']) {
   copyFileSync(path.join(root, file), path.join(output, file));
 }
 mkdirSync(path.join(output, 'assets'), { recursive: true });
 for (const file of readdirSync(path.join(root, 'assets'))) {
-  copyFileSync(path.join(root, 'assets', file), path.join(output, 'assets', file));
+  if (file === 'database') {
+    for (const directory of ['pets', 'maps']) mkdirSync(path.join(output, 'assets', 'database', directory), { recursive: true });
+    for (const asset of readdirSync(path.join(root, 'assets', 'database'), { withFileTypes: true })) {
+      if (asset.isDirectory()) {
+        for (const nested of readdirSync(path.join(root, 'assets', 'database', asset.name))) copyFileSync(path.join(root, 'assets', 'database', asset.name, nested), path.join(output, 'assets', 'database', asset.name, nested));
+      } else copyFileSync(path.join(root, 'assets', 'database', asset.name), path.join(output, 'assets', 'database', asset.name));
+    }
+  } else copyFileSync(path.join(root, 'assets', file), path.join(output, 'assets', file));
 }
 console.log('已將可編輯的 HTML、CSS、JavaScript 與圖片同步到 dist/');

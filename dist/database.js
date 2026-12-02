@@ -1,0 +1,244 @@
+(() => {
+  const source = window.HENGXING_DATABASE;
+  if (!source) return;
+  const categories = [
+    ['全部','全部資料'],['武器','武器'],['裝備','裝備'],['飾品','飾品'],['補給','料理與藥水'],
+    ['材料','製作材料'],['採集','採集地點'],['技能','人物技能'],['寵物','寵物圖鑑'],['任務','任務索引'],['地圖','地圖與地點'],['掉落','掉落道具'],['練功','練功路線'],['職業','全職業']
+  ];
+  const items = [];
+  const add = (category, subtype, record, title, image, description, haystack) => {
+    items.push({ category, subtype, record, title, image, description, haystack: [title, subtype, description, haystack].join(' ').toLowerCase() });
+  };
+  source.classic.recipes.forEach(recipe => add(recipe.category, recipe.type, recipe, recipe.name, recipe.image, `R${recipe.rank} · ${recipe.effect || recipe.kind}`, recipe.materials.map(material => material.name).join(' ')));
+  source.classic.materials.forEach(material => add('材料', material.categories.join('、'), material, material.name, material.image, `用於 ${material.usedBy.length} 個配方`, material.usedBy.join(' ')));
+  source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.recommended || entry.location || '請看詳情'}`, [entry.location, entry.recommended].join(' ')));
+  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.name, '', `${skill.category} · ${skill.job || '一般職業'}`, [skill.learn, skill.description].join(' ')));
+  source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite, `${pet.group} · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
+  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, '', `${quest.region} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
+  source.maps.forEach(map => add('地圖', map.region, map, map.name, map.image || '', `${map.region} · ${map.summary || '查看地圖與抵達資訊'}`, map.route));
+  const dropIcons = { '魔石':'item-magic-stone.gif', '綠頭盔':'item-green-helmet.gif', '紅頭盔':'item-red-helmet.gif', '怪物圖鑑卡':'item-goblin-card.gif', '艾裡克的大劍／樹苗':'item-eric-sword.gif', '神聖油':'item-holy-oil.gif' };
+  (window.HENGXING_WIKI?.drops || []).forEach(drop => add('掉落', drop.target, drop, drop.name, dropIcons[drop.name] ? `assets/${dropIcons[drop.name]}` : '', `${drop.target} · ${drop.where}`, drop.use));
+  (window.HENGXING_WIKI?.leveling || []).forEach(route => add('練功', route.range, route, route.range, '', route.place, [route.plan, route.tip].join(' ')));
+  (window.HENGXING_JOBS || []).forEach(group => group.jobs.forEach(job => add('職業', group.name, { name: job[0], play: job[1], description: job[2], group: group.name }, job[0], '', `${group.name} · ${job[1]}`, job[2])));
+
+  const create = (tag, className, value) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = String(value);
+    return node;
+  };
+  const total = document.getElementById('db-total');
+  const date = document.getElementById('db-date');
+  const categoryRoot = document.getElementById('db-categories');
+  const query = document.getElementById('db-query');
+  const filter = document.getElementById('db-filter');
+  const status = document.getElementById('db-status');
+  const results = document.getElementById('db-results');
+  const empty = document.getElementById('db-empty');
+  const more = document.getElementById('db-more');
+  const dialog = document.getElementById('db-dialog');
+  const dialogContent = document.getElementById('db-dialog-content');
+  total.textContent = items.length.toLocaleString('zh-TW');
+  date.textContent = source.classic.generatedAt;
+  let activeCategory = '全部';
+  let shown = 0;
+  let matched = [];
+  const pageSize = 36;
+
+  function iconFor(item, small = false) {
+    const box = create('span', `db-icon ${small ? 'db-icon-small' : ''} ${item.category === '寵物' ? 'db-icon-pet' : ''}`);
+    if (item.image) {
+      if (item.category === '寵物') {
+        const sprite = create('span', 'db-sprite');
+        const width = Math.min(Number(item.record.spriteWidth) || 64, 92);
+        const height = Math.min(Number(item.record.spriteHeight) || 64, 92);
+        sprite.style.width = `${width}px`;
+        sprite.style.height = `${height}px`;
+        sprite.style.backgroundImage = `url("./${item.image}")`;
+        box.append(sprite);
+      } else {
+        const img = create('img');
+        img.src = `./${item.image}`;
+        img.alt = '';
+        img.loading = 'lazy';
+        box.append(img);
+      }
+    } else {
+      box.textContent = ({ 技能:'技', 任務:'任', 職業:'職', 寵物:'寵', 練功:'練', 地圖:'圖' })[item.category] || '物';
+    }
+    return box;
+  }
+
+  function setCategory(category) {
+    activeCategory = category;
+    [...categoryRoot.querySelectorAll('button')].forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+    filter.replaceChildren(new Option('全部細分類', ''));
+    if (category !== '全部') {
+      const types = [...new Set(items.filter(item => item.category === category).map(item => item.subtype))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+      types.forEach(type => filter.add(new Option(type, type)));
+    }
+    filter.disabled = category === '全部';
+    update();
+  }
+
+  for (const [key, label] of categories) {
+    const count = key === '全部' ? items.length : items.filter(item => item.category === key).length;
+    const button = create('button', 'db-category');
+    button.type = 'button';
+    button.dataset.category = key;
+    button.setAttribute('aria-pressed', String(key === activeCategory));
+    button.append(create('strong', '', label), create('small', '', count.toLocaleString('zh-TW')));
+    button.addEventListener('click', () => setCategory(key));
+    categoryRoot.append(button);
+  }
+
+  function card(item) {
+    const button = create('button', 'db-card');
+    button.type = 'button';
+    button.append(iconFor(item, true));
+    const text = create('span', 'db-card-body');
+    text.append(create('small', 'db-card-type', item.category === '全部' ? item.subtype : `${item.category} · ${item.subtype}`), create('strong', '', item.title), create('span', 'db-card-description', item.description));
+    button.append(text, create('span', 'db-card-arrow', '›'));
+    button.addEventListener('click', () => openDetail(item));
+    return button;
+  }
+
+  function appendPage() {
+    const next = matched.slice(shown, shown + pageSize);
+    const fragment = document.createDocumentFragment();
+    next.forEach(item => fragment.append(card(item)));
+    results.append(fragment);
+    shown += next.length;
+    more.hidden = shown >= matched.length;
+    more.textContent = `顯示更多資料（還有 ${(matched.length - shown).toLocaleString('zh-TW')} 筆）`;
+  }
+
+  function update() {
+    const keyword = query.value.trim().toLowerCase();
+    matched = items.filter(item => (activeCategory === '全部' || item.category === activeCategory) && (!filter.value || item.subtype === filter.value) && (!keyword || item.haystack.includes(keyword)));
+    results.replaceChildren();
+    shown = 0;
+    status.textContent = `找到 ${matched.length.toLocaleString('zh-TW')} 筆資料${keyword ? ` · 搜尋「${query.value.trim()}」` : ''}`;
+    empty.hidden = matched.length > 0;
+    appendPage();
+  }
+
+  function row(label, value) {
+    if (!value || value === '--' || value === '---') return null;
+    const line = create('div', 'db-detail-row');
+    line.append(create('dt', '', label), create('dd', '', value));
+    return line;
+  }
+  function fieldList(values) {
+    const dl = create('dl', 'db-detail-fields');
+    values.forEach(([label, value]) => { const line = row(label, value); if (line) dl.append(line); });
+    return dl;
+  }
+  function section(title) {
+    const block = create('section', 'db-detail-section');
+    block.append(create('h3', '', title));
+    return block;
+  }
+  function sourceLink(item) {
+    if (item.category === '職業') return;
+    const foot = create('div', 'db-detail-source');
+    foot.append(create('span', '', '經典版資料來源：'));
+    const wikiSource = window.HENGXING_WIKI?.sources?.[item.record.source];
+    const link = create('a', '', item.category === '寵物' ? '御劍軒寵物圖鑑' : wikiSource?.title || '蔚藍幻境資料頁');
+    link.href = wikiSource?.url || (item.category === '材料' ? 'https://cg.skyey.tw/made/03/index.htm' : item.record.source);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    foot.append(link);
+    dialogContent.append(foot);
+  }
+  function makeLookupButton(label, keyword, category) {
+    const button = create('button', 'db-related', label);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      dialog.close();
+      query.value = keyword;
+      setCategory(category);
+      document.getElementById('db-search').scrollIntoView({ behavior: 'smooth' });
+      query.focus({ preventScroll: true });
+    });
+    return button;
+  }
+
+  function openDetail(item) {
+    dialogContent.replaceChildren();
+    const head = create('div', 'db-detail-head');
+    head.append(iconFor(item), create('div', 'db-detail-head-text'));
+    const title = create('h2', '', item.title);
+    title.id = 'db-dialog-title';
+    head.lastChild.append(create('small', '', `${item.category} · ${item.subtype}`), title);
+    dialogContent.append(head);
+    const entry = item.record;
+    if (['武器','裝備','飾品','補給'].includes(item.category)) {
+      dialogContent.append(fieldList([['製作等級', `R${entry.rank}`], ['種類', entry.kind || entry.type], ['能力／效果', entry.effect], ['販店價', entry.salePrice]]));
+      const block = section('需要的材料');
+      const list = create('div', 'db-material-list');
+      entry.materials.forEach(material => list.append(makeLookupButton(`${material.name} × ${material.amount}`, material.name, '材料')));
+      block.append(list);
+      dialogContent.append(block);
+    } else if (item.category === '材料') {
+      const gather = source.gathering.find(record => record.name === entry.name || (entry.name.endsWith('條') && record.name === entry.name.slice(0, -1)));
+      dialogContent.append(fieldList([['取得方式', gather ? `${gather.method}${entry.name.endsWith('條') ? '後加工' : ''}` : '查看製作、商店或任務取得方式'], ['原版採集地點', gather?.recommended || gather?.location || '此材料的採集地點尚無可核對資料'], ['涉及配方', `${entry.usedBy.length} 個`]]));
+      const block = section('可製作的物品');
+      const list = create('div', 'db-related-list');
+      entry.usedBy.forEach(name => list.append(makeLookupButton(name, name, '全部')));
+      block.append(list);
+      dialogContent.append(block);
+    } else if (item.category === '採集') {
+      dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['一般地點', entry.location], ['建議地點', entry.recommended], ['加工／補充', entry.extra]]));
+    } else if (item.category === '技能') {
+      dialogContent.append(fieldList([['分類', entry.category], ['專屬職業', entry.job], ['技能格數', entry.slots], ['學習價格', entry.cost], ['初級耗魔', entry.firstRankMp], ['學習地點', entry.learn], ['技能作用', entry.description]]));
+    } else if (item.category === '寵物') {
+      dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], ['屬性', entry.element], ['最高成長檔', entry.growth], ['圖鑑標記', entry.flags], ['一級出沒地點', entry.location], ['初始技能', entry.startingSkills], ['其他出沒線索', entry.notes]]));
+      const block = section('成長檔分配');
+      block.append(fieldList(Object.entries(entry.stats)));
+      dialogContent.append(block);
+    } else if (item.category === '任務') {
+      dialogContent.append(create('p', 'db-quest-summary', entry.summary || '此任務的簡介待補。'));
+      dialogContent.append(fieldList([['地區', entry.region], ['起始地點', entry.start], ['必要條件', entry.requirement], ['建議等級', entry.suggestedLevel], ['任務獎賞', entry.reward], ['時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
+      if (entry.name.endsWith('就職')) {
+        const link = create('a', 'db-guide-link', '看本站就職與升階流程 →');
+        link.href = `./jobs.html#job-${encodeURIComponent(entry.name.slice(0, -2))}`;
+        dialogContent.append(link);
+      }
+    } else if (item.category === '職業') {
+      dialogContent.append(create('p', 'db-quest-summary', entry.description));
+      dialogContent.append(fieldList([['職業系別', entry.group], ['主要玩法', entry.play]]));
+      const link = create('a', 'db-guide-link', '閱讀本站就職與升階流程 →');
+      link.href = `./jobs.html#job-${encodeURIComponent(entry.name)}`;
+      dialogContent.append(link);
+    } else if (item.category === '掉落') {
+      dialogContent.append(fieldList([['目標', entry.target], ['原版線索', entry.where], ['用途', entry.use]]));
+    } else if (item.category === '練功') {
+      dialogContent.append(fieldList([['等級區間', entry.range], ['推薦地點', entry.place], ['路線說明', entry.plan], ['出發提醒', entry.tip]]));
+    } else if (item.category === '地圖') {
+      dialogContent.append(fieldList([['地區', entry.region], ['地點介紹', entry.summary], ['抵達方法', entry.route]]));
+      if (entry.image) {
+        const mapImage = create('img', 'db-map-image');
+        mapImage.src = `./${entry.image}`;
+        mapImage.alt = `${entry.name}的經典版地圖`;
+        mapImage.loading = 'lazy';
+        dialogContent.append(mapImage);
+      }
+    }
+    sourceLink(item);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  query.addEventListener('input', update);
+  filter.addEventListener('change', update);
+  more.addEventListener('click', appendPage);
+  document.getElementById('db-reset').addEventListener('click', () => { query.value = ''; setCategory('全部'); query.focus(); });
+  document.getElementById('db-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  const params = new URLSearchParams(location.search);
+  const requestedCategory = params.get('category');
+  if (categories.some(([key]) => key === requestedCategory)) activeCategory = requestedCategory;
+  if (params.get('q')) query.value = params.get('q');
+  setCategory(activeCategory);
+})();

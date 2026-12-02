@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d55">
+  <meta name="description" content="恆星魔力法蘭資料室：站內查詢製作配方、材料、採集地點、技能、寵物與任務。">
+  <title>法蘭資料室｜恆星魔力</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./database.css">
+</head>
+<body>
+  <a class="skip" href="#db-main">跳至資料庫</a>
+  <header class="header database-header"><a class="brand" href="./index.html" aria-label="恆星魔力，回到首頁"><img src="./assets/logo.png" alt="恆星魔力"></a><button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主要導覽"><a href="./index.html">首頁</a><a href="./guide.html">新手導覽</a><a href="./jobs.html">全職業介紹</a><a href="./atlas.html">遊戲百科</a><a href="./database.html" aria-current="page">法蘭資料室</a></nav><a class="header-cta" href="#db-search">查資料 <span aria-hidden="true">⌕</span></a></header>
+  <main id="db-main">
+    <section class="db-hero"><div class="wrap db-hero-content"><p class="eyebrow light">HENGXING · FRAN ARCHIVE</p><h1>想知道什麼，<br><em>來資料室找。</em></h1><p>配方要什麼材料？寵物在哪裡遇見？技能去哪裡學？把常用的經典資料放進同一個站內查詢入口。</p><a class="button button-gold" href="#db-search">開始查詢</a><div class="db-hero-count"><strong id="db-total">—</strong><span>筆可搜尋資料</span></div></div></section>
+    <section class="db-intro"><div class="wrap"><p>資料室整理的是<strong>經典版參考資料</strong>。玩家可直接在本站查閱；恆星魔力實際開放的內容、數值、掉落及捕捉條件，請以遊戲內與本站公告為準。</p></div></section>
+    <section class="db-shell wrap" id="db-search" aria-labelledby="db-title">
+      <div class="db-heading"><div><p class="eyebrow">GAME DATABASE</p><h2 id="db-title">選一類，開始查</h2></div><p>輸入道具、材料、地點或任務名稱；也能先選分類再縮小範圍。</p></div>
+      <div class="db-categories" id="db-categories" role="group" aria-label="資料分類"></div>
+      <div class="db-toolbar"><label class="db-search-label" for="db-query"><span>搜尋資料室</span><input id="db-query" type="search" placeholder="例如：麵包、銅條、水藍鼠、樹精長老" autocomplete="off"></label><label class="db-filter-label" for="db-filter"><span>細分類</span><select id="db-filter"><option value="">全部細分類</option></select></label></div>
+      <div class="db-result-head"><p id="db-status" role="status" aria-live="polite"></p><button id="db-reset" type="button">清除篩選</button></div>
+      <div id="db-results" class="db-results"></div>
+      <div id="db-empty" class="db-empty" hidden><strong>沒有找到符合的資料</strong><p>試試縮短關鍵字，或清除分類後再搜尋。</p></div>
+      <div class="db-more"><button id="db-more" type="button" hidden>顯示更多資料</button></div>
+    </section>
+    <section class="db-next"><div class="wrap"><h2>繼續你的冒險</h2><div class="db-next-links"><a href="./atlas.html"><strong>遊戲百科</strong><span>用簡單圖文認識玩法、掉落與練功路線 →</span></a><a href="./jobs.html"><strong>職業攻略</strong><span>43 種職業的就職與升階流程 →</span></a><a href="./guide.html"><strong>新手導覽</strong><span>從法蘭城出發的第一份行前指南 →</span></a></div></div></section>
+    <section class="db-sources"><div class="wrap"><h2>資料來源與更新</h2><p>本站以經典資料建立查詢欄位，將配方、採集、技能、寵物與任務索引重新編排。每筆詳情可查看原始資料來源；來源只用來核對，主要內容可直接在本站閱讀。資料集更新日期：<span id="db-date">—</span>。</p><details><summary>查看參考資料網站</summary><ul><li><a href="https://cg.skyey.tw/made/03/index.htm" target="_blank" rel="noopener noreferrer">蔚藍幻境：製作配方</a></li><li><a href="https://cg.skyey.tw/made/01/01.htm" target="_blank" rel="noopener noreferrer">蔚藍幻境：採集情報</a></li><li><a href="https://cg.skyey.tw/part/6/index.htm" target="_blank" rel="noopener noreferrer">蔚藍幻境：人物技能</a></li><li><a href="https://cg.skyey.tw/errand/index.htm" target="_blank" rel="noopener noreferrer">蔚藍幻境：任務索引</a></li><li><a href="https://atlantis.cgsword.com/petbook.php" target="_blank" rel="noopener noreferrer">御劍軒：寵物圖鑑</a></li></ul></details></div></section>
+  </main>
+  <dialog id="db-dialog" class="db-dialog" aria-labelledby="db-dialog-title"><button id="db-dialog-close" class="db-dialog-close" type="button" aria-label="關閉詳細資料">×</button><div id="db-dialog-content"></div></dialog>
+  <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="./index.html"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="./index.html#community">玩家社群</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>經典資料僅供參考，實際設定以恆星遊戲內為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
+  <script src="./script.js" defer></script><script src="./jobs-data.js" defer></script><script src="./wiki-data.js" defer></script><script src="./database-data.js" defer></script><script src="./database.js" defer></script>
+</body>
+</html>

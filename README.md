@@ -1,6 +1,6 @@
 # 恆星魔力網站
 
-此資料夾是恆星魔力的獨立網站專案。**請編輯最外層的 `index.html`、`guide.html`、`atlas.html`、`jobs.html`、對應的 CSS、`jobs-data.js`、`jobs-guides.js`、`jobs-ranks.js`、`wiki-data.js`、`wiki.js`、`site-config.js`、`script.js` 和 `assets/`。** 它們都是一般檔案，可用 VS Code 等編輯器開啟。直接雙擊 `index.html` 也能在瀏覽器查看主要版面；若要檢查完整網站行為，建議使用編輯器的本機伺服器功能。
+此資料夾是恆星魔力的獨立網站專案。**請編輯最外層的 `index.html`、`guide.html`、`atlas.html`、`jobs.html`、`database.html`、對應的 CSS 與 JavaScript、`data/`、`site-config.js` 和 `assets/`。** 它們都是一般檔案，可用 VS Code 等編輯器開啟。直接雙擊 `index.html` 或 `database.html` 也能在瀏覽器查看；資料庫不需要網路 API 或登入帳號。
 
 修改完成後，在此資料夾執行 `npm run build`，便會將檔案同步到 `dist/`。`dist/` 是網站部署用的副本，平時不必直接修改。最初提供的圖片保存在 `圖片素材/`，網站使用的圖片在 `assets/`。
 
@@ -10,6 +10,10 @@
 
 `atlas.html` 是遊戲百科，提供站內搜尋、製作步驟與經典配方、材料採集地點、七種武器、八種裝備、獨立飾品介紹、掉落、1～80 級練功方向與常見問題。條目在 `wiki-data.js`，畫面邏輯在 `wiki.js`。原版資料和玩家心得只作經典版參考；恆星魔力實際數值、開放地圖與掉落條件仍須在遊戲內核對。
 
+`database.html` 是玩家用的「法蘭資料室」。可用關鍵字、主分類與細分類搜尋目前整理的 **2,236 筆**經典資料：463 筆製作配方、156 種製作材料、160 筆採集資訊、129 項人物技能、874 筆寵物、332 項任務索引、65 張地圖，以及原有的 43 種職業、6 筆掉落線索和 8 段練功建議。點擊條目會在本站顯示材料數量、能力、採集點、技能學習地點、寵物屬性及出沒地點、任務條件與獎賞或地圖圖片。就職任務可連到本站的職業流程頁。任務索引提供條件與概要，**其他任務的逐步攻略尚未完整收錄**，不要把索引當成完整通關流程。
+
+`data/classic.json`、`data/gathering.json`、`data/pets.json`、`data/quests.json`、`data/maps.json` 是結構化資料。`scripts/import-classic-*.mjs` 可從列明的來源重新整理經典資料；`npm run build` 將它們合成 `database-data.js`，再同步到 `dist/`。資料庫道具、寵物及地圖圖片都在本站 `assets/database/`，不依賴遠端圖片載入。**經典資料集不是恆星服資料庫的匯出；實際開放、數值、捕捉與掉落仍須以遊戲內資料校正。**
+
 `jobs.html` 是全職業介紹，提供六類篩選、關鍵字搜尋，以及 43 個職業的站內就職、升階流程。`jobs-data.js` 管職業清單與簡介；`jobs-guides.js` 管各職業就職步驟；`jobs-ranks.js` 管共通晉階任務與職業提醒。修改這三個檔即可更新攻略。職業清單依大宇官網的新手啟程頁整理，恆星魔力實際開放範圍與條件請依遊戲設定調整。
 
 目前尚未取得正式下載、註冊、社群網址與遊戲營運設定。下載區已做好四平台入口，填入 `site-config.js` 對應網址即可啟用。
@@ -17,6 +21,8 @@
 ## 圖片來源
 
 `assets/` 中的原版小道具 GIF 取自[蔚藍幻境製作資料](https://cg.skyey.tw/made/03/17.htm)、[御劍軒道具庫](https://atlantis.cgsword.com/item.php)與[樹精長老任務道具圖](https://cg.skyey.tw/errand/maae01.htm)，檔案已存於本站，不依賴外部圖片網址。原版圖片只用來辨認遊戲道具；「未鑑定物品」等分類卡採同類道具作外觀示例。`圖片素材/網路參考/` 保存了[魔力百科角色圖](https://molibaike.cn/index/role.html)、[巴哈姆特角色一覽](https://forum.gamer.com.tw/C.php?bsn=71753&snA=436)、[新浪網原版哥布林圖鑑](https://games.sina.com.cn/zhqu/cross/cwtj/cwtj10_7.shtml)及水藍鼠參考圖。`adventurer-sword.png`、`monster-goblin.png`、`pet-water-mouse.png` 是依上述造型參考另外繪製的透明背景網站素材。首頁、職業頁與百科顯示的 76 張小圖各用不同檔案，並已檢查圖檔內容沒有重複。
+
+資料室另外保存了[蔚藍幻境製作與採集頁](https://cg.skyey.tw/made/03/index.htm)所列道具小圖、[御劍軒寵物圖鑑](https://atlantis.cgsword.com/petbook.php)使用的寵物原版動態圖第一格，以及[蔚藍幻境地圖頁](https://cg.skyey.tw/map/index.htm)的地圖。寵物若在原版圖鑑共用同一個造型，資料室會共用該來源圖；不同寵物造型對應不同圖片檔。
 
 ## 設計參考
 
