@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d55">
+  <meta name="description" content="恆星魔力任務手冊：搜尋 332 筆經典版魔力寶貝任務，查看起點、條件、等級、獎賞與路線關鍵點。">
+  <title>任務手冊｜恆星魔力</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./quests.css">
+</head>
+<body>
+  <a class="skip" href="#quest-search">跳至任務查詢</a>
+  <header class="header quest-header"><a class="brand" href="./index.html" aria-label="恆星魔力，回到首頁"><img src="./assets/logo.png" alt="恆星魔力"></a><button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主要導覽"><a href="./index.html">首頁</a><a href="./guide.html">新手導覽</a><a href="./jobs.html">全職業介紹</a><a href="./atlas.html">遊戲百科</a><a href="./database.html">法蘭資料室</a><a href="./quests.html" aria-current="page">任務手冊</a></nav><a class="header-cta" href="#quest-search">查任務 <span aria-hidden="true">⌕</span></a></header>
+  <main>
+    <section class="quest-hero"><div class="wrap quest-hero-inner"><p class="eyebrow light">HENGXING · QUEST ARCHIVE</p><h1>下一段冒險，<br><em>從這裡找路。</em></h1><p>把散落各地的經典任務整理在一起。先看起點、門檻與獎賞，再沿著路線關鍵點準備出發。</p><div class="quest-hero-actions"><a class="button button-gold" href="#quest-search">搜尋任務</a><span><strong id="quest-total">332</strong> 筆經典任務</span></div></div></section>
+    <section class="quest-note"><div class="wrap"><strong>閱讀前先確認版本</strong><p>本手冊整理公開可查的經典版資料，並非恆星魔力的實裝清單。地圖、NPC、條件、獎賞與活動任務可能因版本不同而改變；進遊戲前請以本服公告和遊戲內資訊核對。路線欄是關鍵點摘要，複雜支線與完整對話請點開原始攻略查證。</p></div></section>
+    <section class="quest-shell wrap" id="quest-search" aria-labelledby="quest-heading"><div class="quest-intro"><div><p class="eyebrow">QUEST DIRECTORY</p><h2 id="quest-heading">任務查詢</h2></div><p>可搜尋任務名稱、起點、道具或獎賞；也能按地區與玩法縮小範圍。</p></div>
+      <div class="quest-toolbar"><label>搜尋任務<input id="quest-query" type="search" placeholder="例如：樹精長老、劍士、黑之記憶" autocomplete="off"></label><label>地區<select id="quest-region"><option value="">全部地區</option></select></label><label>玩法<select id="quest-type"><option value="">全部玩法</option></select></label></div>
+      <div class="quest-results-head"><p id="quest-status" role="status" aria-live="polite"></p><button type="button" id="quest-reset">清除篩選</button></div><div class="quest-grid" id="quest-results"></div><div class="quest-empty" id="quest-empty" hidden>找不到符合的任務，試試較短的關鍵字。</div><div class="quest-more"><button type="button" id="quest-more" hidden>載入更多任務</button></div>
+    </section>
+    <section class="quest-about"><div class="wrap"><h2>資料整理方式</h2><p>目前收錄 <strong>332 筆</strong>可逐筆連到原文的任務，涵蓋法蘭王國、亞諾曼王國、蘇國、艾爾巴尼亞王國、神聖大陸、天界之域、蘭國與逆星。每筆都保留起始地點、條件、建議等級、獎賞及來源；另從詳頁整理出路線關鍵點。這是公開資料的盤點，無法據此斷言遊戲所有版本的任務總數。</p><p>主要參考：<a href="https://cg.skyey.tw/errand/index.htm" target="_blank" rel="noopener noreferrer">蔚藍幻境任務解析</a>。各任務另有直接來源連結。資料整理日期：2026-12-02。</p></div></section>
+  </main>
+  <dialog id="quest-dialog" class="quest-dialog" aria-labelledby="quest-dialog-title"><button id="quest-close" class="quest-close" type="button" aria-label="關閉任務詳細資料">×</button><div id="quest-detail"></div></dialog>
+  <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="./index.html"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="./database.html">法蘭資料室</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>經典資料僅供參考，實際設定以恆星遊戲內為準。</span></div></footer>
+  <script src="./script.js" defer></script><script src="./quests-data.js" defer></script><script src="./quests.js" defer></script>
+</body>
+</html>

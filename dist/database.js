@@ -200,6 +200,9 @@
     } else if (item.category === '任務') {
       dialogContent.append(create('p', 'db-quest-summary', entry.summary || '此任務的簡介待補。'));
       dialogContent.append(fieldList([['地區', entry.region], ['起始地點', entry.start], ['必要條件', entry.requirement], ['建議等級', entry.suggestedLevel], ['任務獎賞', entry.reward], ['時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
+      const questLink = create('a', 'db-guide-link', '閱讀本站任務路線 →');
+      questLink.href = `./quests.html#${entry.id}`;
+      dialogContent.append(questLink);
       if (entry.name.endsWith('就職')) {
         const link = create('a', 'db-guide-link', '看本站就職與升階流程 →');
         link.href = `./jobs.html#job-${encodeURIComponent(entry.name.slice(0, -2))}`;
