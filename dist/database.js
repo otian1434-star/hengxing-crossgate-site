@@ -170,7 +170,7 @@
       dialogContent.append(block);
     } else if (item.category === '材料') {
       const gather = source.gathering.find(record => record.name === entry.name || (entry.name.endsWith('條') && record.name === entry.name.slice(0, -1)));
-      dialogContent.append(fieldList([['取得方式', gather ? `${gather.method}${entry.name.endsWith('條') ? '後加工' : ''}` : '查看製作、商店或任務取得方式'], ['原版採集地點', gather?.recommended || gather?.location || '此材料的採集地點尚無可核對資料'], ['涉及配方', `${entry.usedBy.length} 個`]]));
+      dialogContent.append(fieldList([['取得方式', gather ? `${gather.method}${entry.name.endsWith('條') ? '後加工' : ''}` : '本站尚未核實此材料的取得途徑'], ['原版採集地點', gather?.recommended || gather?.location || '尚無已核實的採集地點'], ['涉及配方', `${entry.usedBy.length} 個`]]));
       const block = section('可製作的物品');
       const list = create('div', 'db-related-list');
       entry.usedBy.forEach(name => list.append(makeLookupButton(name, name, '全部')));
