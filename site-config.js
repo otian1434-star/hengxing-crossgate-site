@@ -1,7 +1,7 @@
 // 在這裡填入恆星魔力自己的社群網址；留空時網站會顯示「連結即將公布」。
 window.HENGXING_LINKS = {
-  lineOfficial: '',
-  lineCommunity: '',
+  lineOfficial: 'https://lin.ee/UrhHHMC',
+  lineCommunity: 'https://line.me/ti/g2/Rg5MKdm4tx6eAiYRTd0vbagkFPIq6hXHq5epjw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default',
   discord: ''
 };
 
