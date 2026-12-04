@@ -59,7 +59,7 @@ function render() {
     section.append(heading, grid);
     container.append(section);
   }
-  result.textContent = query || activeFilter !== 'all' ? `找到 ${visible} 種職業` : `目前收錄 ${visible} 種經典職業`;
+  result.textContent = query || activeFilter !== 'all' ? `找到 ${visible} 種職業` : `目前收錄 ${visible} 種職業（43 種經典＋2 種本服追加）`;
   empty.hidden = visible !== 0;
 }
 
@@ -96,9 +96,11 @@ function showGuide(name, scroll = true) {
     '紅色':'依序向黃、藍、黃路線玩家交換花朵，按取得的顏色調查印記。',
     '藍色':'依序向綠、紅、綠路線玩家交換花朵，按取得的顏色調查印記。'
   };
-  const stages = window.HENGXING_RANK_ROUTES[isBattle ? 'battle' : 'work'];
+  const serverOnlyJob = ['紡織工', '爆彈師'].includes(name);
+  const stages = serverOnlyJob ? [] : window.HENGXING_RANK_ROUTES[isBattle ? 'battle' : 'work'];
   const stagesBox = document.getElementById('job-rank-stages');
   stagesBox.replaceChildren();
+  if (serverOnlyJob) stagesBox.append(element('p', 'job-rank-gate', '本服已核對就職導師；此職業的玩家升階流程與條件仍待核對。'));
   stages.forEach((stage, index) => {
     const box = element('details', 'job-rank-stage');
     if (index === 0) box.open = true;

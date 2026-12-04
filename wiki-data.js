@@ -32,7 +32,7 @@ window.HENGXING_WIKI = {
     {name:'鹿皮手套',icon:'item-accessory-gloves.gif',grade:'飾品 R1',materials:'鹿皮 ×20、麻 ×20、麻布 ×1',effect:'防傷害一次；耐久 3/3',guide:'低階飾品示例，使用前要看耐久與一次性效果。',source:'accessories'},
     {name:'薰香包',icon:'item-accessory-sachet.gif',grade:'飾品 R2',materials:'蘋果薄荷 ×10、檸檬草 ×10、麻布 ×1、木棉布 ×1',effect:'精神 -3～+5、魅力 +5',guide:'香草與布料製成的飾品；效果有浮動，製作後再檢查成品。',source:'accessories'},
     {name:'雪之結晶',icon:'item-accessory-snow.gif',grade:'飾品 R3',materials:'永久冰石 ×10、鹽 ×20、鐵條 ×1',effect:'精神 -3～+8',guide:'飾品也會用到採集與金屬材料；特殊材料先確認來源。',source:'accessories'},
-    {name:'銀折扇',icon:'item-accessory-fan.gif',grade:'飾品 R3',materials:'蝴蝶花 ×10、銀條 ×5、茱萸木 ×20',effect:'閃躲 -1～+6、反擊 -5～+10',guide:'此例的閃躲與反擊都有正負浮動，拿到成品後逐項看數值。',source:'accessories'},
+    {name:'銀折扇',icon:'item-accessory-fan.gif',grade:'飾品 R3',materials:'蝴蝶花 ×10、銀條 ×5、茱萸木 ×20',effect:'本服 r3 基礎值：閃躲 -1～+5；反擊欄仍依經典參考',guide:'此例的閃躲與反擊都有正負浮動，拿到成品後逐項看數值。',source:'accessories'},
     {name:'黑魔法之戒',icon:'item-accessory-ring.gif',grade:'飾品 R6',materials:'魔力手環 ×1、純銀條 ×1、金條 ×3、蠶絲 ×2',effect:'魔力 +110～200；耐久 100/100',guide:'進階飾品可能要以前一件飾品再製；先核對材料、稱號與等級。',source:'accessories'}
   ],
   materials: [
@@ -43,11 +43,11 @@ window.HENGXING_WIKI = {
     {name:'印度輕木',method:'伐木 R1',where:'芙蕾雅法蘭城周邊',use:'初階武器柄與木製材料。',source:'wood'},
     {name:'蘋果薄荷',method:'伐木 R1',where:'芙蕾雅北邊花園（500,85）',use:'初階生命力回復藥材料。',source:'wood'},
     {name:'檸檬草',method:'伐木 R2',where:'芙蕾雅北邊花園（515,100）',use:'初階生命力回復藥材料。',source:'wood'},
-    {name:'鹿皮',method:'狩獵 R1',where:'伊爾村西側芙蕾雅（約 596,247）',use:'硬皮頭盔與其他初階裝備材料。',source:'hunt'},
+    {name:'鹿皮',method:'狩獵 R1',where:'本服 r3 一般狩獵：蓋雷布倫森林（110,140）；狩獵體驗另有芙蕾雅點',use:'硬皮頭盔與其他初階裝備材料。',source:'hunt'},
     {name:'蕃茄',method:'狩獵 R1',where:'芙蕾雅各地',use:'可做蕃茄醬，也可依原版交換流程取得小麥粉。',source:'hunt'},
-    {name:'小麥粉',method:'狩獵 R1',where:'伊爾村東北海岸（約 724,235）',use:'麵包與法國麵包材料。',source:'hunt'},
-    {name:'牛奶',method:'狩獵 R2',where:'伊爾村外道路（約 684,337）',use:'麵包、法國麵包等料理材料。',source:'hunt'},
-    {name:'鹽',method:'狩獵 R3',where:'伊爾村外海岸（約 693,341）',use:'多種料理的調味材料。',source:'hunt'},
+    {name:'小麥粉',method:'狩獵 R1',where:'本服 r3：米內葛爾島（616,378）',use:'麵包與法國麵包材料。',source:'hunt'},
+    {name:'牛奶',method:'狩獵 R2',where:'本服 r3：米內葛爾島（635,388）',use:'麵包、法國麵包等料理材料。',source:'hunt'},
+    {name:'鹽',method:'狩獵 R3',where:'本服 r3：芙蕾雅（715,133）',use:'多種料理的調味材料。',source:'hunt'},
     {name:'麻布',method:'剪取 R1＋加工',where:'東門外剪取麻（約 563,161），回法蘭城織布工坊（116,119）加工',use:'初階防具材料。',source:'cloth'}
   ],
   drops: [

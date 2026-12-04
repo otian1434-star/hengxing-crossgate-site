@@ -14,7 +14,7 @@
   const typeArt = { '職業':'item-sword.gif', '主線／系列':'item-crystal.gif', '寵物':'item-pet-card.gif', '技能':'item-staff.gif', '活動／兌換':'item-atlas-ring.gif', '地區／支線':'item-atlas-crystal.gif' };
   const entries = payload.quests.map(quest => {
     const guide = guides.get(quest.id) || { route: [] };
-    return { ...quest, guide, type: typeFor(quest), search: [quest.name, quest.region, quest.requirement, quest.summary, quest.start, quest.reward, ...guide.route].join(' ').toLowerCase() };
+    return { ...quest, guide, type: typeFor(quest), search: [quest.name, quest.region, quest.requirement, quest.summary, quest.start, quest.reward, quest.serverEvidence, quest.serverObjects, ...guide.route].join(' ').toLowerCase() };
   });
   const $ = id => document.getElementById(id);
   const query = $('quest-query');
@@ -44,7 +44,7 @@
     const button = node('button', 'quest-card');
     button.type = 'button';
     const top = node('span', 'quest-card-tags');
-    top.append(node('small', '', entry.region), node('small', '', entry.type));
+    top.append(node('small', '', entry.region), node('small', '', entry.type), node('small', '', entry.serverEvidence?.includes('已核對') ? '本服已核互動點' : entry.serverEvidence?.includes('已對到') ? '本服有任務追蹤' : entry.serverEvidence?.includes('結案人') ? '本服有結案證據' : '經典路線待核'));
     const art = node('img', 'quest-card-icon');
     art.src = `./assets/${typeArt[entry.type]}`;
     art.alt = '';
@@ -88,12 +88,14 @@
     title.id = 'quest-dialog-title';
     top.append(title, node('p', 'quest-detail-summary', entry.summary || '經典版任務資料'));
     detail.append(top);
+    if (entry.guide.serverNote) detail.append(node('p', 'quest-route-note', entry.guide.serverNote));
     const fields = node('dl', 'quest-fields');
     [
-      ['起始地點', entry.start], ['必要條件', entry.requirement],
+      ['本服 r3 核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects],
+      ['經典起始地點', entry.start], ['經典必要條件', entry.requirement],
       ['必要等級', entry.guide.requiredLevel], ['建議等級', entry.suggestedLevel],
-      ['職業限制', entry.guide.jobRestriction], ['時間限制', entry.timeLimit],
-      ['任務獎賞', entry.reward], ['可否重複', entry.guide.repeatable === '○' ? '可重複' : entry.guide.repeatable === '╳' ? '不可重複' : '未標示'],
+      ['經典職業限制', entry.guide.jobRestriction], ['經典時間限制', entry.timeLimit],
+      ['經典任務獎賞', entry.reward], ['經典可否重複', entry.guide.repeatable === '○' ? '可重複' : entry.guide.repeatable === '╳' ? '不可重複' : '未標示'],
       ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']
     ].forEach(([label, value]) => { const row = field(label, value); if (row) fields.append(row); });
     detail.append(fields);

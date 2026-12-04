@@ -26,7 +26,7 @@ for (const material of classic.materials) {
 for (const entry of gathering) {
   const item = get(entry.name);
   if (!item.image) item.image = entry.image;
-  addAcquisition(entry.name, { type: '採集', method: entry.method, rank: entry.rank, location: entry.location, recommended: entry.recommended, note: entry.extra });
+  addAcquisition(entry.name, { type: '採集', method: entry.method, rank: entry.rank, location: entry.location, recommended: entry.recommended, serverRecommended: entry.serverRecommended, serverAlternative: entry.serverAlternative, serverName: entry.serverName, note: entry.extra });
 }
 for (const shop of shops) {
   const item = get(shop.name);
@@ -47,11 +47,11 @@ for (const material of byName.values()) {
     const base = material.name.slice(0, -1);
     const raw = gathering.find(entry => entry.method === '挖掘' && entry.name === base && /^\d+$/.test(entry.rank) && /交換|加工/.test(entry.extra))
       || gathering.find(entry => entry.method === '挖掘' && entry.name === base && /交換|加工/.test(entry.extra));
-    if (raw) addAcquisition(material.name, { type: '加工', method: `${base}加工`, rank: raw.rank, location: raw.extra, recommended: raw.recommended, raw: base });
+    if (raw) addAcquisition(material.name, { type: '加工', method: `${base}加工`, rank: raw.rank, location: raw.extra, raw: base });
   }
   for (const raw of gathering.filter(entry => entry.method === '剪取' && (entry.extra.includes(`織${material.name}`) || (entry.name === '阿巴尼斯棉' && entry.extra.includes(material.name))))) {
     if (raw.name === material.name) continue;
-    addAcquisition(material.name, { type: '加工', method: `${raw.name}織製`, rank: raw.rank, location: raw.extra, recommended: raw.recommended, raw: raw.name });
+    addAcquisition(material.name, { type: '加工', method: `${raw.name}織製`, rank: raw.rank, location: raw.extra, raw: raw.name });
   }
 }
 
