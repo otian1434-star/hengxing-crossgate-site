@@ -29,26 +29,97 @@
 .download{background:radial-gradient(circle at 12% 10%,#425383 0,#182c58 47%,#101c3a 100%)}
 .download-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .download-intro h2{font-size:clamp(2.5rem,4.5vw,4.6rem);line-height:1.32}
-.download-intro p:not(.eyebrow){max-width:450px}
+.download-intro p:not(.eyebrow){max-width:430px}
+.download-intro strong{color:#ffe6a7}
+.download-links{display:flex;gap:14px 24px;flex-wrap:wrap}
 .download-help{display:inline-block;color:#ffe6a7;font-weight:800;border-bottom:1px solid #ffdf8c;padding-bottom:7px}
 .download-panel{padding:27px;background:#fff8e9;color:#273254;border:5px solid #b98a4c;outline:2px solid #efcc86;border-radius:14px;box-shadow:0 18px 0 #0c153496,0 28px 40px #0007}
 .download-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;border-bottom:2px dashed #d9ba83;padding-bottom:14px}
 .download-panel-heading h3{margin:0;font:800 1.3rem 'Noto Serif TC',serif}
 .download-panel-heading span{font-size:.78rem;font-weight:900;color:#8c6c42}
-.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .platform-button{position:relative;display:grid;grid-template-columns:42px 1fr;column-gap:10px;min-height:110px;align-content:center;padding:15px 15px 14px;color:#3b2b39;background:#f7e8c6;border:2px solid #ab8046;border-radius:10px;box-shadow:inset 0 2px #fff9,0 4px #775735;transition:transform .2s,filter .2s}
 .platform-button:not([aria-disabled]):hover{transform:translateY(-3px);filter:brightness(1.06)}
 .platform-button[aria-disabled]{cursor:default;filter:saturate(.68)}
 .platform-icon{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;background:#fdf4df;border:1px solid #d6b57d;border-radius:8px;color:#5d4b64;font-size:1.45rem;font-weight:900}
 .platform-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
-.platform-copy strong{font-size:1.04rem}.platform-copy small{font-size:.73rem;color:#6b6380}
-.download-status{grid-column:2;align-self:end;margin-top:8px;font-size:.8rem;font-style:normal;font-weight:900;color:#7e674b}
-.platform-button:not([aria-disabled]) .download-status{color:#94521a}
-.download-note{margin:18px 0 0!important;color:#6d654f!important;font-size:.76rem!important;line-height:1.5!important}
+.platform-copy strong{font-size:1.1rem}.platform-copy small{font-size:.81rem;color:#564e67;line-height:1.5}
+.download-status{grid-column:2;margin-top:7px;font-size:.87rem;font-style:normal;font-weight:900;color:#7e674b}
+.platform-button[href] .download-status{color:#81400d}
+.platform-button[href] .download-status::after{content:' ↓'}
+.android-qr{grid-row:2;grid-column:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;background:#fff;border:1px solid #ddc79d;border-radius:10px;padding:4px}
+.android-qr img{height:auto;max-width:51%;image-rendering:pixelated}
+.android-qr figcaption{font-size:.9rem;font-weight:800}
+.android-qr small{display:block;font-size:.75rem;color:#645c70;margin-top:4px;font-weight:500}
+.download .download-panel p.download-note{max-width:none;margin:21px 0 0;color:#625439;font-size:.84rem;line-height:1.7}
+.download-note strong{color:#863818}
+.install{margin-top:60px;scroll-margin-top:24px}
+.install h3{margin:0 0 18px;font:800 1.55rem 'Noto Serif TC',serif}
+.install details{border-top:1px solid #ffffff45}
+.install details:last-of-type{border-bottom:1px solid #ffffff45}
+.install summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:20px 2px;font-weight:800}
+.install summary::-webkit-details-marker{display:none}
+.install summary small{margin-left:auto;color:#d6e2ff;white-space:nowrap;font-weight:500}
+.install summary::after{content:'+';font-size:1.45rem;line-height:1;color:#ffdc8c}
+.install details[open] summary::after{content:'−'}
+.install details[open] summary,.install summary:hover{color:#ffdc8c}
+.install summary:focus-visible{outline:3px solid #f8c65e;outline-offset:3px}
+.install-body{max-width:880px;line-height:1.85;padding-bottom:24px;color:#edf3ff}
+.download .install-body p{max-width:none;font-size:1rem;margin:0 0 14px;color:inherit}
+.install-body strong{color:#ffe6a7}
+.install-body ol{margin:0 0 16px;padding-left:1.35em}
+.install-body li+li{margin-top:6px}
+.install a{color:#ffe6a7;text-decoration:underline;text-underline-offset:4px}
+.install p a{white-space:nowrap}
+.install .mac-guide{display:flex;align-items:center;gap:18px;width:fit-content;margin-bottom:20px}
+.mac-guide img{width:110px;height:auto;border-radius:5px}
+.download .install-body .file-check{padding:14px 16px;background:#09183480;border-radius:8px;margin:0;font-size:.88rem;color:#c8dbff;overflow-wrap:anywhere}
+.file-check code{display:block;color:#fff;font-size:.92rem;user-select:all}
+.download .install p.install-support{max-width:none;margin:18px 0 0;color:#c6d6f2;font-size:.88rem}
 .button-gold{background:linear-gradient(180deg,#ffecae 0%,#f6d47d 58%,#eab653 100%);border:1px solid #ffe8a9;border-radius:8px;box-shadow:inset 0 1px 0 #fff9,0 4px 0 #a77736,0 9px 18px #081b4250;color:#352c3b;text-shadow:none;padding-inline:28px}
 .button-gold:hover{box-shadow:inset 0 1px 0 #fff9,0 5px 0 #a77736,0 12px 20px #081b4250}
-@media(max-width:950px){.download-layout{grid-template-columns:1fr;gap:32px}.download-panel{max-width:650px}}
-@media(max-width:520px){.download-grid{grid-template-columns:1fr}.download-panel{padding:17px}.platform-button{min-height:83px;grid-template-columns:42px 1fr auto;align-items:center}.download-status{grid-column:3;grid-row:1 / span 2;margin-top:0}.platform-icon{grid-row:1 / span 2}.download-intro h2{font-size:2.4rem}}
+@media(max-width:1100px){.download-layout{gap:32px}.android-qr{gap:4px}.android-qr figcaption{font-size:.8rem}.android-qr small{font-size:.69rem}}
+@media(max-width:950px){
+  .download{padding:50px 0}
+  .download-layout{grid-template-columns:1fr;gap:26px}
+  .download .wrap{max-width:650px}
+  .download-intro p:not(.eyebrow){max-width:none;font-size:.95rem;line-height:1.75;margin:10px 0 15px}
+  .download-intro .eyebrow{margin-bottom:8px}
+  .download-links{font-size:.9rem}
+  .install{margin-top:48px}
+}
+@media(max-width:550px){
+  .download{padding:32px 0 48px}
+  .download-intro .eyebrow{display:none}
+  .download-intro p:not(.eyebrow){font-size:.88rem}
+  .download-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .download-panel{padding:16px}
+  .download-panel-heading{margin-bottom:14px;padding-bottom:10px}
+  .download-panel-heading h3{font-size:1.12rem}
+  .platform-button{min-height:83px;grid-template-columns:38px 1fr auto;align-items:center;padding:11px 12px}
+  .platform-icon{width:38px;height:38px}
+  .download-status{grid-column:3;grid-row:1 / span 2;margin-top:0}
+  .platform-copy strong{font-size:1rem}
+  .platform-copy small{font-size:.76rem}
+  .android-qr{grid-row:auto;grid-column:auto;gap:12px;margin-top:3px}
+  .android-qr figcaption{font-size:.94rem}
+  .android-qr small{font-size:.78rem}
+  .download .download-panel p.download-note{margin-top:12px}
+  .install summary{gap:9px;font-size:.94rem}
+  .install summary small{font-size:.76rem}
+  .install-body,.download .install-body p{font-size:.94rem}
+}
+@media(max-width:375px){
+  .download-panel{padding:12px}
+  .platform-button{grid-template-columns:32px 1fr auto;column-gap:7px;padding:10px 8px}
+  .platform-icon{width:32px;height:32px}
+  .platform-button[href] .download-status::after{content:none}
+  .download-status{font-size:.79rem}
+  .android-qr{gap:5px}
+  .android-qr img{width:108px}
+  .android-qr small{font-size:.71rem}
+  .install summary{font-size:.86rem}
+}
 .atlas-preview-list a{position:relative;min-height:145px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;column-gap:15px;align-content:center;background:#fffaf0;border:2px solid #d7bd8c;border-radius:10px;box-shadow:inset 0 2px #fff,0 5px #aa835c40}
 .atlas-preview-list a:hover{box-shadow:inset 0 2px #fff,0 8px #aa835c66}
 .atlas-preview-icon{grid-row:1 / span 2;align-self:center;width:64px;height:64px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 2px #4d351e33)}
@@ -57,6 +128,13 @@
 .news-mascot{width:112px;height:112px;object-fit:contain;flex:none}
 .news-empty .text-link{margin-top:16px}
 @media(max-width:700px){.atlas-preview-list a{min-height:110px;grid-template-columns:43px 1fr;gap:0 10px;padding:13px}.atlas-preview-icon{width:43px;height:43px}.news-mascot{width:65px;height:65px;align-self:start}}
+.news-empty+.news-empty{margin-top:22px}
+.news-empty p a{font-weight:800;color:#315fba;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+  .news-empty{display:block;padding:24px}
+  .news-mascot{float:right;width:46px;height:46px;margin-left:10px}
+  .news-empty p{font-size:.93rem}
+}
 .feature-icon-image{width:50px;height:50px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 2px #46382240)}
 .start-icon{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 2px #4b3b2240)}
 .steps article{border-top-color:#caa46b}

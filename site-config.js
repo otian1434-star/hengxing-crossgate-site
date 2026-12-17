@@ -5,10 +5,10 @@ window.HENGXING_LINKS = {
   discord: 'https://discord.gg/eTRmebFXZ'
 };
 
-// 填入各平台的正式下載頁或檔案網址；留空時會標示「即將開放」。
+// 更換下載檔時，請同步核對首頁的容量、SHA-256 和 Android QR Code。
 window.HENGXING_DOWNLOADS = {
-  windows: '',
-  macos: '',
-  android: '',
+  windows: 'https://drive.google.com/file/d/1Jx6v2mC5PH9lddETi7AvJYmsOY-9lm0Q/view?usp=sharing',
+  macos: 'https://drive.google.com/file/d/1-5TM4OpRCfg14OQut5NKkKeNbX_6nGvV/view?usp=sharing',
+  android: 'https://update.hengxing2050.download/download/android-test.apk',
   ios: ''
 };
