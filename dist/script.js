@@ -53,7 +53,7 @@ document.querySelectorAll('[data-download]').forEach(link => {
     const parsed = new URL(url, window.location.href);
     if (!['https:', 'http:', 'file:'].includes(parsed.protocol)) return;
     link.href = parsed.href;
-    if (['https:', 'http:'].includes(parsed.protocol)) {
+    if (!link.hasAttribute('download') && ['https:', 'http:'].includes(parsed.protocol)) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }

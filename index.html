@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=beta-download">
+  <link rel="stylesheet" href="./styles.css?v=android-tap">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -56,7 +56,7 @@
         <div class="download-panel">
           <div class="download-panel-heading"><h3>選擇遊玩平台</h3><span>刪檔封測</span></div>
           <div class="download-grid">
-            <a class="platform-button" data-download="android" aria-disabled="true">
+            <a class="platform-button" data-download="android" download aria-disabled="true">
               <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
               <span class="platform-copy"><strong>Android</strong><small>64 位元加速測試版</small><small>APK 約 137 MB</small></span>
               <em class="download-status">載入中</em>
@@ -71,10 +71,10 @@
               <span class="platform-copy"><strong>Mac</strong><small>macOS 13 以上</small><small>完整 ZIP 約 4.70 GB</small></span>
               <em class="download-status">載入中</em>
             </a>
-            <figure class="android-qr">
-              <img src="./assets/android-test-qr.png" width="123" height="123" alt="Android 加速測試版 APK 下載 QR Code">
-              <figcaption>手機掃碼下載<small>Android APK</small></figcaption>
-            </figure>
+            <a class="android-qr" data-download="android" download aria-disabled="true">
+              <img src="./assets/android-test-qr.png" width="123" height="123" alt="Android 加速測試版下載 QR Code">
+              <span class="qr-copy">Android APK<em class="download-status">載入中</em><small>也可掃碼下載</small></span>
+            </a>
           </div>
           <noscript>請開啟 JavaScript 以載入下載連結。</noscript>
           <p class="download-note">電腦版請在 Google 雲端硬碟按「下載」。兩個 ZIP 在確認頁都可能顯示為 4.4G，且因檔案較大無法掃描病毒。請依檔名區分，下載後核對 SHA-256。<br><strong>Mac 版尚未簽署或公證，安裝前請閱讀下方安全提醒。</strong></p>
@@ -183,7 +183,7 @@
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="#top" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="#top">回到頂端 ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>開服日期與營運資訊如有調整，以最新公告為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
   <script src="./site-config.js?v=beta-download" defer></script>
-  <script src="./script.js" defer></script>
+  <script src="./script.js?v=android-tap" defer></script>
 </body>
 </html>
 
