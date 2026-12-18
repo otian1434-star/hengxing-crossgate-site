@@ -61,4 +61,16 @@ document.querySelectorAll('[data-download]').forEach(link => {
     link.querySelector('.download-status').textContent = '點我下載';
   } catch { /* An incomplete download address stays unavailable. */ }
 });
+// Open the installation steps when following the Mac launcher's help link.
+const launcherGuide = document.getElementById('mac-launcher-guide');
+if (launcherGuide) {
+  const openGuide = () => {
+    if (location.hash === '#mac-launcher-guide') launcherGuide.open = true;
+  };
+  openGuide();
+  window.addEventListener('hashchange', openGuide);
+  document.querySelector('a[href="#mac-launcher-guide"]')?.addEventListener('click', () => {
+    launcherGuide.open = true;
+  });
+}
 document.getElementById('year').textContent = new Date().getFullYear();

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=android-tap">
+  <link rel="stylesheet" href="./styles.css?v=mac-launcher-1">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -56,6 +56,7 @@
           <p><strong><time datetime="2026-12-18T20:00:00+08:00">12/18（五）20:00</time> 開始封測</strong>（台灣時間）<br>Android 安裝後會自動下載素材。Windows 和 Mac 完整包已內含素材，解壓縮免密碼。</p>
           <div class="download-links">
             <a class="download-help" href="#install">安裝與更新教學 ↓</a>
+            <a class="download-help" href="#mac-launcher-guide">Mac 多開教學 ↓</a>
             <a class="download-help" href="./guide.html">新手導覽 →</a>
           </div>
         </div>
@@ -77,13 +78,18 @@
               <span class="platform-copy"><strong>Mac</strong><small>macOS 13 以上</small><small>完整 ZIP 約 4.70 GB</small></span>
               <em class="download-status">載入中</em>
             </a>
+            <a class="platform-button mac-launcher" id="mac-launcher" data-download="macLauncher" aria-disabled="true">
+              <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1M2 7h12"/><rect x="7" y="9" width="15" height="12" rx="2"/><path d="M7 13h15"/></svg></span>
+              <span class="platform-copy"><strong>Mac 多開啟動器</strong><small>需先安裝 Mac 完整包</small><small>選用 · ZIP 約 2.25 MB</small></span>
+              <em class="download-status">載入中</em>
+            </a>
             <a class="android-qr" data-download="android" download aria-disabled="true">
               <img src="./assets/android-test-qr.png" width="123" height="123" alt="Android 加速測試版下載 QR Code">
               <span class="qr-copy">Android APK<em class="download-status">載入中</em><small>也可掃碼下載</small></span>
             </a>
           </div>
           <noscript>請開啟 JavaScript 以載入下載連結。</noscript>
-          <p class="download-note">電腦版請在 Google 雲端硬碟按「下載」。兩個 ZIP 在確認頁都可能顯示為 4.4G，且因檔案較大無法掃描病毒。請依檔名區分，下載後核對 SHA-256。<br><strong>Mac 版尚未簽署或公證，安裝前請閱讀下方安全提醒。</strong></p>
+          <p class="download-note">電腦版請在 Google 雲端硬碟按「下載」。Windows 和 Mac 完整包都可能顯示為 4.4G，且因檔案較大無法掃描病毒。請依檔名區分，下載後核對 SHA-256。<br><strong>Mac 遊戲和多開啟動器均未以 Developer ID 簽署或通過 Apple 公證，請先閱讀下方安全提醒。</strong></p>
         </div>
       </div>
       <div class="wrap install" id="install">
@@ -126,6 +132,20 @@
               查看完整安裝圖解 ↗
             </a>
             <p class="file-check">恆星魔力-macOS-完整玩家包.zip · SHA-256<code>08efd275ea714ea2024580dd7cafe71d338a2d920262d9cf832c28d746db6d5f</code></p>
+          </div>
+        </details>
+        <details id="mac-launcher-guide">
+          <summary>Mac 多開啟動器教學<small>macOS 13 以上</small></summary>
+          <div class="install-body">
+            <p><strong>先安裝 Mac 完整包，需要多開時再另行下載<a href="#mac-launcher">多開啟動器</a>。</strong>支援配備 Apple 晶片或 Intel 處理器的 Mac。啟動器沿用原本的遊戲與素材，請保留「恆星魔力.app」。</p>
+            <p>啟動器尚未以 Developer ID 簽署或通過 Apple 公證。請先核對檔案來源和下方 SHA-256。若系統提示檔案損毀或有害，請停止操作並聯絡客服。<a href="https://support.apple.com/zh-tw/102445" target="_blank" rel="noopener noreferrer">Apple 官方安全說明 ↗</a></p>
+            <ol>
+              <li>先開啟「恆星魔力.app」，確認能看到登入畫面。這個視窗可以保留。</li>
+              <li>解壓縮啟動器 ZIP，將「恆星魔力多開啟動器.app」放到遊戲旁邊，按兩下開啟。</li>
+              <li>若出現選檔視窗，選取原本的「恆星魔力.app」，再按「使用此遊戲」。</li>
+              <li>選擇想開啟的<strong>總視窗數</strong>，按「開啟遊戲」。例如已開 1 窗，選 2 窗就會再開 1 窗。每個視窗請使用不同帳號，同時登入數依伺服器限制為準。</li>
+            </ol>
+            <p class="file-check">恆星魔力-Mac多開啟動器.zip · SHA-256<code>3a1cfbed06dfe136c1c21c35b3166551ae5399cf6c4901ece989718a69b50c35</code></p>
           </div>
         </details>
         <p class="install-support">安裝或解壓縮前，請展開對應平台的教學，核對檔案的 SHA-256。若不一致，請停止使用並回報。如需協助，請向<a href="#community">官方客服</a>提供裝置型號、作業系統、操作步驟與錯誤提示。截圖請遮住帳號和個人資料，請勿提供密碼。</p>
@@ -190,8 +210,8 @@
 
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="#top" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="#top">回到頂端 ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>開服日期與營運資訊如有調整，以最新公告為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
-  <script src="./site-config.js?v=beta-download" defer></script>
-  <script src="./script.js?v=android-tap" defer></script>
+  <script src="./site-config.js?v=mac-launcher-1" defer></script>
+  <script src="./script.js?v=mac-launcher-1" defer></script>
 </body>
 </html>
 

@@ -30,6 +30,8 @@ GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、Jav
 
 刪檔封測時間為 2026/12/18（五）20:00 至 12/24（四）18:00，封測資料不保留至正式開服。預計正式開服時間為 12/25（五）20:00。以上均為台灣時間，如有調整以最新公告為準。LINE 官方客服 ID 為 `@753qwowj`，加入好友與玩家討論社群網址已填入 `site-config.js`。Windows x64 與 macOS 13 以上的完整包使用 Google 雲端硬碟，Android 64 位元加速測試版使用 R2 的 `android-test.apk`。本次未提供 iOS 下載。
 
+Mac 多開啟動器是獨立選用工具。請保留 `site-config.js` 的 `macos` 完整包網址，使用 `macLauncher` 管理多開下載。`#mac-launcher` 連到下載按鈕，`#mac-launcher-guide` 會展開步驟與工具專屬的 SHA-256。
+
 ## 圖片來源
 
 `assets/` 中的原版小道具 GIF 取自[蔚藍幻境製作資料](https://cg.skyey.tw/made/03/17.htm)、[御劍軒道具庫](https://atlantis.cgsword.com/item.php)與[樹精長老任務道具圖](https://cg.skyey.tw/errand/maae01.htm)，檔案已存於本站，不依賴外部圖片網址。原版圖片只用來辨認遊戲道具；「未鑑定物品」等分類卡採同類道具作外觀示例。`圖片素材/網路參考/` 保存了[魔力百科角色圖](https://molibaike.cn/index/role.html)、[巴哈姆特角色一覽](https://forum.gamer.com.tw/C.php?bsn=71753&snA=436)、[新浪網原版哥布林圖鑑](https://games.sina.com.cn/zhqu/cross/cwtj/cwtj10_7.shtml)及水藍鼠參考圖。`adventurer-sword.png`、`monster-goblin.png`、`pet-water-mouse.png` 是依上述造型參考另外繪製的透明背景網站素材。首頁、職業頁與百科顯示的 76 張小圖各用不同檔案，並已檢查圖檔內容沒有重複。
