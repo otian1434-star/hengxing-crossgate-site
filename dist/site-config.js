@@ -10,6 +10,6 @@ window.HENGXING_DOWNLOADS = {
   windows: 'https://drive.google.com/file/d/1Jx6v2mC5PH9lddETi7AvJYmsOY-9lm0Q/view?usp=sharing',
   macos: 'https://drive.google.com/file/d/1-5TM4OpRCfg14OQut5NKkKeNbX_6nGvV/view?usp=sharing',
   macLauncher: 'https://drive.google.com/file/d/1Oz6N14B-CscG7GJWcTa3txODExyWyfjT/view?usp=sharing',
-  android: 'https://update.hengxing2050.download/download/android-test.apk',
+  android: 'https://update.hengxing2050.download/download/android.apk?v=1775',
   ios: ''
 };
