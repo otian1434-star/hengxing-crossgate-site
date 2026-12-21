@@ -27,6 +27,18 @@ body { font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; margin:0; }
 .life-toc span { color:#916024; font:bold 1.1rem Georgia,serif; width:24px; }
 .life-toc a:hover,.life-toc a:focus-visible { background:var(--pine); color:white; }
 .life-toc a:hover span,.life-toc a:focus-visible span { color:#ffdd98; }
+.life-toc a:last-child { grid-column:1/-1; justify-content:center; }
+.fame-table { width:100%; margin:1.2em 0; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums; }
+.fame-table caption { font-size:1rem; font-weight:800; color:var(--pine); text-align:left; margin-bottom:9px; }
+.fame-table th,.fame-table td { padding:.72em .24em; border-bottom:1px solid var(--rule); }
+.fame-table thead { background:var(--pine); color:white; }
+.fame-table tbody tr:nth-child(even) { background:#fbefd6; }
+.fame-table tbody th { color:#783d12; }
+.fame-check { padding:16px; margin:0 0 18px; background:#edf5ea; border-radius:10px; color:var(--pine); }
+.fame-check label { font-weight:700; }
+.fame-check input { width:100%; margin:9px 0; padding:8px 12px; border:1px solid #82a29a; border-radius:6px; font:inherit; font-size:1rem; color:var(--dusk); }
+.fame-check output { font-weight:800; line-height:1.6; display:block; }
+@media(max-width:410px) { .fame-table { font-size:.86rem; } }
 .life-step { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); align-items:start; gap:clamp(30px,5vw,72px); padding:55px 0; border-bottom:1px solid var(--rule); }
 .number { color:var(--brass); font-weight:800; font-size:1rem; display:flex; align-items:center; gap:10px; letter-spacing:.06em; }
 .number span { color:#766851; font-size:.88rem; }

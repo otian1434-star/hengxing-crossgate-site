@@ -1,4 +1,25 @@
 (() => {
+  const input = document.getElementById('fame-value');
+  const result = document.getElementById('fame-result');
+  const tiers = [...document.querySelectorAll('.fame-table tbody tr')].map(row => ({
+    cap: parseInt(row.cells[0].textContent, 10),
+    thresholds: [1, 2].map(col => Number(row.cells[col].textContent.replaceAll(',', '')) || 0)
+  }));
+  function updateCaps() {
+    const value = input.value.normalize('NFKC').trim();
+    const fame = Number(value.replaceAll(',', ''));
+    if (!/^-?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(value) || !Number.isSafeInteger(fame)) {
+      result.value = '請輸入整數聲望，例如 12,000。';
+      return;
+    }
+    const caps = [0, 1].map(col => tiers.reduce((cap, tier) =>
+      fame >= tier.thresholds[col] ? tier.cap : cap, tiers[0].cap));
+    result.value = '採集上限 ' + caps[0] + ' 級　製作上限 ' + caps[1] + ' 級';
+  }
+  input.addEventListener('input', updateCaps);
+  input.closest('.fame-check').hidden = false;
+  updateCaps();
+
   const plates = [...document.querySelectorAll('.plate')];
   const viewer = document.getElementById('viewer');
   if (typeof viewer.showModal !== 'function') return;
@@ -24,10 +45,8 @@
     const plate = plates[index];
     image.src = plate.href;
     image.alt = plate.querySelector('img').alt;
-    label.textContent = '圖 ' + plate.dataset.num + ' / 07';
-    note.textContent = (index >= 3 && index <= 5)
-      ? '材料存入角色銀行須先開通隨身銀行'
-      : document.querySelectorAll('.life-toc a')[index].lastChild.textContent;
+    label.textContent = '圖 ' + plate.dataset.num + ' / ' + String(plates.length).padStart(2, '0');
+    note.textContent = plate.dataset.note;
     prev.disabled = index === 0;
     next.disabled = index === plates.length - 1;
     scale(false);

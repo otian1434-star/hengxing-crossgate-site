@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#113d38">
   <title>【恆星魔力】採集與生產入門｜找藥草、存銀行、打造第一把長劍</title>
-  <meta name="description" content="遊民也能採集和製造！七張圖帶你找蘋果薄荷、換工時、打造第一把長劍。材料存入角色銀行前須先開通隨身銀行，也能直接從背包取材。">
+  <meta name="description" content="遊民也能採集和製造！八張圖帶你換工時、找蘋果薄荷、使用隨身銀行開通券和打造長劍，還能查詢角色聲望對應的採集與製作上限。">
   <link rel="canonical" href="https://otian1434-star.github.io/hengxing-crossgate-site/life.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="【恆星魔力】採集與生產入門｜找藥草、存銀行、打造第一把長劍">
-  <meta property="og:description" content="遊民也能採集和製造！七張圖帶你找蘋果薄荷、換工時、打造第一把長劍。材料存入角色銀行前須先開通隨身銀行，也能直接從背包取材。">
+  <meta property="og:description" content="遊民也能採集和製造！八張圖帶你換工時、找蘋果薄荷、使用隨身銀行開通券和打造長劍，還能查詢角色聲望對應的採集與製作上限。">
   <meta property="og:url" content="https://otian1434-star.github.io/hengxing-crossgate-site/life.html">
-  <meta property="og:image" content="https://otian1434-star.github.io/hengxing-crossgate-site/assets/life-01-entry.jpg">
+  <meta property="og:image" content="https://otian1434-star.github.io/hengxing-crossgate-site/assets/life-01-entry.jpg?v=76125760af">
   <meta property="og:image:alt" content="電腦和手機的生產採集按鈕位置">
   <link rel="icon" href="./assets/logo.png">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./life.css">
+  <link rel="stylesheet" href="./life.css?v=ef489d8a10">
   <script src="./script.js" defer></script>
-  <script src="./life.js" defer></script>
+  <script src="./life.js?v=4a07c3dbcf" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至主要內容</a>
@@ -36,27 +36,30 @@
       </header>
       <div class="life-wrap">
         <div class="life-intro">
-          <div><p>想自己做裝備、料理或回復藥？<strong>遊民和所有職業都能採集、製造</strong>，不必先轉職。各項技能分開累積經驗，最高 10 級，轉職後保留進度。<strong>採集時角色必須在線，不能離線採集。</strong></p>
-            <p>第一次玩，建議先找一株蘋果薄荷，練習採集和存放。已經有銅條和印度輕木的冒險者，可以直接看<a href="#sword">第 6 步</a>，選好取材位置，打造長劍。</p></div>
+          <div>
+            <p>想自己做裝備、料理或回復藥？<strong>遊民和所有職業都能採集、製造</strong>，不必先轉職。各項技能分開累積經驗，初始上限 <strong>4 級</strong>。角色聲望達標會自動提高上限，最高 10 級，不用解晉階任務。</p>
+            <p><strong>角色必須在線，不能離線採集。</strong>第一次玩可以從<a href="#mint">找蘋果薄荷</a>開始。已備妥材料可以直接看<a href="#sword">長劍配方</a>，也可以<a href="#fame">查詢聲望與技能上限</a>。</p>
+          </div>
           <aside class="bank" aria-labelledby="bank-title">
-            <h2 id="bank-title"><img src="./assets/item-copper-bar.gif" width="38" height="38" alt="">材料要存入角色銀行？</h2>
-            <p>請先開通<strong>「隨身銀行」</strong>。還沒開通也能製作。取出材料時，倉庫和銀行都不勾，材料就會進背包。製作時「取材」也都不勾，即可使用背包裡的材料。</p>
+            <h2 id="bank-title"><img src="./assets/item-copper-bar.gif" width="38" height="38" alt="">怎麼開通隨身銀行？</h2>
+            <p>請先在物品欄使用一張<strong>「隨身銀行開通券」</strong>。同帳號只需開通一次，所有角色都能使用各自的銀行，已開通者不用再用券。未開通仍可用背包和帳號倉庫採集、製造。</p>
           </aside>
         </div>
-        <nav class="life-toc" aria-label="七步圖解與常見問題">
+        <nav class="life-toc" aria-label="八步圖解與常見問題">
           <a href="#entry"><span>01</span>找到入口</a>
-          <a href="#gather"><span>02</span>換工時</a>
+          <a href="#gather"><span>02</span>工時與機率</a>
           <a href="#mint"><span>03</span>蘋果薄荷</a>
           <a href="#collect"><span>04</span>取出收穫</a>
           <a href="#storage"><span>05</span>倉庫互轉</a>
           <a href="#sword"><span>06</span>打造長劍</a>
           <a href="#supplies"><span>07</span>藥品料理</a>
+          <a href="#fame"><span>08</span>聲望上限</a>
           <a href="#faq"><span>？</span>常見問題</a>
         </nav>
 
         <section class="life-step" id="entry" aria-labelledby="entry-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-axe.gif" width="40" height="40" alt="">步驟 01 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-axe.gif" width="40" height="40" alt="">步驟 01 <span>／ 08</span></div>
             <h2 id="entry-title">先找到入口</h2>
             <ul>
             <li><strong>電腦</strong>　點右上方工具列、衣櫃左邊的交叉工具圖示。</li>
@@ -65,8 +68,8 @@
             </ul>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-01-entry.jpg" target="_blank" rel="noopener" aria-label="放大圖 01，電腦與手機的生產採集按鈕位置" data-num="01">
-              <img src="./assets/life-01-entry.jpg" width="1080" height="1247" alt="電腦與手機的生產採集按鈕位置" loading="eager">
+            <a class="plate" href="./assets/life-01-entry.jpg?v=76125760af" target="_blank" rel="noopener" aria-label="放大圖 01，電腦與手機的生產採集按鈕位置" data-num="01" data-note="找到入口">
+              <img src="./assets/life-01-entry.jpg?v=76125760af" width="1080" height="1294" alt="電腦與手機的生產採集按鈕位置" loading="eager">
               <span>放大圖 01 ↗</span>
             </a>
             <figcaption>電腦與手機的生產採集按鈕位置。</figcaption>
@@ -75,34 +78,36 @@
 
         <section class="life-step" id="gather" aria-labelledby="gather-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-lightwood.gif" width="40" height="40" alt="">步驟 02 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-lightwood.gif" width="40" height="40" alt="">步驟 02 <span>／ 08</span></div>
             <h2 id="gather-title">換工時，開始採集</h2>
             <ol>
             <li>按「增加工時」。1 小時卡時可換 1 小時工時，每次可選 1、2 或 5 小時，最多累積 99 小時。正在打卡的話，先停止打卡。</li>
             <li>在法蘭城或里謝里雅堡等可傳送的地點，按「前往素材屋」，確認後會到芙蕾雅的萬能採集地（424，259）附近。</li>
             <li>選「伐木」「狩獵」或「挖掘」，確認上排有可採的材料，再按「開始採集」。看到狀態從「待命」變成選定的技能，就代表已開工。</li>
             </ol>
-            <p>伐木可以採木材和藥草，狩獵可以找食材，挖掘可以找礦石。每 4 秒採集一次，不消耗魔力。<strong>萬能採集地會從符合技能等級的材料中隨機採集，無法指定材料。</strong></p>
+            <p>伐木可以採木材和藥草，狩獵可以找食材，挖掘可以找礦石。<strong>每 6.5 秒結算一次</strong>，平均每分鐘約 9.23 次，不消耗魔力。每次成功取得 1 份，落空也會消耗工時，並在等級上限內累積採集經驗。畫面顯示「上次落空」時，下一輪會自動繼續。</p>
+            <p><strong>想看指定材料的機率，點上排的材料圖示。</strong> 狀態列的「成功率」是這一輪有收穫的總機率。大地圖依採集點的原生基礎權重判定。例如莎蓮娜（47，180）的魚翅是 5%，庫魯克斯島（388，532）是 10%。</p>
+            <p><strong>萬能採集地無法指定材料。</strong>系統先從已解鎖的材料中等機率選一種，再依採集手冊對應地點的機率判定。以伐木 1 級為例，取得材料的總機率約 <strong>73.25%</strong>，其中每次取得印度輕木的機率為 <strong>25%</strong>。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-02-gather.jpg" target="_blank" rel="noopener" aria-label="放大圖 02，增加工時、前往素材屋與開始採集的位置" data-num="02">
-              <img src="./assets/life-02-gather.jpg" width="1080" height="1504" alt="增加工時、前往素材屋與開始採集的位置" loading="lazy">
+            <a class="plate" href="./assets/life-02-gather.jpg?v=b865197915" target="_blank" rel="noopener" aria-label="放大圖 02，增加工時、前往素材屋與開始採集的位置" data-num="02" data-note="每 6.5 秒結算一次，成功才會取得材料。">
+              <img src="./assets/life-02-gather.jpg?v=b865197915" width="1080" height="1504" alt="增加工時、前往素材屋與開始採集的位置" loading="lazy">
               <span>放大圖 02 ↗</span>
             </a>
-            <figcaption>增加工時、前往素材屋與開始採集的位置。</figcaption>
+            <figcaption>增加工時、前往素材屋與開始採集的位置。每 6.5 秒結算一次，成功才會取得材料。</figcaption>
           </figure>
         </section>
 
         <section class="life-step" id="mint" aria-labelledby="mint-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-herb-apple.gif" width="40" height="40" alt="">步驟 03 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-herb-apple.gif" width="40" height="40" alt="">步驟 03 <span>／ 08</span></div>
             <h2 id="mint-title">想專採蘋果薄荷，要去哪裡？</h2>
             <p>蘋果薄荷只需要伐木 1 級。若已經在採集，先按「停止採集」，再打開左下角的「採集手冊」。選「伐木」，找到蘋果薄荷，按右側「前往」。抵達芙蕾雅（500，85）後，回採集頁選「伐木」，重新開始採集。</p>
             <p><strong>背包有紅花，按綠色「＋」卻選不到？</strong> 紅花是蘋果薄荷，可以拿來製藥。「採集道具」只放特殊採集點要求的道具，例如地圖、魔法手套、考古資料。萬能採集地可以留空。想找哪種材料，請用採集手冊查地點。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-03-mint.jpg" target="_blank" rel="noopener" aria-label="放大圖 03，手冊的伐木分頁、蘋果薄荷地點與採集道具欄" data-num="03">
-              <img src="./assets/life-03-mint.jpg" width="1080" height="1397" alt="手冊的伐木分頁、蘋果薄荷地點與採集道具欄" loading="lazy">
+            <a class="plate" href="./assets/life-03-mint.jpg?v=22893229f7" target="_blank" rel="noopener" aria-label="放大圖 03，手冊的伐木分頁、蘋果薄荷地點與採集道具欄" data-num="03" data-note="蘋果薄荷">
+              <img src="./assets/life-03-mint.jpg?v=22893229f7" width="1080" height="1397" alt="手冊的伐木分頁、蘋果薄荷地點與採集道具欄" loading="lazy">
               <span>放大圖 03 ↗</span>
             </a>
             <figcaption>手冊的伐木分頁、蘋果薄荷地點與採集道具欄。</figcaption>
@@ -111,33 +116,32 @@
 
         <section class="life-step" id="collect" aria-labelledby="collect-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-copper-bar.gif" width="40" height="40" alt="">步驟 04 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-copper-bar.gif" width="40" height="40" alt="">步驟 04 <span>／ 08</span></div>
             <h2 id="collect-title">取出收穫，選好放哪裡</h2>
             <p>上排顯示附近可能採到的物品，<strong>下排六格「採集物品背包」才是已經採到的收穫</strong>。取出前，先決定要放在哪裡。</p>
             <ul>
             <li>兩個都不勾，單人取出會放進背包。</li>
             <li>勾「存入倉庫」，存進同帳號共用的帳號倉庫。</li>
-            <li><strong>先開通「隨身銀行」</strong>，才能勾「存入銀行」，把材料存進目前角色自己的銀行。</li>
+            <li>開通隨身銀行後，可勾「存入銀行」，存進目前角色自己的銀行。</li>
             </ul>
             <p>只想拿一部分，先點下排一格，再按「取出物品」，調整數量並確認保管費。想收自己整袋的材料，保持所有格子未選取，按「單人取出」。</p>
-            <p class="reminder"><strong>不能離線採集。</strong>只關閉採集面板，角色在線時仍會繼續採集。登出或斷線後，離線期間不會取得材料。</p>
-            <p>想在遊戲中停工，請按「停止採集」。工時用完或材料放不下時，請補充工時或整理採集背包，再重新開工。</p>
+            <p class="reminder"><strong>不能離線採集。</strong>只關閉採集面板，角色在線時仍會繼續採集。要停工請按「停止採集」。離線時不採集、不扣工時，也不累積採集經驗。</p>
+            <p>若登出前仍在採集，重新登入後會自動恢復，從新的一輪 6.5 秒開始。工時用完或材料放不下時，請補充工時或整理採集背包，再重新開工。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-04-collect.jpg?v=online-only" target="_blank" rel="noopener" aria-label="放大圖 04，採集背包的上下排、存入銀行及數量確認視窗" data-num="04">
-              <img src="./assets/life-04-collect.jpg?v=online-only" width="1080" height="1534" alt="採集背包、存入銀行與費用確認。角色須保持在線，不能離線採集。" loading="lazy">
+            <a class="plate" href="./assets/life-04-collect.jpg?v=cb5b2f79ea" target="_blank" rel="noopener" aria-label="放大圖 04，採集背包的上下排、存入銀行及數量確認視窗" data-num="04" data-note="只能在線採集，離線不扣工時也不累積經驗。">
+              <img src="./assets/life-04-collect.jpg?v=cb5b2f79ea" width="1080" height="1605" alt="採集背包的上下排、存入銀行及數量確認視窗" loading="lazy">
               <span>放大圖 04 ↗</span>
             </a>
-            <figcaption>採集須保持角色在線。材料存入角色銀行須先開通隨身銀行。</figcaption>
+            <figcaption>採集背包的上下排、存入銀行及數量確認視窗。只能在線採集，離線不扣工時也不累積經驗。</figcaption>
           </figure>
         </section>
 
         <section class="life-step" id="storage" aria-labelledby="storage-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-copper-bar.gif" width="40" height="40" alt="">步驟 05 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-copper-bar.gif" width="40" height="40" alt="">步驟 05 <span>／ 08</span></div>
             <h2 id="storage-title">帳號倉庫和角色銀行怎麼互轉？</h2>
-            <p class="reminder"><strong>把材料轉入角色銀行前，須先開通「隨身銀行」。</strong></p>
-            <p>點左上角「帳號倉庫」，開啟「物品存取」。例如要把共用的銅條交給目前角色使用，照這三步操作。</p>
+            <p>點左上角「帳號倉庫」，開啟「物品存取」。<strong>來源或目的地只要選「角色銀行」，帳號就必須先開通隨身銀行。</strong>例如要把共用的銅條交給目前角色使用，照這三步操作。</p>
             <ol>
             <li>上排「來源」選 <strong>帳號倉庫</strong>。</li>
             <li>下排「移至」選 <strong>角色銀行</strong>。</li>
@@ -146,40 +150,40 @@
             <p>選好來源和目的地就能直接移動，不必先塞進背包。想把材料拿給同帳號的其他角色用，就把方向反過來。這個視窗只列可移動的材料與補給品，裝備請在一般銀行視窗領取。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-05-storage.jpg" target="_blank" rel="noopener" aria-label="放大圖 05，物品存取視窗中從帳號倉庫移到角色銀行" data-num="05">
-              <img src="./assets/life-05-storage.jpg" width="1080" height="1592" alt="物品存取視窗中從帳號倉庫移到角色銀行" loading="lazy">
+            <a class="plate" href="./assets/life-05-storage.jpg?v=5984f13679" target="_blank" rel="noopener" aria-label="放大圖 05，物品存取視窗中從帳號倉庫移到角色銀行" data-num="05" data-note="使用角色銀行前須先開通隨身銀行。">
+              <img src="./assets/life-05-storage.jpg?v=5984f13679" width="1080" height="1640" alt="物品存取視窗中從帳號倉庫移到角色銀行" loading="lazy">
               <span>放大圖 05 ↗</span>
             </a>
-            <figcaption>物品存取視窗中從帳號倉庫移到角色銀行。 材料存入角色銀行須先開通隨身銀行。</figcaption>
+            <figcaption>物品存取視窗中從帳號倉庫移到角色銀行。使用角色銀行前須先開通隨身銀行。</figcaption>
           </figure>
         </section>
 
         <section class="life-step" id="sword" aria-labelledby="sword-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-recipe-sword.gif" width="40" height="40" alt="">步驟 06 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-recipe-sword.gif" width="40" height="40" alt="">步驟 06 <span>／ 08</span></div>
             <h2 id="sword-title">不用領出材料，直接做一把長劍</h2>
+            <p class="reminder"><strong>銀行製造也需要開通。</strong> 只要「取材」或「成品」其中一列選銀行，就須先使用隨身銀行開通券。兩列都不選銀行，就能用一般方式製造。</p>
             <p><strong>鑄劍 1 級，銅條 4 根、印度輕木 20 份、60 魔幣。</strong> 配方需要銅條，只有挖到的銅礦還不能直接製造。</p>
-            <p class="reminder">下圖示範從角色銀行取材。材料存入角色銀行前，須先開通「隨身銀行」。若材料都在背包，「取材」和「成品」兩列都不勾，就能從背包取材並把長劍放回背包。</p>
             <ol>
             <li>開「製作」，選「鑄劍 → 長劍」。</li>
-            <li>材料在角色銀行，就在「取材」勾「銀行」。圖中的銅條顯示 26/4，表示銀行有 26 根，每把需要 4 根。</li>
+            <li>材料在角色銀行，就在「取材」勾「銀行」。圖中的銅條顯示 50/4，表示銀行有 50 根，每把需要 4 根。</li>
             <li>想讓長劍直接存入角色銀行，就在「成品」那一列也勾「銀行」。要放進背包，成品那列留空。</li>
             <li><strong>確認「練技模式」沒勾</strong>，數量選 1，按右下角「製造」。練技會消耗材料和魔幣，只增加技能經驗，不會產生成品。</li>
             </ol>
             <p><strong>取材和成品可以分開選。</strong> 例如從帳號倉庫扣材料，成品直接放進角色銀行。若選了銀行取材，系統只算銀行裡的材料，不會自動湊齊分散在背包和倉庫的數量。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-06-sword.jpg" target="_blank" rel="noopener" aria-label="放大圖 06，長劍的材料、銀行取材、成品入銀行及製造鍵" data-num="06">
-              <img src="./assets/life-06-sword.jpg" width="1080" height="1434" alt="長劍的材料、銀行取材、成品入銀行及製造鍵" loading="lazy">
+            <a class="plate" href="./assets/life-06-sword.jpg?v=c06e89cdba" target="_blank" rel="noopener" aria-label="放大圖 06，長劍的材料、銀行取材、成品入銀行及製造鍵" data-num="06" data-note="取材或成品選銀行，都需先開通隨身銀行。">
+              <img src="./assets/life-06-sword.jpg?v=c06e89cdba" width="1080" height="1588" alt="長劍的材料、銀行取材、成品入銀行及製造鍵" loading="lazy">
               <span>放大圖 06 ↗</span>
             </a>
-            <figcaption>長劍的材料、銀行取材、成品入銀行及製造鍵。 材料存入角色銀行須先開通隨身銀行。</figcaption>
+            <figcaption>長劍的材料、銀行取材、成品入銀行及製造鍵。取材或成品選銀行，都需先開通隨身銀行。</figcaption>
           </figure>
         </section>
 
         <section class="life-step" id="supplies" aria-labelledby="supplies-title">
           <div class="copy">
-            <div class="number"><img src="./assets/item-bread.gif" width="40" height="40" alt="">步驟 07 <span>／ 07</span></div>
+            <div class="number"><img src="./assets/item-bread.gif" width="40" height="40" alt="">步驟 07 <span>／ 08</span></div>
             <h2 id="supplies-title">再試兩張 1 級配方</h2>
             <ul>
             <li><strong>製藥｜生命力回復藥（100）</strong>　蘋果薄荷 10 份、檸檬草 1 份、10 魔幣。製藥 1 級就能做，但自己採檸檬草需要伐木 2 級。</li>
@@ -188,23 +192,55 @@
             <p>料理和藥品也能選擇將成品存入帳號倉庫，方便同帳號的其他角色取用。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-07-supplies.jpg" target="_blank" rel="noopener" aria-label="放大圖 07，回復藥和麵包的配方用量與紅字提示" data-num="07">
-              <img src="./assets/life-07-supplies.jpg" width="1080" height="1632" alt="回復藥和麵包的配方用量與紅字提示" loading="lazy">
+            <a class="plate" href="./assets/life-07-supplies.jpg?v=2b06232610" target="_blank" rel="noopener" aria-label="放大圖 07，回復藥和麵包的配方用量與紅字提示" data-num="07" data-note="藥品料理">
+              <img src="./assets/life-07-supplies.jpg?v=2b06232610" width="1080" height="1632" alt="回復藥和麵包的配方用量與紅字提示" loading="lazy">
               <span>放大圖 07 ↗</span>
             </a>
             <figcaption>回復藥和麵包的配方用量與紅字提示。</figcaption>
           </figure>
         </section>
 
+        <section class="life-step" id="fame" aria-labelledby="fame-title">
+          <div class="copy">
+            <div class="number"><img src="./assets/item-atlas-crystal.gif" width="40" height="40" alt="">步驟 08 <span>／ 08</span></div>
+            <h2 id="fame-title">免解晉階任務，聲望達標後自動提高上限</h2>
+            <p>採集和製作看同一個角色的聲望，各有不同的門檻。採集包括伐木、狩獵和挖掘，製作包括裝備、料理和製藥。</p>
+            <table class="fame-table">
+              <caption>各階段所需的角色聲望</caption>
+              <thead><tr><th scope="col">上限</th><th scope="col">採集</th><th scope="col">製作</th><th scope="col">對應稱號</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">4 級</th><td>起始</td><td>起始</td><td>—</td></tr>
+                <tr><th scope="row">6 級</th><td>3,000</td><td>4,000</td><td>刻於新月之銘</td></tr>
+                <tr><th scope="row">8 級</th><td>12,000</td><td>14,000</td><td>踏入神的領域</td></tr>
+                <tr><th scope="row">10 級</th><td>25,000</td><td>29,000</td><td>神匠</td></tr>
+              </tbody>
+            </table>
+            <div class="fame-check" hidden>
+              <label for="fame-value">輸入角色聲望，查詢技能上限</label>
+              <input id="fame-value" type="text" inputmode="numeric" autocomplete="off" value="12000" aria-describedby="fame-result">
+              <output id="fame-result" for="fame-value" aria-live="polite"></output>
+            </div>
+            <p><strong>聲望達標只提高上限，不會直接升級。</strong>例如聲望 12,000 時，採集可以練到 8 級，製作上限仍是 6 級。聲望到 14,000 後，還要把對應的製作技能練到 7 級，才能做 7 級配方。</p>
+            <p>聲望下降時會暫時限制有效等級，原本的技能經驗不會消失。進入下一階前，仍可採集或製作目前等級可用的材料與配方。</p>
+          </div>
+          <figure>
+            <a class="plate" href="./assets/life-08-fame.jpg?v=1a86c39521" target="_blank" rel="noopener" aria-label="放大圖 08，採集與製作聲望門檻、技能上限及配方提示" data-num="08" data-note="聲望達標只提高技能上限。">
+              <img src="./assets/life-08-fame.jpg?v=1a86c39521" width="1080" height="1746" alt="採集與製作聲望門檻、技能上限及配方提示" loading="eager">
+              <span>放大圖 08 ↗</span>
+            </a>
+            <figcaption>採集與製作聲望門檻、技能上限及配方提示。聲望達標只提高技能上限。</figcaption>
+          </figure>
+        </section>
+
         <section id="faq" class="life-faq" aria-labelledby="faq-title">
           <h2 id="faq-title">常見問題</h2>
-          <details open><summary>關閉採集面板後可以登出，讓角色繼續採集嗎？</summary><p>不可以。關閉面板後只要角色還在線，採集就能繼續。角色一旦離線就停止採集，離線期間不會取得材料。</p></details>
-          <details open><summary>為什麼材料不能存入角色銀行？</summary><p>材料存入角色銀行需要先開通「隨身銀行」。尚未開通可先用背包。帳號倉庫由同帳號角色共用，角色銀行只屬於目前的角色。</p></details>
+          <details open><summary>可以離線採集嗎？</summary><p>不可以。角色在線時可以關閉採集面板。離線期間不採集、不扣工時，也不累積採集經驗。登出前若仍在採集，重新登入後會從新的一輪 6.5 秒開始。</p></details>
+          <details><summary>大地圖還能用原本的職業技能採集嗎？</summary><p>可以。到對應的採集點，從角色技能欄使用伐木、狩獵或挖掘，沿用該角色的原生技能、魔力與背包規則。本文介紹的「生產採集」面板另用工時和採集背包，在普通的採集點也可以開工，依地點及有效等級抽取材料。</p></details>
+          <details><summary>為什麼銀行選項是灰色的？</summary><p>只把券放進背包還沒有開通，請在物品欄使用「隨身銀行開通券」。開通後，採集、物品存取、製造和物品欄的隨身銀行會一起解鎖。</p></details>
           <details><summary>明明有材料，為什麼可製作數量是 0？</summary><p>先核對「取材」位置。兩個選項都沒勾時會從背包取材。再檢查技能等級、紅字材料、魔幣和存放空間。</p></details>
           <details><summary>扣了材料和魔幣，卻沒看到成品？</summary><p>勾選「練技模式」只會增加技能經驗，仍會消耗材料和魔幣。若沒勾練技，請再確認「成品」是否選了銀行或倉庫。</p></details>
           <details><summary>背包蓋住製作視窗，還要重開嗎？</summary><p>點一下露出的製作視窗標題，就能把它移到前面。</p></details>
           <details><summary>「全部收取」和「單人取出」有什麼差別？</summary><p>只收自己請按「單人取出」。大量操作只處理同帳號在線且未戰鬥的角色。全部收取預設存入帳號倉庫，若勾「存入銀行」，則存到各角色自己的銀行。</p></details>
-
         </section>
         <div class="end-links"><a href="./guide.html#first-steps">← 回新手導覽</a><a href="#top">回到頁首 ↑</a></div>
       </div>
