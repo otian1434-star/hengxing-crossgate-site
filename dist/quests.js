@@ -29,7 +29,7 @@
   const node = (tag, className, content) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
-    if (content !== undefined) element.textContent = String(content);
+    if (content !== undefined) element.textContent = playerReferenceText(content);
     return element;
   };
   const addOptions = (select, values) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-Hant')).forEach(value => select.add(new Option(value, value)));
@@ -91,7 +91,7 @@
     if (entry.guide.serverNote) detail.append(node('p', 'quest-route-note', entry.guide.serverNote));
     const fields = node('dl', 'quest-fields');
     [
-      ['本服 r3 核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects],
+      ['本服核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects],
       ['經典起始地點', entry.start], ['經典必要條件', entry.requirement],
       ['必要等級', entry.guide.requiredLevel], ['建議等級', entry.suggestedLevel],
       ['經典職業限制', entry.guide.jobRestriction], ['經典時間限制', entry.timeLimit],

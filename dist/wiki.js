@@ -2,7 +2,7 @@ const wiki = window.HENGXING_WIKI;
 const make = (tag, className, value) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (value != null) node.textContent = value;
+  if (value != null) node.textContent = playerReferenceText(value);
   return node;
 };
 const icon = (file, alt) => {

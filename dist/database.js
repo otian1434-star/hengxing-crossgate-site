@@ -33,7 +33,7 @@
   const create = (tag, className, value) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (value !== undefined) node.textContent = String(value);
+    if (value !== undefined) node.textContent = playerReferenceText(value);
     return node;
   };
   const total = document.getElementById('db-total');
@@ -178,13 +178,13 @@
       block.append(list);
       dialogContent.append(block);
     } else if (item.category === '材料') {
-      dialogContent.append(fieldList([['涉及配方', `${entry.usedBy.length} 個`], ['資料狀態', entry.acquisition.some(route => route.serverRecommended) ? '含本服 r3 核對採集點；其餘線索仍為經典參考' : entry.acquisition.length ? '有經典版取得線索；請以恆星魔力遊戲內設定為準' : '本站尚未核實此材料的取得途徑']]));
+      dialogContent.append(fieldList([['涉及配方', `${entry.usedBy.length} 個`], ['資料狀態', entry.acquisition.some(route => route.serverRecommended) ? '含本服核對採集點；其餘線索仍為經典參考' : entry.acquisition.length ? '有經典版取得線索；請以恆星魔力遊戲內設定為準' : '本站尚未核實此材料的取得途徑']]));
       if (entry.acquisition.length) {
         const block = section('取得途徑');
         entry.acquisition.forEach(route => {
           const routeBlock = create('div', 'db-acquisition');
           routeBlock.append(create('strong', '', `${route.type} · ${route.method}`));
-          routeBlock.append(fieldList([['所需等級', route.rank], ['本服 r3 採集點', route.serverRecommended], ['本服 r3 替代點', route.serverAlternative], ['經典建議地點', route.recommended], ['經典採集／販售／加工線索', route.location], ['價格', route.price], ['原料', route.raw], ['配方材料', route.materials], ['補充', route.note]]));
+          routeBlock.append(fieldList([['所需等級', route.rank], ['本服採集點', route.serverRecommended], ['本服替代點', route.serverAlternative], ['經典建議地點', route.recommended], ['經典採集／販售／加工線索', route.location], ['價格', route.price], ['原料', route.raw], ['配方材料', route.materials], ['補充', route.note]]));
           block.append(routeBlock);
         });
         dialogContent.append(block);
@@ -197,9 +197,9 @@
         dialogContent.append(block);
       }
     } else if (item.category === '採集') {
-      dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['本服 r3 採集點', entry.serverRecommended], ['本服 r3 替代點', entry.serverAlternative], ['本服道具名', entry.serverName], ['經典一般地點', entry.location], ['經典建議地點', entry.recommended], ['加工／補充', entry.extra]]));
+      dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['本服採集點', entry.serverRecommended], ['本服替代點', entry.serverAlternative], ['本服道具名', entry.serverName], ['經典一般地點', entry.location], ['經典建議地點', entry.recommended], ['加工／補充', entry.extra]]));
     } else if (item.category === '技能') {
-      dialogContent.append(fieldList([['分類', entry.category], ['專屬職業', entry.job], ['技能格數', entry.slots], ['學習價格', entry.cost], ['經典初級耗魔', entry.firstRankMp], ['本服 r3 LV1 招式基礎 FP', entry.serverBaseFp], ['學習地點', entry.learn], ['技能作用', entry.description]]));
+      dialogContent.append(fieldList([['分類', entry.category], ['專屬職業', entry.job], ['技能格數', entry.slots], ['學習價格', entry.cost], ['經典初級耗魔', entry.firstRankMp], ['本服 LV1 招式基礎 FP', entry.serverBaseFp], ['學習地點', entry.learn], ['技能作用', entry.description]]));
     } else if (item.category === '寵物') {
       dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], [entry.serverNote ? '圖鑑型態屬性' : '經典屬性', entry.element], ['本服核對', entry.serverNote], ['最高成長檔（經典）', entry.growth], ['經典圖鑑標記', entry.flags], ['本服騎乘造型登錄', entry.rideModel], ['封印狀態', entry.captureStatus], ['經典一級出沒地點', entry.location], ['初始技能', entry.startingSkills], ['其他出沒線索', entry.notes], ['造型圖', entry.sprite ? '' : '原版造型待核實；目前顯示本站通用圖示']]));
       const block = section('成長檔分配');
@@ -207,7 +207,7 @@
       dialogContent.append(block);
     } else if (item.category === '任務') {
       dialogContent.append(create('p', 'db-quest-summary', entry.summary || '此任務的簡介待補。'));
-      dialogContent.append(fieldList([['本服 r3 核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects], ['經典地區', entry.region], ['經典起始地點', entry.start], ['經典必要條件', entry.requirement], ['經典建議等級', entry.suggestedLevel], ['經典任務獎賞', entry.reward], ['經典時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
+      dialogContent.append(fieldList([['本服核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects], ['經典地區', entry.region], ['經典起始地點', entry.start], ['經典必要條件', entry.requirement], ['經典建議等級', entry.suggestedLevel], ['經典任務獎賞', entry.reward], ['經典時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
       const questLink = create('a', 'db-guide-link', '閱讀本站任務路線 →');
       questLink.href = `./quests.html#${entry.id}`;
       dialogContent.append(questLink);

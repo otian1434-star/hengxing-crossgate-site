@@ -1,3 +1,9 @@
+// Preserve the source records and skill ranks such as R3 in player-facing text.
+function playerReferenceText(value) {
+  return String(value).replace(/本服 r[0-9]+\b ?/g, '本服')
+    .replace(/須將版本更新至Ver[0-9]+\.[0-9]+才能進入/g, '須更新遊戲後才能進入');
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 menuButton.addEventListener('click', () => {
