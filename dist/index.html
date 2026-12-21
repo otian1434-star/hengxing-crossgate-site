@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mac-launcher-1">
+  <link rel="stylesheet" href="./styles.css?v=repair-134db2f5">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -56,6 +56,7 @@
           <p><strong><time datetime="2026-12-18T20:00:00+08:00">12/18（五）20:00</time> 開始封測</strong>（台灣時間）<br>Android 安裝後會自動下載素材。Windows 和 Mac 完整包已內含素材，解壓縮免密碼。</p>
           <div class="download-links">
             <a class="download-help" href="#install">安裝與更新教學 ↓</a>
+            <a class="download-help" href="#windows-repair">Windows 更新修復 ↓</a>
             <a class="download-help" href="#mac-launcher-guide">Mac 多開教學 ↓</a>
             <a class="download-help" href="./guide.html">新手導覽 →</a>
           </div>
@@ -89,9 +90,40 @@
             </a>
           </div>
           <noscript>請開啟 JavaScript 以載入下載連結。</noscript>
-          <p class="download-note">電腦版請在 Google 雲端硬碟按「下載」。Windows 和 Mac 完整包都可能顯示為 4.4G，且因檔案較大無法掃描病毒。請依檔名區分，下載後核對 SHA-256。<br><strong>Mac 遊戲和多開啟動器均未以 Developer ID 簽署或通過 Apple 公證，請先閱讀下方安全提醒。</strong></p>
+          <p class="download-note">電腦版完整包請在 Google 雲端硬碟按「下載」。Windows 和 Mac 完整包都可能顯示為 4.4G，且因檔案較大無法掃描病毒。請依檔名區分，下載後核對 SHA-256。<br><strong>Mac 遊戲和多開啟動器均未以 Developer ID 簽署或通過 Apple 公證，請先閱讀下方安全提醒。</strong></p>
         </div>
       </div>
+      <article class="wrap repair-card" id="windows-repair" aria-labelledby="repair-title">
+        <div class="repair-intro">
+          <span class="repair-system">Windows 64 位元 · 已安裝遊戲</span>
+          <h3 id="repair-title">Windows 更新修復工具</h3>
+          <p>更新時出現以下任一訊息，請使用修復工具。</p>
+          <ul>
+            <li>本次更新未完成</li>
+            <li>原安裝缺少正確的 <code>pack/assets-09.hxp</code></li>
+          </ul>
+          <a class="repair-download" href="./assets/恆星魔力-Windows更新修復工具.zip?v=134db2f5897a" data-download="windowsRepair" download="恆星魔力-Windows更新修復工具.zip" aria-label="下載 Windows 更新修復工具，ZIP 約 3.2 MB">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <span>修復工具 ZIP · 3.2 MB</span><span class="download-status">點我下載</span>
+          </a>
+        </div>
+        <div class="repair-steps">
+          <h4>修復步驟</h4>
+          <ol>
+            <li>先正常登出，關閉所有遊戲和登入器視窗。</li>
+            <li>下載 ZIP，解壓縮到「下載」資料夾，執行<strong>「恆星魔力修復.exe」</strong>。</li>
+            <li>選擇原本的<strong>「恆星魔力.exe」</strong>。它和 <code>pack</code> 資料夾在同一層。</li>
+            <li>保持網路連線，看到<strong>「修復完成」</strong>後，再從原本的入口開遊戲。</li>
+          </ol>
+          <p>不用刪除檔案、重裝整包或輸入帳密。若仍有問題，請遮住個人資料，將修復工具的錯誤截圖傳給<a href="#community">官方客服</a>。</p>
+        </div>
+        <details class="repair-hash">
+          <summary>核對修復工具檔案（SHA-256）</summary>
+          <p>此工具未附數位簽章。請核對下載的 ZIP，若校驗碼不一致，請勿執行並聯絡客服。</p>
+          <p>恆星魔力-Windows更新修復工具.zip</p>
+          <code>134db2f5897a8b9751899dcf8d1d6f87cf76b7324c39a9ed0670236208da549d</code>
+        </details>
+      </article>
       <div class="wrap install" id="install">
         <h3>安裝與更新教學</h3>
         <details>
@@ -107,7 +139,7 @@
             <p class="file-check">恆星魔力-Android.apk · SHA-256<code>b8c79e0083068cef2b72b6dd85d938968d40a213602445506dce034836b261e3</code></p>
           </div>
         </details>
-        <details>
+        <details id="windows-install">
           <summary>Windows 解壓縮與啟動<small>預留 11 GB</small></summary>
           <div class="install-body">
             <ol>
@@ -115,6 +147,7 @@
               <li>將 ZIP 完整解壓縮到可寫入的資料夾。請保留 <b>pack</b> 資料夾和旁邊的所有檔案。</li>
               <li>開啟最外層的「恆星魔力.exe」。往後也請從這裡啟動遊戲。</li>
             </ol>
+            <p class="repair-ref">更新未完成或缺少正確的 pack/assets-09.hxp？請先登出並關閉所有遊戲視窗，再使用<a href="#windows-repair">Windows 更新修復工具</a>。</p>
             <p class="file-check">恆星魔力-Windows-x64-完整玩家包.zip · SHA-256<code>6c2e859f5a74730a23190f939190977805ef634d0338854291a411d0d92bc3ed</code></p>
           </div>
         </details>
@@ -175,6 +208,15 @@
     <section class="updates section" id="news">
       <div class="wrap">
         <div class="section-heading align-end"><div><p class="eyebrow">LATEST NEWS</p><h2>冒險情報站</h2></div><p>重要消息與開放資訊，將在這裡更新。</p></div>
+        <article class="news-empty" id="windows-repair-notice">
+          <img class="news-mascot" src="./assets/item-axe.gif" alt="">
+          <div>
+            <span class="pill">Windows · 更新協助</span>
+            <h3><a href="#windows-repair">更新未完成？使用 Windows 更新修復工具</a></h3>
+            <p>遇到「本次更新未完成」或「原安裝缺少正確的 pack/assets-09.hxp」，請先正常登出並關閉所有遊戲與登入器視窗。無須刪除檔案、重裝整包或輸入帳密。</p>
+            <a class="text-link" href="#windows-repair">下載修復工具與查看步驟 <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
         <article class="news-empty" id="beta-notice">
           <img class="news-mascot" src="./assets/item-seal-card.gif" alt="" loading="lazy">
           <div>
@@ -220,7 +262,7 @@
 
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="#top" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="#top">回到頂端 ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>開服日期與營運資訊如有調整，以最新公告為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
-  <script src="./site-config.js?v=android-1783" defer></script>
+  <script src="./site-config.js?v=repair-134db2f5" defer></script>
   <script src="./script.js?v=mac-launcher-1" defer></script>
 </body>
 </html>

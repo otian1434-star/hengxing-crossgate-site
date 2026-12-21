@@ -168,3 +168,30 @@
 .hero-launch{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 13px;margin:0 0 27px;color:#fff;font-weight:900;text-shadow:0 2px 9px #0a2454}.hero-launch time{font-size:clamp(1.18rem,2vw,1.65rem);color:#ffe4a0;letter-spacing:.03em}.hero-launch span{font-size:.78rem;padding:3px 8px;border:1px solid #ffffff8c;border-radius:4px;background:#102b62a8}@media(max-width:700px){.hero-launch{font-size:.82rem;margin-bottom:18px;gap:5px 9px}.hero-launch time{font-size:1.06rem}.hero-launch span{font-size:.69rem}}
 
 .hero-dates{display:grid;gap:6px;margin:0 0 27px}.hero-dates .hero-launch{margin:0}.hero-launch strong{font-size:.92rem;color:#fff}.hero-launch .date-separator{border:0;padding:0;background:none;font-size:.82rem}.news-empty p+p{margin-top:8px}@media(max-width:700px){.hero-dates{gap:4px;margin-bottom:18px}.hero-launch strong{font-size:.82rem}.hero-launch .date-separator{font-size:.75rem}}
+
+/* Windows 更新修復工具 */
+.repair-card{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:22px 42px;align-items:center;margin-top:44px;padding:30px 34px 22px;background:#fff9ec;border:2px solid #cfac68;border-radius:14px;color:#1a3258;scroll-margin-top:24px;box-shadow:0 10px 30px #06153438}
+.repair-system{font-size:.88rem;letter-spacing:.04em;color:#86501b;font-weight:800}
+.repair-intro h3{font:900 clamp(1.3rem,2.3vw,1.8rem)/1.45 'Noto Serif TC',serif;margin:6px 0 10px}
+.download .repair-card p,.repair-card li{font-size:1rem;line-height:1.75;color:#344461;margin:0;max-width:none;overflow-wrap:anywhere}
+.repair-card ul,.repair-card ol{padding-left:1.35em;margin:8px 0 16px}
+.repair-card li::marker{color:#92551e;font-weight:900}
+.repair-card li+li{margin-top:5px}
+.repair-card strong{color:#763b10;overflow-wrap:anywhere}
+.repair-card code{font:600 .96em/1.5 Consolas,monospace;color:#713b0c;overflow-wrap:anywhere}
+.repair-card li code,.repair-steps li strong,.repair-steps a{white-space:nowrap}
+.repair-steps h4{font-size:1.15rem;margin:0 0 6px}
+.repair-steps a{font-weight:800;text-decoration:underline;color:#204f96;text-underline-offset:3px}
+.repair-download{display:flex;align-items:center;justify-content:center;gap:9px;max-width:100%;width:fit-content;padding:13px 18px;border-radius:9px;background:#224f99;box-shadow:0 3px #133263;color:#fff;font-weight:800;line-height:1.4}
+.repair-download:hover,.repair-download:focus-visible{background:#153c81}
+.repair-download svg{flex:none}
+.repair-download .download-status{padding-left:12px;border-left:1px solid #a2badc;color:#ffe2a1;font-size:.9rem;white-space:nowrap}
+.repair-hash{grid-column:1/-1;border-top:1px dashed #d3bb89;padding-top:12px}
+.repair-hash summary{font-weight:800;color:#274e89;cursor:pointer;padding:5px 0}
+.download .repair-hash p{font-size:.91rem;margin-top:7px}
+.repair-hash code{display:block;user-select:all;padding:8px 12px;background:#f5e9cd;border-radius:6px;margin-top:6px}
+#install #windows-install .repair-ref a{white-space:normal}
+#windows-repair-notice{overflow-wrap:anywhere}
+@media(max-width:960px){.repair-card{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 24px 16px;margin-top:34px}.repair-intro h3{font-size:1.45rem}}
+@media(max-width:540px){.repair-card{padding:18px 16px 12px}.repair-download{width:100%;padding:12px 8px;font-size:.93rem;gap:7px}.repair-download .download-status{font-size:.8rem;padding-left:8px}.download .repair-card p,.repair-card li{font-size:.94rem}.repair-hash summary{font-size:.9rem}}
+@media(max-width:380px){.repair-download svg{display:none}.repair-download{font-size:.86rem}.repair-intro h3{font-size:1.25rem}}
