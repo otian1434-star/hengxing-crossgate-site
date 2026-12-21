@@ -36,7 +36,7 @@
       </header>
       <div class="life-wrap">
         <div class="life-intro">
-          <div><p>想自己做裝備、料理或回復藥？<strong>遊民和所有職業都能採集、製造</strong>，不必先轉職。各項技能分開累積經驗，最高 10 級，轉職後保留進度。</p>
+          <div><p>想自己做裝備、料理或回復藥？<strong>遊民和所有職業都能採集、製造</strong>，不必先轉職。各項技能分開累積經驗，最高 10 級，轉職後保留進度。<strong>採集時角色必須在線，不能離線採集。</strong></p>
             <p>第一次玩，建議先找一株蘋果薄荷，練習採集和存放。已經有銅條和印度輕木的冒險者，可以直接看<a href="#sword">第 6 步</a>，選好取材位置，打造長劍。</p></div>
           <aside class="bank" aria-labelledby="bank-title">
             <h2 id="bank-title"><img src="./assets/item-copper-bar.gif" width="38" height="38" alt="">材料要存入角色銀行？</h2>
@@ -120,14 +120,15 @@
             <li><strong>先開通「隨身銀行」</strong>，才能勾「存入銀行」，把材料存進目前角色自己的銀行。</li>
             </ul>
             <p>只想拿一部分，先點下排一格，再按「取出物品」，調整數量並確認保管費。想收自己整袋的材料，保持所有格子未選取，按「單人取出」。</p>
-            <p><strong>關視窗和停止採集有什麼差別？</strong> 關視窗後仍會繼續採集。要停工請按「停止採集」。<strong>預設勾選「離線後暫停採集」</strong>，登出後不採集、不扣工時，下次登入再繼續。工時用完或材料放不下時，請補充工時或整理採集背包，再重新開工。</p>
+            <p class="reminder"><strong>不能離線採集。</strong>只關閉採集面板，角色在線時仍會繼續採集。登出或斷線後，離線期間不會取得材料。</p>
+            <p>想在遊戲中停工，請按「停止採集」。工時用完或材料放不下時，請補充工時或整理採集背包，再重新開工。</p>
           </div>
           <figure>
-            <a class="plate" href="./assets/life-04-collect.jpg" target="_blank" rel="noopener" aria-label="放大圖 04，採集背包的上下排、存入銀行及數量確認視窗" data-num="04">
-              <img src="./assets/life-04-collect.jpg" width="1080" height="1534" alt="採集背包的上下排、存入銀行及數量確認視窗" loading="lazy">
+            <a class="plate" href="./assets/life-04-collect.jpg?v=online-only" target="_blank" rel="noopener" aria-label="放大圖 04，採集背包的上下排、存入銀行及數量確認視窗" data-num="04">
+              <img src="./assets/life-04-collect.jpg?v=online-only" width="1080" height="1534" alt="採集背包、存入銀行與費用確認。角色須保持在線，不能離線採集。" loading="lazy">
               <span>放大圖 04 ↗</span>
             </a>
-            <figcaption>採集背包的上下排、存入銀行及數量確認視窗。 材料存入角色銀行須先開通隨身銀行。</figcaption>
+            <figcaption>採集須保持角色在線。材料存入角色銀行須先開通隨身銀行。</figcaption>
           </figure>
         </section>
 
@@ -197,6 +198,7 @@
 
         <section id="faq" class="life-faq" aria-labelledby="faq-title">
           <h2 id="faq-title">常見問題</h2>
+          <details open><summary>關閉採集面板後可以登出，讓角色繼續採集嗎？</summary><p>不可以。關閉面板後只要角色還在線，採集就能繼續。角色一旦離線就停止採集，離線期間不會取得材料。</p></details>
           <details open><summary>為什麼材料不能存入角色銀行？</summary><p>材料存入角色銀行需要先開通「隨身銀行」。尚未開通可先用背包。帳號倉庫由同帳號角色共用，角色銀行只屬於目前的角色。</p></details>
           <details><summary>明明有材料，為什麼可製作數量是 0？</summary><p>先核對「取材」位置。兩個選項都沒勾時會從背包取材。再檢查技能等級、紅字材料、魔幣和存放空間。</p></details>
           <details><summary>扣了材料和魔幣，卻沒看到成品？</summary><p>勾選「練技模式」只會增加技能經驗，仍會消耗材料和魔幣。若沒勾練技，請再確認「成品」是否選了銀行或倉庫。</p></details>
