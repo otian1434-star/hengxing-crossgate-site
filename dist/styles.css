@@ -221,3 +221,22 @@
   .platform-button.mac-update{grid-template-columns:36px minmax(0,1fr) auto}
   .install summary{overflow-wrap:anywhere}
 }
+
+/* 支持恆星魔力 */
+.sponsor-link{gap:8px;background:linear-gradient(180deg,#c83a57,#9f2344);color:#fff;border:1px solid #ffdfb3;box-shadow:inset 0 2px #ffffff32,0 4px #731d38,0 9px 18px #081b4240;text-shadow:0 1px 2px #64152b}
+.sponsor-link svg{flex:none;color:#ffebb1}
+.sponsor-link:hover,.sponsor-link:focus-visible{background:linear-gradient(180deg,#d0405f,#ad254b)}
+.sponsor-link:focus-visible{outline:3px solid #ffedb8;outline-offset:4px}
+.sponsor-link[aria-disabled=true]{display:none}
+#sponsor{scroll-margin-top:24px}
+#sponsor .pill{background:#ffe5e2;color:#90213e}
+#sponsor .sponsor-link{margin-top:18px;min-height:46px;padding:0 22px}
+#sponsor p{overflow-wrap:anywhere;color:#4c5061}
+#sponsor p strong{color:#863251}
+#sponsor .news-mascot{image-rendering:pixelated}
+@media(max-width:850px){
+  .hero-actions:has(.sponsor-link[href]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:520px;gap:12px 8px}
+  .hero-actions:has(.sponsor-link[href]) .button{grid-column:span 2;white-space:nowrap;padding:0 4px}
+  .hero-actions:has(.sponsor-link[href]) .button:nth-child(-n+2){grid-column:span 3;font-size:1rem}
+}
+@media(max-width:400px){.hero-actions:has(.sponsor-link[href]) .button:nth-child(-n+2){font-size:.92rem}}

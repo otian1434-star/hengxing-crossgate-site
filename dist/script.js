@@ -44,11 +44,13 @@ document.querySelectorAll('[data-social]').forEach(link => {
   try {
     const parsed = new URL(url);
     if (!['https:', 'http:'].includes(parsed.protocol)) return;
+    if (link.dataset.social === 'sponsor' && parsed.origin !== 'https://web-hosts.net') return;
     link.href = parsed.href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.removeAttribute('aria-disabled');
-    link.querySelector('.social-state').textContent = link.dataset.social === 'lineOfficial' ? '加入官方好友' : link.dataset.social === 'lineCommunity' ? '加入玩家社群' : '前往社群';
+    const status = link.querySelector('.social-state');
+    if (status) status.textContent = link.dataset.social === 'lineOfficial' ? '加入官方好友' : link.dataset.social === 'lineCommunity' ? '加入玩家社群' : '前往社群';
   } catch { /* An incomplete URL stays unavailable. */ }
 });
 const downloadLinks = window.HENGXING_DOWNLOADS || {};
