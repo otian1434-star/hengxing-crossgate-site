@@ -76,16 +76,23 @@
       </div></div></section>
 
     <section class="feature-section" id="navigation"><div class="wrap"><div class="feature-section-head"><span>05</span><div><h2>任務導覽與釘選</h2><p>找任務、追進度、前往獵區與採集點</p></div></div><div class="feature-card-grid">
-      <article class="info-card"><h3>找任務</h3><ul><li>電腦從側欄「任務」或聊天輸入 <code>/quest</code> 開啟；可選主線、地區／支線、技能、活動、職業、寵物、每日。</li><li>找附近 NPC 可選「這張地圖」，或用「NPC 事件索引」搜尋名稱。只有可核對進度的任務顯示接取、進行中或完成狀態。</li></ul></article>
+      <article class="info-card"><h3>找任務</h3><ul><li>電腦從側欄「任務」或聊天輸入 <code>/quest</code> 開啟；可依任務類別查詢。</li><li>找附近 NPC 可選「這張地圖」，或用「NPC 事件索引」搜尋名稱。只有可核對進度的任務顯示接取、進行中或完成狀態。</li></ul></article>
       <article class="info-card"><h3>釘選與導航</h3><ul><li>在條目選「追蹤此任務」，釘選面板保留目前步驟；支援的目標可按「導航」，也可到「任務詳情」查條件。</li><li>生態調查未達標導向指定獵區，達標後導回每日任務軍官。</li><li>導航走可通行地格與一般傳送點；守衛、道具檢查或劇情傳送須先按任務條件互動。點地面或「停止目前導航」可接手；電腦按 Esc 關視窗。</li></ul></article>
-      <article class="info-card info-card-wide"><h3>找採集材料</h3><ul><li>點導覽內「材料」，或輸入 <code>/gather</code>。輸入名稱或道具編號，選伐木、狩獵、挖掘或剪取，查看相符地點與條件。</li><li>選可導航的採集點，抵達後使用自己的採集技能。若標示前置道具或位置待核對，依條目說明判斷。</li></ul></article>
+      <article class="info-card info-card-wide"><h3>找採集材料</h3><ul><li>輸入 <code>/life</code>，在「採集手冊」查材料和地點。若正在採集，先按「停止採集」。</li><li>例如要找蘋果薄荷，選「伐木」，按材料旁的「前往」。抵達芙蕾雅（500，85）後，回採集頁選伐木並開始採集。</li></ul></article>
     </div></div></section>
 
-    <section class="feature-section alt" id="crafting"><div class="wrap"><div class="feature-section-head"><span>06</span><div><h2>製作、採集與倍率</h2><p>看清工時、接續製作與技能經驗</p></div></div><div class="feature-card-grid">
-      <article class="info-card"><h3>製作工時</h3><ul><li>雙介面的配方製作均為兩倍速度。原 20 秒約為 10 秒。</li><li>單件最低等待 6 秒，原 8 秒的短配方約需 6 秒；連作還須等每件結果及背包更新。</li></ul></article>
+    <section class="feature-section alt" id="crafting"><div class="wrap"><div class="feature-section-head"><span>06</span><div><h2>製作、採集與倍率</h2><p>採集工時、取材位置與技能經驗</p></div></div>
+      <div class="feature-note" id="life-skills">
+        <strong>生活技能入門｜試玩設定</strong>
+        <p>遊民與所有職業都能採集和製造。各項生活技能分開練，最高 10 級，轉職後保留進度。輸入 <code>/life</code> 開啟採集，輸入 <code>/make</code> 開啟製作。</p>
+        <p><strong>材料存入角色銀行前，須先開通「隨身銀行」。</strong>未開通可直接從背包取材。「取材」和「成品」分開設定，要拿到物品請取消勾選「練技模式」。</p>
+        <p><a class="text-link" href="./life.html">七步圖解｜找藥草、存銀行、打造第一把長劍 →</a></p>
+      </div>
+      <div class="feature-card-grid">
+      <article class="info-card"><h3>配方製作時間</h3><ul><li>在有「接續製作」的配方介面，製作速度為兩倍。原 20 秒約為 10 秒。</li><li>單件最低等待 6 秒，原 8 秒的短配方約需 6 秒；連作還須等每件結果及背包更新。</li></ul></article>
       <article class="info-card"><h3>單件與接續製作</h3><ul><li>選生產技能與配方，按「自動放料」取背包材料。做一件用「單件製作」；備好多份材料則切「接續製作」，按「執行」或手機「製作」。</li><li>每件成功後才做下一件；手選追加寶石會沿用同種。材料、寶石、魔力不足，製作失敗或關窗都會停止。</li><li>中途按「停止接續」，目前這件會先做完。</li></ul></article>
       <article class="info-card"><h3>採集與生產經驗 3 倍</h3><ul><li>採集或製作時，原本取得 60 點技能經驗，套用倍率後可取得 180 點。</li><li>製作速度影響每次所需的時間，技能經驗倍率影響每次獲得的熟練度。</li></ul></article>
-      <article class="info-card"><h3>採集數量與背包</h3><ul><li>技能經驗倍率影響熟練度；每次取得數量依採集點及實際結果決定。</li><li>許多常用原料每格可疊 99 個，如銅、印度輕木。出發前留空格容納其他產物或下一疊。</li><li>每日任務要印度輕木 40 個時，背包一格已有 40 個即足夠。</li></ul></article>
+      <article class="info-card"><h3>採集工時與收穫</h3><ul><li>停止打卡後，1 小時卡時可換 1 小時工時。萬能採集地每 4 秒隨機採集一次，預設離線暫停。</li><li>收穫在下排六格「採集物品背包」。關閉視窗仍會繼續採集，停工請按「停止採集」。</li><li>許多常用原料每格可疊 99 個，如銅、印度輕木。出發前留空格容納其他產物或下一疊。</li><li>每日任務要印度輕木 40 個時，背包一格已有 40 個即足夠。</li></ul></article>
     </div></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="./index.html" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="https://discord.gg/eTRmebFXZ" target="_blank" rel="noopener noreferrer">加入 Discord 社群 ↗</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>遊戲內容以實際開放版本與最新公告為準。</span></div></footer>
