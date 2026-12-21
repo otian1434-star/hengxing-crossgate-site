@@ -70,7 +70,7 @@
 .install{margin-top:60px;scroll-margin-top:24px}
 .install h3{margin:0 0 18px;font:800 1.55rem 'Noto Serif TC',serif}
 .install details{border-top:1px solid #ffffff45}
-#mac-launcher-guide{scroll-margin-top:24px}
+.install details[id],#mac-update{scroll-margin-top:24px}
 .install details:last-of-type{border-bottom:1px solid #ffffff45}
 .install summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:20px 2px;font-weight:800}
 .install summary::-webkit-details-marker{display:none}
@@ -195,3 +195,29 @@
 @media(max-width:960px){.repair-card{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 24px 16px;margin-top:34px}.repair-intro h3{font-size:1.45rem}}
 @media(max-width:540px){.repair-card{padding:18px 16px 12px}.repair-download{width:100%;padding:12px 8px;font-size:.93rem;gap:7px}.repair-download .download-status{font-size:.8rem;padding-left:8px}.download .repair-card p,.repair-card li{font-size:.94rem}.repair-hash summary{font-size:.9rem}}
 @media(max-width:380px){.repair-download svg{display:none}.repair-download{font-size:.86rem}.repair-intro h3{font-size:1.25rem}}
+
+/* 三平台下載與舊玩家更新 */
+.update-paths{margin:20px 0 24px;padding:17px 20px;background:#0c214a99;border-left:3px solid #efc46f;border-radius:0 10px 10px 0;color:#edf3ff}
+.update-paths h3{font-size:1.08rem;margin:0 0 9px;color:#fff5d2}
+.update-paths ul{margin:0;list-style:none;padding:0}
+.update-paths li{font-size:.96rem;line-height:1.72;overflow-wrap:anywhere}
+.update-paths li+li{margin-top:9px}
+.update-paths a,.download-note a{color:#ffe3a3;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.download-note a{color:#234f91}
+.mac-update{grid-column:1/-1;scroll-margin-top:24px;background:#e6f4eb;color:#144e45;border-color:#6a9b88;box-shadow:inset 0 2px #fff,0 4px #467766}
+.mac-update .platform-icon{border-color:#9fc7ae;background:#fff;color:#195d4b}
+.mac-update .platform-copy small,.mac-update[href] .download-status{color:#1b594a}
+.install-body li code{font-size:.95em;overflow-wrap:anywhere;color:#ffdf9b}
+.install-body li,.install-body p{overflow-wrap:anywhere}
+@media(min-width:551px){
+  .mac-update{grid-template-columns:42px minmax(0,1fr) auto;align-items:center;min-height:84px}
+  .mac-update .platform-copy{flex-direction:row;flex-wrap:wrap;gap:2px 14px}
+  .mac-update .platform-copy strong{width:100%}
+  .mac-update .download-status{grid-column:3;grid-row:1/span 2;margin:0 5px 0 0}
+}
+@media(max-width:550px){
+  .update-paths{margin:12px 0 16px;padding:13px 14px}
+  .update-paths li{font-size:.89rem}
+  .platform-button.mac-update{grid-template-columns:36px minmax(0,1fr) auto}
+  .install summary{overflow-wrap:anywhere}
+}
