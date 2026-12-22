@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=e4ad45fb97">
+  <link rel="stylesheet" href="./styles.css?v=f3e649b314">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -58,8 +58,8 @@
             <h3>已安裝遊戲？</h3>
             <ul>
               <li><a href="#windows-install">Windows</a>　正常登出，關閉所有遊戲視窗，再開原本最外層的「恆星魔力.exe」。</li>
-              <li><a href="#mac-update-guide">Mac</a>　先備份原 App，再用 Mac 更新包更換兩個遊戲檔，保留原有素材。</li>
-              <li><a href="#android-install">Android</a>　開啟遊戲選「立即更新」。沒有提示時，可用新版 APK 覆蓋安裝，請保留原遊戲與素材。</li>
+              <li><a href="#mac-install">Mac</a>　請下載完整包。先保留原 App 和設定，確認新版能正常開啟後再整理舊檔。</li>
+              <li><a href="#android-install">Android</a>　直接用新版 APK 覆蓋安裝，請勿先解除安裝或清除資料。</li>
             </ul>
           </div>
           <div class="download-links">
@@ -74,7 +74,7 @@
           <div class="download-grid">
             <a class="platform-button" data-download="android" download aria-disabled="true">
               <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-              <span class="platform-copy"><strong>Android</strong><small>64 位元</small><small>APK 約 333 MB</small></span>
+              <span class="platform-copy"><strong>Android</strong><small>64 位元</small><small>APK 約 329 MB</small></span>
               <em class="download-status">載入中</em>
             </a>
             <a class="platform-button" data-download="windows" download aria-disabled="true">
@@ -87,23 +87,18 @@
               <span class="platform-copy"><strong>Mac</strong><small>macOS 13 以上</small><small>完整 ZIP 約 4.84 GB</small></span>
               <em class="download-status">載入中</em>
             </a>
-            <a class="platform-button mac-update" id="mac-update" data-download="macUpdate" download aria-disabled="true">
-              <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 0-2.6 7M21 4v7h-7M12 7v6l3 2"/></svg></span>
-              <span class="platform-copy"><strong>Mac 更新包</strong><small>僅供已安裝完整版的玩家</small><small>ZIP 約 213 MB</small></span>
-              <em class="download-status">載入中</em>
-            </a>
             <a class="platform-button mac-launcher" id="mac-launcher" data-download="macLauncher" aria-disabled="true">
               <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1M2 7h12"/><rect x="7" y="9" width="15" height="12" rx="2"/><path d="M7 13h15"/></svg></span>
               <span class="platform-copy"><strong>Mac 多開啟動器</strong><small>需先安裝 Mac 完整包</small><small>選用 · ZIP 約 2.25 MB</small></span>
               <em class="download-status">載入中</em>
             </a>
             <a class="android-qr" data-download="android" download aria-disabled="true">
-              <img src="./assets/android-test-qr.png?v=f7c2fb8122" width="123" height="123" alt="Android APK 下載 QR Code">
+              <img src="./assets/android-test-qr.png?v=cf923626d4" width="123" height="123" alt="Android APK 下載 QR Code">
               <span class="qr-copy">Android APK<em class="download-status">載入中</em><small>也可掃碼下載</small></span>
             </a>
           </div>
           <noscript>請開啟 JavaScript 以載入下載連結。</noscript>
-          <p class="download-note"><strong>組隊與採集的新功能需等伺服器同步更新後才能使用。</strong><br>下載後請核對 SHA-256。Mac 版尚未完成 Apple 開發者簽章與公證，若系統阻擋開啟，請停止操作並聯絡管理員。<a href="#mac-update-guide">查看 Mac 更新步驟</a></p>
+          <p class="download-note"><strong>組隊與採集的新功能需等伺服器同步更新後才能使用。</strong><br>下載後請核對 SHA-256。Mac 版尚未完成 Apple 開發者簽章與公證，若系統阻擋開啟，請停止操作並聯絡管理員。<a href="#mac-install">查看 Mac 安裝步驟</a></p>
         </div>
       </div>
       <article class="wrap repair-card" id="windows-repair" aria-labelledby="repair-title">
@@ -142,14 +137,14 @@
         <details id="android-install">
           <summary>Android 安裝與更新<small>預留 6 GB</small></summary>
           <div class="install-body">
-            <p><strong>已安裝的玩家</strong>　開啟遊戲後選「立即更新」。如果沒有提示，請下載最新 APK 覆蓋安裝。若正在下載素材，請先暫停再更新，保留原有遊戲和素材，勿解除安裝或清除資料。</p>
+            <p><strong>已安裝的玩家</strong>　上一版正式 App 可直接用新版 APK 覆蓋安裝。若正在下載素材，請先暫停再更新。請勿先解除安裝或清除資料，以保留原有素材。</p>
             <ol>
-              <li>第一次安裝請使用支援的 64 位元 Android 手機或平板，預留 6 GB 空間並連上 Wi-Fi。</li>
+              <li>第一次安裝請使用 64 位元 Android 裝置（支援 arm64-v8a 和 x86_64），預留至少 6 GB 空間並連上 Wi-Fi。</li>
               <li>安裝 APK 後開啟遊戲，會自動下載約 4.63 GB 素材。畫面會顯示下載速度和預估剩餘時間。</li>
               <li>請讓遊戲保持在前景。切到其他 App 或鎖定螢幕會暫停下載。若手動暫停，請按「繼續下載」。</li>
             </ol>
             <p>完整素材可以直接沿用。如果手機無法更新，請保留原遊戲並回報畫面提示。</p>
-            <p class="file-check">恆星魔力-Android.apk · SHA-256<code>232ec7c7cbd6b419f25ee645989ccd7a5d25a91204f7b61d17b6acb251c834bc</code></p>
+            <p class="file-check">恆星魔力-Android.apk · SHA-256<code>a30c02e2f0e3f08023ddf34787db740ce63a4fa354713747684e23dcfaef1378</code></p>
           </div>
         </details>
         <details id="windows-install">
@@ -159,42 +154,28 @@
             <p><strong>第一次安裝</strong></p>
             <ol>
               <li>請使用 64 位元 Windows（x64），預留 11 GB 空間。</li>
-              <li>將 ZIP 完整解壓縮到可寫入的資料夾。請保留 <b>pack</b> 資料夾和旁邊的所有檔案。</li>
+              <li>將 ZIP 完整解壓縮到新的可寫入資料夾。請保留 <b>pack</b> 資料夾和旁邊的所有檔案。</li>
               <li>開啟最外層的「恆星魔力.exe」。往後也請從這裡啟動遊戲。</li>
             </ol>
             <p class="repair-ref">更新未完成、素材缺少或驗證失敗？請先登出並關閉所有遊戲視窗，再使用<a href="#windows-repair">Windows 更新修復工具</a>。</p>
-            <p class="file-check">Windows 64 位元完整包（ZIP） · SHA-256<code>b4721ef6e72d142ce0fafde6064b6adc119ec3995d0b1ca19eb7aa763817624e</code></p>
+            <p class="file-check">Windows 64 位元完整包（ZIP） · SHA-256<code>73e90fa3c15340e40eb2b1d513571edd466a1af15d6f1b5a948e1285373ee23e</code></p>
           </div>
         </details>
         <details id="mac-install">
-          <summary>Mac 完整包安裝與安全提醒<small>預留 11 GB</small></summary>
+          <summary>Mac 完整包安裝與更新<small>預留 11 GB</small></summary>
           <div class="install-body">
-            <p>已經安裝完整版？請改看<a href="#mac-update-guide">Mac 更新包教學</a>，沿用原有素材。</p>
+            <p><strong>已安裝的玩家</strong>　請下載<a href="#download">Mac 完整包</a>，解壓縮到新資料夾，先保留原本的 App 和設定。確認新版能正常執行後，再整理舊檔。</p>
             <p><strong>Mac 版尚未完成 Apple 開發者簽章與公證。</strong>若系統阻擋開啟，請聯絡管理員。若提示 App 已損壞、會損害電腦或含有惡意軟體，請停止操作，勿強制開啟。<a href="https://support.apple.com/zh-tw/102445" target="_blank" rel="noopener noreferrer">Apple 官方安全說明 ↗</a></p>
             <ol>
               <li>請使用 macOS 13 以上的 Mac，支援 Intel 和 Apple Silicon。預留 11 GB 空間。</li>
               <li>在 Finder 的「下載項目」按兩下 ZIP 解壓縮。若已自動解壓縮，可直接進行下一步。</li>
-              <li>將「恆星魔力.app」移到「應用程式」後開啟。</li>
+              <li>開啟解壓縮後的「恆星魔力.app」。首次安裝可先將 App 移到「應用程式」資料夾。</li>
             </ol>
             <a class="mac-guide" href="./assets/mac-install.png" target="_blank" rel="noopener noreferrer">
               <img src="./assets/mac-install.png" width="1588" height="2204" loading="lazy" alt="Mac 下載、首次開啟與安全性提示圖解">
               查看完整安裝圖解 ↗
             </a>
-            <p class="file-check">Mac 完整包（ZIP） · SHA-256<code>fa8d70b041c4c47a0cfecc70a11e2b82e6e3a073791ec6c845cd69dc83c6507b</code></p>
-          </div>
-        </details>
-        <details id="mac-update-guide">
-          <summary>Mac 舊玩家更新<small>更新包約 213 MB</small></summary>
-          <div class="install-body">
-            <p><strong>適用於已安裝 Mac 完整包的玩家。</strong>若尚未安裝，請先下載<a href="#download">Mac 完整包</a>。</p>
-            <ol>
-              <li>關閉所有恆星魔力視窗，先複製原本的「恆星魔力.app」備份。下載<a href="#mac-update">Mac 更新包</a>，解壓縮後閱讀「請先閱讀.txt」。</li>
-              <li>在 Finder 右鍵點選原本的「恆星魔力.app」，選「顯示套件內容」並開啟 <code>Contents/MacOS</code>。請確認選到遊戲本身，別選多開啟動器。</li>
-              <li>確認資料夾中已有 <code>game-arm64</code>、<code>game-amd64</code> 和 <code>launcher</code> 三個檔案。若找不到，請先停止並核對 App。</li>
-              <li>Apple Silicon 與 Intel 都要把「更新檔」內的 <code>game-arm64</code> 和 <code>game-amd64</code> <strong>兩個檔案一起取代</strong>。保留 <code>launcher</code>、<code>Resources</code> 和原有素材。</li>
-              <li>從原本的入口開啟遊戲，不要直接執行更新檔。若系統阻擋，請停止操作並聯絡<a href="#community">管理員</a>。</li>
-            </ol>
-            <p class="file-check">恆星魔力-Mac更新.zip · SHA-256<code>0fd52f30a39aa28bc51b7f48fa1ae7d657e3cb0d3c59b64eaf5bd3bbd9a2831b</code></p>
+            <p class="file-check">Mac 完整包（ZIP） · SHA-256<code>1c03fae02bad21ac68840a885f123e809ed92bff7b1e5a4aeadbcfa369ee8392</code></p>
           </div>
         </details>
         <details id="mac-launcher-guide">
@@ -256,7 +237,8 @@
           <div>
             <span class="pill">遊戲更新</span>
             <h3>Windows、Mac 和 Android 下載包已更新</h3>
-            <p>第一次安裝請選電腦完整包或 Android APK。已安裝的玩家，Windows 關閉所有遊戲視窗後重開原入口，Mac 請使用更新包，Android 請在遊戲內選「立即更新」。</p>
+            <p>這次修正了料理升到二級後仍只顯示一級配方的問題，也降低了角色、地圖和配方畫面的資源用量。</p>
+            <p>已安裝的玩家請依平台更新。Windows 請先登出，關閉所有遊戲視窗再重開原入口。Mac 請下載完整包並保留原 App 和設定。Android 可直接用新版 APK 覆蓋安裝。</p>
             <p><strong>組隊與採集的新功能需等伺服器同步更新後才能使用。</strong></p>
             <a class="text-link" href="#download">前往三平台下載與更新教學 <span aria-hidden="true">→</span></a>
           </div>
@@ -315,7 +297,7 @@
 
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="#top" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="#top">回到頂端 ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>開服日期與營運資訊如有調整，以最新公告為準。</span></div><div class="wrap footer-partners"><a href="https://line.me/R/ti/p/@323rffot" target="_blank" rel="noopener noreferrer">網站美工｜阿柴美工 · LINE @323rffot</a><span class="partner-banner"><img src="./assets/private-server-123.gif" alt="私服123" width="88" height="31" loading="lazy"></span></div></footer>
-  <script src="./site-config.js?v=e7fc30c5e3" defer></script>
+  <script src="./site-config.js?v=a6e4d0fc5e" defer></script>
   <script src="./script.js?v=ffedf68385" defer></script>
 </body>
 </html>
