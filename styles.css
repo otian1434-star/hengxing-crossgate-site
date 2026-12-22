@@ -228,7 +228,14 @@
 .sponsor-link:hover,.sponsor-link:focus-visible{background:linear-gradient(180deg,#d0405f,#ad254b)}
 .sponsor-link:focus-visible{outline:3px solid #ffedb8;outline-offset:4px}
 .sponsor-link[aria-disabled=true]{display:none}
+.hero-actions .sponsor-link{flex-direction:column;gap:3px;padding:6px 19px;line-height:1.2}
+.hero-actions .sponsor-label{display:flex;align-items:center;gap:7px}
+.hero-actions .sponsor-link small{font-size:.79rem;font-weight:700;white-space:nowrap;color:#fff5d6}
 #sponsor{scroll-margin-top:24px}
+#sponsor .sponsor-terms{margin:0 0 12px;padding:9px 14px;display:inline-block;background:#ffede6;border-left:3px solid #b12b4b;border-radius:4px;line-height:1.65}
+#sponsor .sponsor-terms strong{color:#811937}#sponsor .sponsor-terms span{white-space:nowrap}
+@media(max-width:850px){.hero-actions:has(.sponsor-link[href]) .sponsor-link{min-height:56px}}
+@media(max-width:365px){.hero-actions .sponsor-link small{font-size:.74rem}}
 #sponsor .pill{background:#ffe5e2;color:#90213e}
 #sponsor .sponsor-link{margin-top:18px;min-height:46px;padding:0 22px}
 #sponsor p{overflow-wrap:anywhere;color:#4c5061}
