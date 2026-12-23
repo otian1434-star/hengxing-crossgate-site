@@ -6,12 +6,14 @@ window.HENGXING_LINKS = {
   discord: 'https://discord.gg/eTRmebFXZ'
 };
 
-// 更換下載檔時，請同步核對首頁的容量、SHA-256 和 Android QR Code。
+// 更換下載檔時，請同步核對首頁的容量、SHA-256 和三個手機 QR Code。
 window.HENGXING_DOWNLOADS = {
-  windows: 'https://update.hengxing2050.download/download/windows-1822.zip',
+  windows: 'https://update.hengxing2050.download/download/windows-1849.zip',
   windowsRepair: './assets/恆星魔力-Windows更新修復工具.zip?v=134db2f5897a',
-  macos: 'https://update.hengxing2050.download/download/mac-1822.zip',
+  macos: 'https://update.hengxing2050.download/download/mac-1849.zip',
+  macUpdate: 'https://update.hengxing2050.download/download/mac-update.zip',
   macLauncher: 'https://drive.google.com/file/d/1Oz6N14B-CscG7GJWcTa3txODExyWyfjT/view?usp=sharing',
   android: 'https://update.hengxing2050.download/download/android.apk',
-  ios: ''
+  ios: 'https://update.hengxing2050.download/download/ios.html',
+  testflight: 'https://testflight.apple.com/join/JQv5qXRu'
 };

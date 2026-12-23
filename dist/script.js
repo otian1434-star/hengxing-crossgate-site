@@ -66,7 +66,7 @@ document.querySelectorAll('[data-download]').forEach(link => {
       link.rel = 'noopener noreferrer';
     }
     link.removeAttribute('aria-disabled');
-    link.querySelector('.download-status').textContent = '點我下載';
+    link.querySelector('.download-status').textContent = link.dataset.action || '點我下載';
   } catch { /* An incomplete download address stays unavailable. */ }
 });
 // Open the matching platform instructions, including repeat clicks on the same hash.
