@@ -46,8 +46,8 @@
 .platform-copy strong{font-size:1.1rem}.platform-copy small{font-size:.81rem;color:#564e67;line-height:1.5}
 .download-status{grid-column:2;margin-top:7px;font-size:.87rem;font-style:normal;font-weight:900;color:#7e674b}
 .platform-button[href] .download-status{color:#81400d}
-.platform-button[download][href] .download-status::after{content:' ↓'}
-.platform-button:not([download])[href] .download-status::after{content:' ↗'}
+.platform-button[href] .download-status::after{content:' ↓'}
+.mac-launcher[href] .download-status::after{content:' ↗'}
 .mac-launcher{grid-column:1/-1;scroll-margin-top:24px;background:#ecf2ff;color:#223f79;border-color:#829ccc;box-shadow:inset 0 2px #fff9,0 4px #526b99}
 .mac-launcher .platform-icon{background:#fff;border-color:#b1c6e6;color:#315fba}
 .mac-launcher .platform-copy small{color:#405678}
