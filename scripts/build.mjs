@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -6,12 +6,14 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 mkdirSync(output, { recursive: true });
 
-for (const file of ['index.html', 'guide.html', 'life.html', 'life.css', 'life.js', 'features.html', 'atlas.html', 'jobs.html', 'database.html', 'quests.html', 'styles.css', 'guide.css', 'features.css', 'atlas.css', 'jobs.css', 'database.css', 'quests.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js', 'quests-data.js', 'quests.js']) {
+for (const file of ['index.html', 'skills.html', 'guide.html', 'life.html', 'life.css', 'life.js', 'features.html', 'atlas.html', 'jobs.html', 'database.html', 'quests.html', 'styles.css', 'guide.css', 'features.css', 'atlas.css', 'jobs.css', 'database.css', 'quests.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js', 'quests-data.js', 'quests.js']) {
   copyFileSync(path.join(root, file), path.join(output, file));
 }
 mkdirSync(path.join(output, 'assets'), { recursive: true });
 for (const file of readdirSync(path.join(root, 'assets'))) {
-  if (file === 'database') {
+  if (file === 'skills') {
+    cpSync(path.join(root, 'assets', file), path.join(output, 'assets', file), { recursive: true });
+  } else if (file === 'database') {
     for (const directory of ['pets', 'maps']) mkdirSync(path.join(output, 'assets', 'database', directory), { recursive: true });
     for (const asset of readdirSync(path.join(root, 'assets', 'database'), { withFileTypes: true })) {
       if (asset.isDirectory()) {
