@@ -53,6 +53,11 @@ document.querySelectorAll('[data-social]').forEach(link => {
     if (status) status.textContent = link.dataset.social === 'lineOfficial' ? '加入官方好友' : link.dataset.social === 'lineCommunity' ? '加入玩家社群' : '前往社群';
   } catch { /* An incomplete URL stays unavailable. */ }
 });
+if (window.HENGXING_VERSION) {
+  document.querySelectorAll('[data-game-version]').forEach(el => {
+    el.textContent = window.HENGXING_VERSION;
+  });
+}
 const downloadLinks = window.HENGXING_DOWNLOADS || {};
 document.querySelectorAll('[data-download]').forEach(link => {
   const url = downloadLinks[link.dataset.download];

@@ -11,7 +11,7 @@ GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、Jav
 
 本機檔案不依賴登入哪個 ChatGPT 帳號；切換帳號後，仍可在同一個資料夾繼續編輯。
 
-`guide.html` 是新朋友與回鍋玩家的新手導覽。`site-config.js` 集中管理 LINE 官方帳號、LINE 社群、Discord 與各平台下載網址。首頁 `#download` 提供四平台下載與 TestFlight 公開邀請，`#install` 提供安裝步驟與 SHA-256。更換檔案時，請核對首頁檔名、容量及校驗碼，並確認 Android APK、iOS 教學及 TestFlight 三張 QR Code 解碼後與各自的網址一致。頁尾的私服123 GIF 副本保存在本站的 `assets/`，與其他專案分開。
+`guide.html` 是新朋友與回鍋玩家的新手導覽。`site-config.js` 集中管理 LINE 官方帳號、LINE 社群、Discord 與各平台下載網址。正式版由 1.00.00 起算。公開版號請更新 `site-config.js` 的 `HENGXING_VERSION`，平台內部建置號不作公告版號。首頁 `#download` 提供四平台下載與 TestFlight 公開邀請，`#install` 提供安裝步驟與 SHA-256。更換檔案時，請核對首頁檔名、容量及校驗碼，並確認 Android APK、iOS 教學及 TestFlight 三張 QR Code 解碼後與各自的網址一致。頁尾的私服123 GIF 副本保存在本站的 `assets/`，與其他專案分開。
 
 `atlas.html` 是遊戲百科，提供站內搜尋、製作步驟與經典配方、材料採集地點、七種武器、八種裝備、獨立飾品介紹、掉落、1～80 級練功方向與常見問題。條目在 `wiki-data.js`，畫面邏輯在 `wiki.js`。原版資料和玩家心得只作經典版參考；恆星魔力實際數值、開放地圖與掉落條件仍須在遊戲內核對。
 
@@ -28,7 +28,7 @@ GitHub Pages 從 `main` 分支的根目錄發布。根目錄的 HTML、CSS、Jav
 
 `jobs.html` 是全職業介紹，提供六類篩選、關鍵字搜尋，以及 45 個職業的站內就職、升階流程。`jobs-data.js` 管職業清單與簡介；`jobs-guides.js` 管各職業就職步驟；`jobs-ranks.js` 管共通晉階任務與職業提醒。修改這三個檔即可更新攻略。職業清單依大宇官網的新手啟程頁整理，恆星魔力實際開放範圍與條件請依遊戲設定調整。
 
-刪檔封測時間為 2026/12/18（五）20:00 至 12/24（四）18:00，封測資料不保留至正式開服。預計正式開服時間為 12/25（五）20:00。以上均為台灣時間，如有調整以最新公告為準。LINE 官方客服 ID 為 `@753qwowj`，加入好友與玩家討論社群網址已填入 `site-config.js`。Windows 和 Mac 提供完整包，Android 提供正式 APK。Mac 既有玩家可到 `#mac-update-guide` 下載更新包。Mac 多開啟動器仍為選用工具。iPhone 和 iPad 透過 TestFlight 測試，教學位於 `#ios-install`。
+刪檔封測時間為 2026/12/18（五）20:00 至 12/24（四）18:00，封測資料不保留至正式開服。正式開服時間為 2026/12/25（五）20:00。以上均為台灣時間，如有調整以最新公告為準。LINE 官方客服 ID 為 `@753qwowj`，加入好友與玩家討論社群網址已填入 `site-config.js`。Windows 和 Mac 提供完整包，Android 提供正式 APK。Mac 既有玩家可到 `#mac-update-guide` 下載更新包。Mac 多開啟動器仍為選用工具。iPhone 和 iPad 透過 TestFlight 測試，教學位於 `#ios-install`。
 
 Mac 多開啟動器是獨立選用工具。請保留 `site-config.js` 的 `macos` 完整包網址，使用 `macLauncher` 管理多開下載。`#mac-launcher` 連到下載按鈕，`#mac-launcher-guide` 會展開步驟與工具專屬的 SHA-256。
 
