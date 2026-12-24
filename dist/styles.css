@@ -4,15 +4,18 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-art,.button,.feature-card{transition:none}}
 
 /* Keep the headline and actions clear of the slide controls at every viewport size. */
-.hero{height:max(760px,100svh);min-height:760px}
-.hero-content{position:absolute;left:50%;bottom:146px;transform:translateX(-50%);padding-top:0}
+.hero{display:grid;align-items:end;height:auto;min-height:max(760px,100svh);padding:112px 0 106px}
+.hero-content{margin-block:0;padding-top:0}
+a.hero-launch{width:fit-content}
+a.hero-launch:is(:hover,:focus-visible) time{text-decoration:underline;text-underline-offset:4px}
+#maintenance{scroll-margin-top:24px}
 .hero h1 span,.hero h1 em{display:block;white-space:nowrap}
 .hero h1{font-size:clamp(3.2rem,5.7vw,5.6rem)}
 .hero-actions{position:relative;z-index:3}
 .hero-bottom{bottom:35px;pointer-events:none}
 .slide-control{pointer-events:auto}
 .guide-home-link{margin-top:40px;background:#315fba;color:#fff;box-shadow:0 8px 22px #315fba3d}
-@media(max-width:700px){.hero{height:max(740px,100svh);min-height:740px}.hero-content{bottom:132px}.hero h1{font-size:clamp(2.6rem,10vw,3.4rem)}.hero-bottom{bottom:27px}.hero-actions{gap:9px}.hero-actions .button{padding:0 13px}}
+@media(max-width:700px){.hero{min-height:max(740px,100svh);padding:92px 0 94px}.hero h1{font-size:clamp(2.6rem,10vw,3.4rem)}.hero-bottom{bottom:27px}.hero-actions{gap:9px}.hero-actions .button{padding:0 13px}}
 @media(max-width:360px){.hero h1{font-size:2.45rem}.hero-actions .button{font-size:.78rem;padding:0 10px}}
 
 .community{background:#fff}.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.social-card{display:flex;gap:17px;align-items:flex-start;padding:28px 23px;border:1px solid #d9e5f4;border-radius:15px;background:#f5f9ff;min-height:160px;transition:transform .2s,box-shadow .2s}.social-card[href]:hover{transform:translateY(-4px);box-shadow:0 16px 35px #2f5c9e26}.social-card[aria-disabled=true]{cursor:default}.social-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:13px;background:#31bb66;color:white;font-family:Arial,sans-serif;font-size:1.55rem;font-weight:900}.discord-card .social-icon{background:#5865f2}.social-card strong,.social-card small,.social-card em{display:block}.social-card strong{font-size:1.16rem;margin:0 0 6px}.social-card small{color:#6b7b92;font-size:.86rem;line-height:1.6}.social-card em{margin-top:15px;color:#356cc2;font-size:.82rem;font-style:normal;font-weight:800}.footer-partners{display:flex;align-items:center;justify-content:space-between;gap:25px;border-top:1px solid #ffffff27;margin-top:22px;padding-top:22px;font-size:.84rem}.footer-partners>a:first-child{color:#d4e4ff}.footer-partners img{width:88px;height:31px;object-fit:contain}.header .nav{gap:23px}.header{gap:25px}
