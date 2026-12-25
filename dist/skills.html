@@ -288,7 +288,9 @@ function rankView(c, job) {
 }
 function article(c,rows=c.rows){
  const norm=c.normal,high=Math.max(1,...c.rows.map(r=>r.val||0))
- const stats=norm?[['技能欄',c.slot+' 格'],['表定學費',fmt(c.price)+' G'],['招式等級',range(c.rows)]]:[['類別','寵物'],['招式數',c.rows.length]]
+ const cap=norm&&c.prof[$('job').value]
+ if(cap)rows=rows.filter(r=>r.lv<=cap)
+ const stats=norm?[['技能欄',c.slot+' 格'],['表定學費',fmt(c.price)+' G'],cap?['職業上限',cap+' 級']:['招式等級',range(c.rows)]]:[['類別','寵物'],['招式數',c.rows.length]]
  const sub=norm?'<p><b>武器</b>'+c.weapons+'</p>':'<p>依招式編號查找，無人物學習門檻。</p>'
  const loc=norm?'<strong>學習地點與導師</strong>'+(c.locations.length?c.locations.join('<br>'):'任務索引未列固定導師'):'<strong>招式說明</strong>收錄原作寵物技能，數值依本服設定。<br>列入資料表不代表可在寵物技能店購買。'
  const body=rows.map(r=>'<tr>'+td(norm?r.lv:r.id,'lv')+td(r.name,'name')+(norm?td(fmt(r.point),'num xp'):'')+td(fmt(r.mp),'num mp')+td(r.effect+'<i style="--fraction:'+((r.val||0)/high)+'"></i>','metric')+td(r.detail,'detail')+'</tr>').join('')
@@ -339,6 +341,13 @@ $('search').oninput=filter;$('job').onchange=filter;$('jump').onchange=()=>pick(
 $('prev').onclick=()=>{if(filtered.length)pick(filtered[(filtered.indexOf(current)+filtered.length-1)%filtered.length])}
 $('next').onclick=()=>{if(filtered.length)pick(filtered[(filtered.indexOf(current)+1)%filtered.length])}
 $('mode').onclick=()=>{compare=!compare;show()};$('print').onclick=()=>{window.print()}
+const params=new URLSearchParams(location.search)
+if(professions.includes(params.get('job'))) $('job').value=params.get('job')
+const lookup=params.get('skill')
+if(lookup){
+ const target=cards.findIndex(c=>c.normal&&c.name===lookup)
+ if(target>=0){ current=target; $('search').value=lookup }
+}
 filter()
 </script>
 </body>

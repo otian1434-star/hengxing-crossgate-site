@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -12,7 +12,11 @@ for (const file of ['index.html', 'skills.html', 'guide.html', 'life.html', 'lif
 mkdirSync(path.join(output, 'assets'), { recursive: true });
 for (const file of readdirSync(path.join(root, 'assets'))) {
   if (file === 'skills') {
-    cpSync(path.join(root, 'assets', file), path.join(output, 'assets', file), { recursive: true });
+    // Avoid native recursive cpSync crashes on Windows when refreshing an existing dist.
+    const src = path.join(root, 'assets', file);
+    const dest = path.join(output, 'assets', file);
+    mkdirSync(dest, { recursive:true });
+    for (const icon of readdirSync(src)) copyFileSync(path.join(src, icon), path.join(dest, icon));
   } else if (file === 'database') {
     for (const directory of ['pets', 'maps']) mkdirSync(path.join(output, 'assets', 'database', directory), { recursive: true });
     for (const asset of readdirSync(path.join(root, 'assets', 'database'), { withFileTypes: true })) {

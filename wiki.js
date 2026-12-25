@@ -55,6 +55,7 @@ renderGear(wiki.equipment, 'wiki-equipment', 'equipment');
 renderGear(wiki.accessories, 'wiki-accessories', 'accessory');
 for (const item of wiki.leveling) {
   const card = make('article', 'wiki-entry wiki-level');
+  card.dataset.range = item.range;
   const head = make('div', 'wiki-level-head');
   head.append(make('span', '', item.range), make('h3', '', item.place));
   card.append(head, make('p', '', item.plan), make('p', 'wiki-tip', `玩家提醒｜${item.tip}`));
@@ -67,7 +68,8 @@ function searchWiki() {
   const text = query.value.trim().toLocaleLowerCase('zh-Hant');
   let visible = 0;
   for (const entry of entries) {
-    const match = !text || entry.textContent.toLocaleLowerCase('zh-Hant').includes(text);
+    const levelMatch = entry.dataset.range ? matchesTrainingLevel(text, entry.dataset.range) : null;
+    const match = levelMatch ?? (!text || entry.textContent.toLocaleLowerCase('zh-Hant').includes(text));
     entry.hidden = !match;
     if (entry.tagName === 'DETAILS' && text) entry.open = match;
     if (match) visible++;

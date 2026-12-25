@@ -18,6 +18,7 @@
   });
   const $ = id => document.getElementById(id);
   const query = $('quest-query');
+  const classic = $('quest-classic');
   const region = $('quest-region');
   const type = $('quest-type');
   const status = $('quest-status');
@@ -35,7 +36,7 @@
   const addOptions = (select, values) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-Hant')).forEach(value => select.add(new Option(value, value)));
   addOptions(region, entries.map(entry => entry.region));
   addOptions(type, entries.map(entry => entry.type));
-  $('quest-total').textContent = entries.length.toLocaleString('zh-TW');
+  $('quest-total').textContent = entries.filter(serverQuestStatus).length.toLocaleString('zh-TW');
   let filtered = entries;
   let shown = 0;
   const pageSize = 24;
@@ -44,7 +45,7 @@
     const button = node('button', 'quest-card');
     button.type = 'button';
     const top = node('span', 'quest-card-tags');
-    top.append(node('small', '', entry.region), node('small', '', entry.type), node('small', '', entry.serverEvidence?.includes('已核對') ? '本服已核互動點' : entry.serverEvidence?.includes('已對到') ? '本服有任務追蹤' : entry.serverEvidence?.includes('結案人') ? '本服有結案證據' : '經典路線待核'));
+    top.append(node('small', '', entry.region), node('small', '', entry.type), node('small', '', serverQuestStatus(entry) || '經典路線待核'));
     const art = node('img', 'quest-card-icon');
     art.src = `./assets/${typeArt[entry.type]}`;
     art.alt = '';
@@ -67,7 +68,7 @@
   }
   function update() {
     const term = query.value.trim().toLowerCase();
-    filtered = entries.filter(entry => (!term || entry.search.includes(term)) && (!region.value || entry.region === region.value) && (!type.value || entry.type === type.value));
+    filtered = entries.filter(entry => (classic.checked || serverQuestStatus(entry)) && (!term || entry.search.includes(term)) && (!region.value || entry.region === region.value) && (!type.value || entry.type === type.value));
     shown = 0;
     results.replaceChildren();
     status.textContent = `找到 ${filtered.length.toLocaleString('zh-TW')} 筆任務`;
@@ -88,6 +89,7 @@
     title.id = 'quest-dialog-title';
     top.append(title, node('p', 'quest-detail-summary', entry.summary || '經典版任務資料'));
     detail.append(top);
+    if (!serverQuestStatus(entry)) detail.append(node('p','quest-route-note','經典版參考。本服尚未核對這條路線，請先確認任務是否開放。'));
     if (entry.guide.serverNote) detail.append(node('p', 'quest-route-note', entry.guide.serverNote));
     const fields = node('dl', 'quest-fields');
     [
@@ -118,32 +120,39 @@
     detail.append(route);
     if (entry.name.endsWith('就職')) {
       const job = node('a', 'quest-job-link', '閱讀本站職業流程 →');
-      job.href = `./jobs.html#job-${encodeURIComponent(entry.name.slice(0, -2))}`;
+      job.href = jobGuideURL(entry.name);
       detail.append(job);
     }
     if (setHash) {
       try { history.replaceState(null, '', `#${entry.id}`); }
       catch { location.hash = entry.id; }
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
+  classic.addEventListener('change', update);
   query.addEventListener('input', update);
   region.addEventListener('change', update);
   type.addEventListener('change', update);
   more.addEventListener('click', appendPage);
-  $('quest-reset').addEventListener('click', () => { query.value = ''; region.value = ''; type.value = ''; update(); query.focus(); });
+  $('quest-reset').addEventListener('click', () => { classic.checked = false; query.value = ''; region.value = ''; type.value = ''; update(); query.focus(); });
   $('quest-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
-    if (!location.hash.startsWith('#quest-')) return;
+    if (dialog.open || !entries.some(entry => '#' + entry.id === location.hash)) return;
     try { history.replaceState(null, '', location.pathname + location.search); }
     catch { location.hash = ''; }
   });
   const params = new URLSearchParams(location.search);
   if (params.get('q')) query.value = params.get('q');
   if (params.get('region') && [...region.options].some(option => option.value === params.get('region'))) region.value = params.get('region');
-  update();
-  const selected = entries.find(entry => `#${entry.id}` === location.hash);
-  if (selected) open(selected, false);
+  function showLinkedQuest() {
+    const selected = entries.find(entry => '#' + entry.id === location.hash);
+    if (selected && !serverQuestStatus(selected)) classic.checked = true;
+    update();
+    if (selected) open(selected, false);
+    else if (dialog.open) dialog.close();
+  }
+  window.addEventListener('hashchange', showLinkedQuest);
+  showLinkedQuest();
 })();

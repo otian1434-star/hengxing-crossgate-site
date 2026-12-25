@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142b5b">
-  <meta name="description" content="恆星魔力官方遊戲設定與特色介紹。戰鬥技能經驗 2 倍，採集與生產經驗 3 倍。另有便利功能、玩家拍賣行、線上商城及每日任務說明。">
+  <meta name="description" content="恆星魔力伺服器基本設定與目前未開放的內容。人物最高 130 級，45 種職業，最高第 5 階（四轉）。戰鬥技能經驗 2 倍，採集與製作技能經驗 3 倍，每個來源 IP 最多五開。">
   <title>特色介紹｜恆星魔力</title>
   <link rel="icon" type="image/png" href="./assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./features.css?v=07fe666aa9">
+  <link rel="stylesheet" href="./styles.css?v=575dcc35dc">
+  <link rel="stylesheet" href="./features.css?v=bab12225b2">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -22,25 +22,62 @@
   </header>
   <main id="main">
     <section class="feature-hero"><div class="wrap"><p class="eyebrow light">HENGXING · GAME FEATURES</p><h1>特色介紹</h1><p>從日常練功到交易、任務與生產，依主題快速找到操作方式與重要規則。</p></div></section>
-    <nav class="feature-jump" aria-label="特色主題"><div class="wrap"><a href="#settings">官方遊戲設定</a><a href="#convenience">便利功能</a><a href="#auction">玩家拍賣行</a><a href="#shop">線上商城</a><a href="#daily">每日任務</a><a href="#navigation">任務導覽</a><a href="#crafting">製作與採集</a></div></nav>
+    <nav class="feature-jump" aria-label="特色主題"><div class="wrap"><a href="#settings">伺服器基本設定</a><a href="#unavailable">未開放內容</a><a href="#convenience">便利功能</a><a href="#auction">玩家拍賣行</a><a href="#shop">線上商城</a><a href="#monthly-pass">月卡福利</a><a href="#daily">每日任務</a><a href="#navigation">任務導覽</a><a href="#crafting">製作與採集</a></div></nav>
 
     <section class="feature-section alt" id="settings" aria-labelledby="settings-title">
       <div class="wrap">
-        <div class="feature-section-head"><span aria-hidden="true">✦</span><div><h2 id="settings-title">官方遊戲設定</h2><p>技能經驗倍率</p></div></div>
+        <div class="server-lead">
+          <div class="feature-section-head"><span aria-hidden="true">✦</span><div><p>恆星魔力</p><h2 id="settings-title">伺服器基本設定</h2></div></div>
+          <dl class="server-limit"><dt>多開限制</dt><dd>每個來源 IP 最多五開</dd></dl>
+        </div>
         <div class="feature-note">
           <strong>伺服器例行維護</strong>
           <p><time datetime="18:00">每週三 18:00</time>（台灣時間）進行例行維護並重啟伺服器，請提前登出。<a class="text-link" href="./index.html#maintenance">查看維護公告 →</a></p>
         </div>
-        <div class="feature-card-grid">
-          <article class="info-card"><h3>戰鬥技能經驗 2 倍</h3><p>練習戰鬥技能時，原本能獲得 10 點技能經驗，現在可獲得 <strong>20 點</strong>。這項加成適用於戰鬥技能，與角色升級經驗分開計算。</p></article>
-          <article class="info-card"><h3>採集與生產經驗 3 倍</h3><p>採集材料或製作物品時，原本能獲得 10 點技能經驗，現在可獲得 <strong>30 點</strong>。每次取得的材料數量仍依採集結果而定。</p></article>
+        <div class="setting-columns">
+          <table class="setting-table">
+            <caption><img src="./assets/item-extra-bow.gif" alt="" width="30" height="30">人物與職業</caption>
+            <tbody>
+              <tr><th scope="row">人物等級上限</th><td>130 級</td></tr>
+              <tr><th scope="row">職業數量</th><td>45 種</td></tr>
+              <tr><th scope="row">職業晉階</th><td>最高第 5 階（四轉）</td></tr>
+              <tr><th scope="row">初始技能格</th><td>10 格</td></tr>
+              <tr><th scope="row">戰鬥職業技能</th><td>最高 10 級<span class="setting-condition">，依職業限制</span></td></tr>
+              <tr><th scope="row">全民採集與製作</th><td>依聲望最高 10 級</td></tr>
+            </tbody>
+          </table>
+          <table class="setting-table">
+            <caption><img src="./assets/item-atlas-crystal.gif" alt="" width="30" height="30">經驗與掉寶</caption>
+            <tbody>
+              <tr><th scope="row">人物經驗</th><td>1 倍</td></tr>
+              <tr><th scope="row">寵物經驗</th><td>1 倍</td></tr>
+              <tr><th scope="row">戰鬥技能經驗</th><td>2 倍</td></tr>
+              <tr><th scope="row">採集技能經驗</th><td>3 倍</td></tr>
+              <tr><th scope="row">製作技能經驗</th><td>3 倍</td></tr>
+              <tr><th scope="row">掉寶倍率</th><td>1 倍</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="setting-example">以原本獲得 10 點技能經驗為例，練習戰鬥技能可獲得 <strong>20 點</strong>，採集或製作可獲得 <strong>30 點</strong>。採集數量仍依實際結果而定。</p>
+        <section class="unavailable" id="unavailable" aria-labelledby="unavailable-title">
+          <h3 id="unavailable-title">目前未開放的內容</h3>
+          <ul>
+            <li>刻印師職業<strong>（刻印技能仍可使用）</strong></li>
+            <li>超級職</li>
+            <li>第 6、7 階職業晉升</li>
+            <li>精靈變身系統</li>
+            <li>寵物穿戴裝備</li>
+            <li>技之回廊</li>
+          </ul>
+        </section>
       </div>
     </section>
 
     <section class="feature-section" id="convenience"><div class="wrap"><div class="feature-section-head"><span>01</span><div><h2>便利功能</h2><p>練功、補給與移動的常用操作</p></div></div>
       <div class="feature-note"><strong>入口與使用時機</strong><p>電腦從畫面下方「功能」開啟；手機點「功能」，血魔池也可從人物頭像下方進入。切換自動遇敵、打卡或奔跑後，可回選單查看狀態。戰鬥中可調整自動戰鬥、戰鬥加速，並預先切換下一次自動遇敵；回城、鑑定、修理與血魔池請在戰鬥結束後使用。</p></div>
       <div class="feature-card-grid">
+        <article class="info-card"><h3>背包與銀行</h3><p>背包開放兩頁，每頁 20 格，共 40 格。銀行可切換背包頁面，批量存入只處理當頁勾選的物品，換頁會清除勾選。第三、四頁尚未開放。</p></article>
+        <article class="info-card"><h3>組隊與任務同步</h3><p>隊長可在「功能 → 名單」選擇隊員並確認轉移隊長。一般任務可跟隨隊長進行，隊員能在名單關閉同步。需要自行回答或做重要選擇時，請各自交談。</p></article>
         <article class="info-card"><h3>回城（回程）</h3><ul><li>點「功能 → 回城」，返回法蘭城東門內側（242,88）。組隊時由隊長操作。</li><li>每日任務軍官在（239,83）；採集完軍需材料可先回城再交件。</li></ul></article>
         <article class="info-card"><h3>自動遇敵</h3><ul><li>在能遇怪的野外或迷宮開啟；角色留在原地，約每 10 秒嘗試遇敵一次，戰鬥期間暫停，戰後繼續。</li><li>組隊由隊長觸發。可先導航至每日調查獵區，再開啟功能；離開前點同一項關閉。</li></ul></article>
         <article class="info-card"><h3>隨身打卡</h3><ul><li>有剩餘卡時時，點「隨身打卡」開始計時，再點一次停卡。建議抵達練功地點後再開。</li><li>「卡時小撲滿（1H）」補充一小時卡時；補充後仍可自行決定何時打卡。每日盲盒或綁定商城取得的撲滿無法交易。</li></ul></article>
@@ -69,6 +106,44 @@
         <article><h4>洗檔藥水碎片</h4><span>100 點 · 每週 2 個</span><p>集滿 20 個可換寵物洗檔藥水，重骰所選寵物的天生掉檔。</p></article>
         <article><h4>生命／魔力結晶</h4><span>小、大規格各每週 1 件</span><p>購買時核對規格所在貨架與幣別。</p></article>
       </div><div class="feature-note"><strong>重置與堆疊</strong><p>每日限額於台灣時間 00:00 更新；每週限額於週日 00:00 更新。微型寵物經驗瓶、技能經驗草（小）、高級封印卡包、洗檔藥水碎片及四種生命／魔力結晶，相同品項且綁定狀態相同時，每格可疊 20 件。</p></div>
+      <section id="monthly-pass" class="monthly-pass" aria-labelledby="pass-title">
+        <header class="pass-heading">
+          <div>
+            <h3 id="pass-title">月卡福利</h3>
+            <p>同一帳號的所有角色共用。</p>
+          </div>
+          <div class="pass-price">
+            <span>開通費用</span>
+            <strong>299 商城幣</strong><span>／30 天</span>
+          </div>
+        </header>
+        <div class="pass-content">
+          <p class="pass-status"><strong>開通或續期前</strong>，請先核對確認視窗中的天數與金額。若顯示其他金額，請先取消。</p>
+          <p class="pass-steps">點畫面上方的「活動」喇叭，選「月卡福利」→「開通月卡」。開通後立即生效，提前續購會從原到期時間再延長 30 天。</p>
+          <div class="pass-details">
+            <div>
+              <h4>每日獎勵</h4>
+              <p>每個帳號每天可領一次，臺灣時間 00:00 重置。請先切換到想收獎勵的角色，再按「領取每日獎勵」。</p>
+              <ul>
+                <li>聲望 <strong>100</strong></li>
+                <li>卡時小撲滿（1H）和技能經驗草（小）各 <strong>1 個</strong>，兩者皆不可交易。</li>
+              </ul>
+              <p class="pass-choice">每天另選一項<br><strong>5,000 魔幣</strong> 或 <strong>50 綁定商城幣</strong></p>
+            </div>
+            <div>
+              <h4>月卡有效期間</h4>
+              <ul>
+                <li>帳號共用 <strong>20 格臨時背包</strong>，手動整疊存取。到期後仍可取回原有物品。</li>
+                <li>採集背包從 6 格增至 <strong>7 格</strong>，卡時上限從 6 小時升至 <strong>8 小時</strong>，血魔池注入按 <strong>100%</strong> 計算。</li>
+                <li>可開啟戰後免費自動修理，適用於身上已鑑定的裝備和首飾。</li>
+                <li>可自訂帳號共用的銷毀清單。勾選自動銷毀後，只清除當場戰鬥新取得的指定道具。</li>
+                <li>在大地圖選擇已解鎖的目的地。組隊時由隊長操作，隊員也須有到訪或開石紀錄。法蘭城、里謝里雅堡及同區移動免費，跨區按人收取魔幣，確認前請核對費用。</li>
+                <li>在「生產與採集 → 採集」指定一種可採材料，原地開始採集。只啟動目前角色，未採到仍扣工時。<a href="./life.html#gather">查看採集圖解</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
     </div></section>
 
     <section class="feature-section alt" id="daily"><div class="wrap">
@@ -103,7 +178,7 @@
         <p class="card-footnote">表列魔幣為固定獎勵，盲盒隨機開出的魔幣另計。交付前請確認背包有空位，領獎後身上的魔幣也不會超過上限。</p>
       </article>
       <article class="info-card info-card-wide"><h3>軍需物資徵收</h3><p>每次從食物、藥水、材料或裝備抽一項，以軍官指定品名與數量為準。</p><div class="info-columns three"><div><h4>初階 · Lv.30～49</h4><ul><li>麵包 9 個或生命力回復藥（200）9 瓶。</li><li>銅條 20、印度輕木 40、麻布 20，擇一指定。</li><li>同款 3 級武器或防具 2 件。</li></ul></div><div><h4>中階 · Lv.50～69</h4><ul><li>漢堡 40 個或生命力回復藥（400）9 瓶。</li><li>銀條 20、鐵杉 40、毛氈 20，擇一指定。</li><li>同款 5 或 6 級武器／防具 2 件。</li></ul></div><div><h4>高階 · Lv.70 以上</h4><ul><li>指定壽喜鍋餐盒或魚翅湯餐盒 1 個，或生命力回復藥（600）9 瓶。</li><li>白金條 20、梣 40、莎蓮娜線 20，擇一指定。</li><li>指定 7 或 8 級武器／防具 1 件。</li></ul></div></div></article>
-      <article class="info-card"><h3>魔物生態調查</h3><ul><li><b>初階：</b>指定海底洞窟擊殺水龍蜥 40 隻。</li><li><b>中階：</b>雪山擊殺當日指定的喪屍或地獄妖犬 50 隻；只計指定物種。</li><li><b>高階：</b>當日指定區域與物種擊殺 60 隻；地點可能是詛咒的迷宮地下 31～39 樓（詔三）、冰之洞窟或龍城外圍。</li><li>在指定區域交戰獲勝後累計；每 5 隻提示一次，達標也提醒。釘選後按「導航」前往獵區。</li></ul></article>
+      <article class="info-card"><h3>魔物生態調查</h3><ul><li><b>初階：</b>指定海底洞窟擊殺水龍蜥 40 隻。</li><li><b>中階：</b>雪山擊殺當日指定的喪屍或地獄妖犬 50 隻；只計指定物種。</li><li><b>高階：</b>當日指定區域與物種擊殺 60 隻；地點可能是詛咒的迷宮地下 31～39 樓（咒三）、冰之洞窟或龍城外圍。</li><li>在指定區域交戰獲勝後累計；每 5 隻提示一次，達標也提醒。釘選後按「導航」前往獵區。</li></ul></article>
       <article class="info-card"><h3>寵物培育委託</h3><ul><li><b>初階：</b>野生樹精或水龍蜥 1 隻，不限等級、檔次；須有本服可核對的野外封印紀錄，孵化寵不符資格。</li><li><b>中階：</b>Lv.25 以上黃蜂或螳螂 1 隻。</li><li><b>高階：</b>Lv.40 以上水藍鼠、大地鼠或丘比特 1 隻。</li><li>交件前設為待命。畫面只列合格寵物；同種多隻時核對欄位。</li></ul></article>
       <article class="info-card info-card-wide">
         <h3>每日幸運盲盒</h3>
@@ -114,7 +189,7 @@
             <ul>
               <li>2,000 魔幣</li>
               <li>綁定卡時小撲滿（1H）</li>
-              <li>生命力回復藥（1000）6 瓶</li>
+              <li>生命力回復藥（1000）3 瓶</li>
             </ul>
           </div>
           <div>
@@ -156,10 +231,10 @@
       <article class="info-card"><h3>配方製作時間</h3><ul><li>在有「接續製作」的配方介面，製作速度為兩倍。原 20 秒約為 10 秒。</li><li>單件最低等待 6 秒，原 8 秒的短配方約需 6 秒；連作還須等每件結果及背包更新。</li></ul></article>
       <article class="info-card"><h3>單件與接續製作</h3><ul><li>選生產技能與配方，按「自動放料」取背包材料。做一件用「單件製作」；備好多份材料則切「接續製作」，按「執行」或手機「製作」。</li><li>每件成功後才做下一件；手選追加寶石會沿用同種。材料、寶石、魔力不足，製作失敗或關窗都會停止。</li><li>中途按「停止接續」，目前這件會先做完。</li></ul></article>
       <article class="info-card"><h3>採集與生產經驗 3 倍</h3><ul><li>採集或製作時，原本取得 60 點技能經驗，套用倍率後可取得 180 點。</li><li>製作速度影響每次所需的時間，技能經驗倍率影響每次獲得的熟練度。</li></ul></article>
-      <article class="info-card"><h3>採集工時與收穫</h3><ul><li>停止打卡後，1 小時卡時可換 1 小時工時。「生產採集」面板每 6.5 秒結算一次，成功取得 1 份。落空仍消耗工時，並在上限內累積經驗。</li><li>萬能採集地隨機選取已解鎖的材料，再依手冊對應地點的機率判定。點上排材料圖示可查單項機率。</li><li><strong>採集必須保持角色在線，不能離線採集。</strong>離線時不採集、不扣工時，也不累積採集經驗。若登出前仍在採集，重新登入後會自動恢復，從新的一輪 6.5 秒開始。</li><li>只關閉採集面板，角色在線時仍會繼續採集。要停工請按「停止採集」。收穫在下排六格「採集物品背包」。</li><li>大地圖仍可從角色技能欄使用原職業採集技能，依原生技能、魔力與背包規則處理。</li><li>許多常用原料每格可疊 99 個，如銅、印度輕木。出發前留空格容納其他產物或下一疊。</li><li>每日任務要印度輕木 40 個時，背包一格已有 40 個即足夠。</li></ul></article>
+      <article class="info-card"><h3>採集工時與收穫</h3><ul><li>停止打卡後，1 小時卡時可換 1 小時工時。「生產採集」面板每 6.5 秒結算一次，成功取得 1 份。落空仍消耗工時，並在上限內累積經驗。</li><li>在萬能採集地，一般採集會隨機選取已解鎖的材料，再依手冊對應地點的機率判定。<a href="#monthly-pass">月卡</a>有效期間可指定一種材料，沒採到也會扣工時。點上排材料圖示可查單項機率。</li><li><strong>採集必須保持角色在線，不能離線採集。</strong>離線時不採集、不扣工時，也不累積採集經驗。若登出前仍在採集，重新登入後會自動恢復，從新的一輪 6.5 秒開始。</li><li>只關閉採集面板，角色在線時仍會繼續採集。要停工請按「停止採集」。收穫放在下排的「採集物品背包」，一般有 6 格，月卡有效期間有 7 格。</li><li>大地圖仍可從角色技能欄使用原職業採集技能，依原生技能、魔力與背包規則處理。</li><li>許多常用原料每格可疊 99 個，如銅、印度輕木。出發前留空格容納其他產物或下一疊。</li><li>每日任務要印度輕木 40 個時，背包一格已有 40 個即足夠。</li></ul></article>
     </div></div></section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><a href="./index.html" class="footer-brand"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="https://discord.gg/eTRmebFXZ" target="_blank" rel="noopener noreferrer">加入 Discord 社群 ↗</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>遊戲內容以實際開放版本與最新公告為準。</span></div></footer>
-  <script src="./script.js" defer></script>
+  <script src="./script.js?v=2a44524b26" defer></script>
 </body>
 </html>

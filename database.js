@@ -20,10 +20,10 @@
     const description = routes.length ? `${methods || subtype} · ${material.usedBy.length} 個配方` : `取得途徑待核實 · ${material.usedBy.length} 個配方`;
     add('材料', subtype, material, material.name, material.image, description, [material.usedBy.join(' '), material.categories.join(' '), ...routes.flatMap(route => Object.values(route).filter(value => typeof value === 'string'))].join(' '));
   });
-  source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.serverRecommended || entry.serverAlternative || entry.recommended || entry.location || '請看詳情'}`, [entry.location, entry.recommended, entry.serverRecommended, entry.serverAlternative, entry.serverName].join(' ')));
-  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.name, `assets/${skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.job || '一般職業'}`, [skill.learn, skill.description].join(' ')));
-  source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite || 'assets/pet-unknown.svg', `${pet.group} · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
-  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${quest.region} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
+  source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.serverRecommended || entry.serverAlternative || '經典參考 · ' + (entry.recommended || entry.location || '請看詳情')}`, [entry.location, entry.recommended, entry.serverRecommended, entry.serverAlternative, entry.serverName].join(' ')));
+  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.serverName || skill.name, `assets/${skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.serverDescription || skill.description}`, [skill.name, skill.learn, skill.serverLocations, skill.description].join(' ')));
+  source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite || 'assets/pet-unknown.svg', `經典參考 · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
+  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${serverQuestStatus(quest) || '經典待核'} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
   source.maps.forEach(map => add('地圖', map.region, map, map.name, map.image || '', `${map.region} · ${map.summary || '查看地圖與抵達資訊'}`, map.route));
   const dropIcons = { '魔石':'item-magic-stone.gif', '綠頭盔':'item-green-helmet.gif', '紅頭盔':'item-red-helmet.gif', '怪物圖鑑卡':'item-goblin-card.gif', '艾裡克的大劍／樹苗':'item-eric-sword.gif', '神聖油':'item-holy-oil.gif' };
   (window.HENGXING_WIKI?.drops || []).forEach(drop => add('掉落', drop.target, drop, drop.name, `assets/${dropIcons[drop.name] || 'item-atlas-crystal.gif'}`, `${drop.target} · ${drop.where}`, drop.use));
@@ -47,7 +47,9 @@
   const more = document.getElementById('db-more');
   const dialog = document.getElementById('db-dialog');
   const dialogContent = document.getElementById('db-dialog-content');
-  total.textContent = items.length.toLocaleString('zh-TW');
+  const classic = document.getElementById('db-classic');
+  const visibleItems = () => items.filter(item => item.category !== '任務' || classic.checked || serverQuestStatus(item.record));
+  classic.addEventListener('change', () => setCategory(activeCategory));
   date.textContent = source.updatedAt || source.classic.generatedAt;
   let activeCategory = '全部';
   let shown = 0;
@@ -80,10 +82,15 @@
 
   function setCategory(category) {
     activeCategory = category;
+    classic.closest('label').hidden = !['全部','任務'].includes(category);
+    const inScope = visibleItems();
+    total.textContent = inScope.length.toLocaleString('zh-TW');
+    categoryRoot.querySelector('[data-category="全部"] small').textContent = total.textContent;
+    categoryRoot.querySelector('[data-category="任務"] small').textContent = inScope.filter(item => item.category === '任務').length;
     [...categoryRoot.querySelectorAll('button')].forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     filter.replaceChildren(new Option('全部細分類', ''));
     if (category !== '全部') {
-      const types = [...new Set(items.filter(item => item.category === category).map(item => item.subtype))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+      const types = [...new Set(inScope.filter(item => item.category === category).map(item => item.subtype))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
       types.forEach(type => filter.add(new Option(type, type)));
     }
     filter.disabled = category === '全部';
@@ -106,7 +113,7 @@
     button.type = 'button';
     button.append(iconFor(item, true));
     const text = create('span', 'db-card-body');
-    text.append(create('small', 'db-card-type', item.category === '全部' ? item.subtype : `${item.category} · ${item.subtype}`), create('strong', '', item.title), create('span', 'db-card-description', item.description));
+    text.append(create('small', 'db-card-type', item.category === '練功' ? '練功 · 本服地圖' : item.category === '全部' ? item.subtype : `${item.category} · ${item.subtype}`), create('strong', '', item.title), create('span', 'db-card-description', item.description));
     button.append(text, create('span', 'db-card-arrow', '›'));
     button.addEventListener('click', () => openDetail(item));
     return button;
@@ -124,7 +131,7 @@
 
   function update() {
     const keyword = query.value.trim().toLowerCase();
-    matched = items.filter(item => (activeCategory === '全部' || item.category === activeCategory) && (!filter.value || item.subtype === filter.value) && (!keyword || item.haystack.includes(keyword)));
+    matched = visibleItems().filter(item => (activeCategory === '全部' || item.category === activeCategory) && (!filter.value || item.subtype === filter.value) && (item.category === '練功' ? (matchesTrainingLevel(keyword, item.record.range) ?? item.haystack.includes(keyword)) : item.haystack.includes(keyword)));
     results.replaceChildren();
     shown = 0;
     status.textContent = `找到 ${matched.length.toLocaleString('zh-TW')} 筆資料${keyword ? ` · 搜尋「${query.value.trim()}」` : ''}`;
@@ -133,7 +140,7 @@
   }
 
   function row(label, value) {
-    if (!value || value === '--' || value === '---') return null;
+    if (value == null || value === '' || value === '--' || value === '---') return null;
     const line = create('div', 'db-detail-row');
     line.append(create('dt', '', label), create('dd', '', value));
     return line;
@@ -199,9 +206,11 @@
     } else if (item.category === '採集') {
       dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['本服採集點', entry.serverRecommended], ['本服替代點', entry.serverAlternative], ['本服道具名', entry.serverName], ['經典一般地點', entry.location], ['經典建議地點', entry.recommended], ['加工／補充', entry.extra]]));
     } else if (item.category === '技能') {
-      dialogContent.append(fieldList([['分類', entry.category], ['專屬職業', entry.job], ['技能格數', entry.slots], ['學習價格', entry.cost], ['經典初級耗魔', entry.firstRankMp], ['本服 LV1 招式基礎 FP', entry.serverBaseFp], ['學習地點', entry.learn], ['技能作用', entry.description]]));
+      const link = create('a', 'db-guide-link', '查技能倍率、耗魔與各職階上限 →');
+      link.href = './skills.html?skill=' + encodeURIComponent(item.title);
+      dialogContent.append(link,fieldList([['技能類別', entry.category], ['經典名稱', entry.name !== item.title ? entry.name : ''], ['技能格數', entry.slots], ['學習價格', entry.cost], ['本服一級基礎耗魔', entry.serverBaseFp], ['本服導師位置', entry.serverLocations?.join(' ／ ') || '未列出固定導師'], ['技能效果', entry.serverDescription || entry.description]]));
     } else if (item.category === '寵物') {
-      dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], [entry.serverNote ? '圖鑑型態屬性' : '經典屬性', entry.element], ['本服核對', entry.serverNote], ['最高成長檔（經典）', entry.growth], ['經典圖鑑標記', entry.flags], ['本服騎乘造型登錄', entry.rideModel], ['封印狀態', entry.captureStatus], ['經典一級出沒地點', entry.location], ['初始技能', entry.startingSkills], ['其他出沒線索', entry.notes], ['造型圖', entry.sprite ? '' : '原版造型待核實；目前顯示本站通用圖示']]));
+      dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], [entry.serverNote ? '圖鑑型態屬性' : '經典屬性', entry.element], ['本服核對', entry.serverNote], ['最高成長檔（經典）', entry.growth], ['經典圖鑑標記', entry.flags], ['本服騎乘造型登錄', entry.rideModel], ['封印狀態', entry.captureStatus], ['經典一級出沒地點', entry.location], ['經典初始技能', entry.startingSkills], ['經典出沒線索', entry.notes], ['造型圖', entry.sprite ? '' : '原版造型待核實；目前顯示本站通用圖示']]));
       const block = section('成長檔分配');
       block.append(fieldList(Object.entries(entry.stats)));
       dialogContent.append(block);
@@ -213,7 +222,7 @@
       dialogContent.append(questLink);
       if (entry.name.endsWith('就職')) {
         const link = create('a', 'db-guide-link', '看本站就職與升階流程 →');
-        link.href = `./jobs.html#job-${encodeURIComponent(entry.name.slice(0, -2))}`;
+        link.href = jobGuideURL(entry.name);
         dialogContent.append(link);
       }
     } else if (item.category === '職業') {
@@ -223,11 +232,11 @@
       link.href = `./jobs.html#job-${encodeURIComponent(entry.name)}`;
       dialogContent.append(link);
     } else if (item.category === '掉落') {
-      dialogContent.append(fieldList([['目標', entry.target], ['原版線索', entry.where], ['用途', entry.use]]));
+      dialogContent.append(fieldList([['目標', entry.target], ['經典掉落線索', entry.where], ['用途', entry.use]]));
     } else if (item.category === '練功') {
-      dialogContent.append(fieldList([['等級區間', entry.range], ['推薦地點', entry.place], ['路線說明', entry.plan], ['出發提醒', entry.tip]]));
+      dialogContent.append(fieldList([['等級區間', entry.range], ['本服練功地點', entry.place], ['路線說明', entry.plan], ['出發提醒', entry.tip], ['適用範圍', '依本服地圖與遇敵資料整理。等級是選點建議，通行條件仍依任務進度。']]));
     } else if (item.category === '地圖') {
-      dialogContent.append(fieldList([['地區', entry.region], ['地點介紹', entry.summary], ['抵達方法', entry.route]]));
+      dialogContent.append(fieldList([['地區', entry.region], ['經典地點介紹', entry.summary], ['經典抵達方式', entry.route]]));
       if (entry.image) {
         const mapImage = create('img', 'db-map-image');
         mapImage.src = `./${entry.image}`;
@@ -243,7 +252,7 @@
   query.addEventListener('input', update);
   filter.addEventListener('change', update);
   more.addEventListener('click', appendPage);
-  document.getElementById('db-reset').addEventListener('click', () => { query.value = ''; setCategory('全部'); query.focus(); });
+  document.getElementById('db-reset').addEventListener('click', () => { classic.checked = false; query.value = ''; setCategory('全部'); query.focus(); });
   document.getElementById('db-dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   const params = new URLSearchParams(location.search);

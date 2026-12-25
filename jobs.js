@@ -27,7 +27,7 @@ function render() {
   for (const group of groups) {
     if (activeFilter !== 'all' && activeFilter !== group.id) continue;
     const matches = group.jobs.filter(([name, focus, intro]) =>
-      `${name} ${focus} ${intro} ${group.name}`.toLocaleLowerCase('zh-Hant').includes(query));
+      `${name} ${name.replace('格鬥家','格鬥士').replace(/師傅$/, '工')} ${focus} ${intro} ${group.name}`.toLocaleLowerCase('zh-Hant').includes(query));
     if (!matches.length) continue;
     visible += matches.length;
     const section = element('section', 'job-group');
@@ -59,7 +59,7 @@ function render() {
     section.append(heading, grid);
     container.append(section);
   }
-  result.textContent = query || activeFilter !== 'all' ? `找到 ${visible} 種職業` : `目前收錄 ${visible} 種職業（43 種經典＋2 種本服追加）`;
+  result.textContent = query || activeFilter !== 'all' ? `找到 ${visible} 種職業` : `目前收錄 ${visible} 種職業`;
   empty.hidden = visible !== 0;
 }
 
@@ -85,6 +85,8 @@ function showGuide(name, scroll = true) {
   document.getElementById('job-guide-category').textContent = group.name;
   document.getElementById('job-guide-title').textContent = `${name}｜就職與升階攻略`;
   document.getElementById('job-guide-intro').textContent = job[2];
+  const skillJob = name.replace('格鬥家','格鬥士').replace(/師傅$/, '工');
+  document.getElementById('job-skills').href = './skills.html?job=' + encodeURIComponent(skillJob);
   document.getElementById('job-start-steps').replaceChildren(...guide.steps.map(step => element('li', '', step)));
 
   const isBattle = ['battle', 'magic', 'pet'].includes(group.id) || ['醫生', '護士'].includes(name);
@@ -96,11 +98,11 @@ function showGuide(name, scroll = true) {
     '紅色':'依序向黃、藍、黃路線玩家交換花朵，按取得的顏色調查印記。',
     '藍色':'依序向綠、紅、綠路線玩家交換花朵，按取得的顏色調查印記。'
   };
-  const serverOnlyJob = ['紡織工', '爆彈師'].includes(name);
-  const stages = serverOnlyJob ? [] : window.HENGXING_RANK_ROUTES[isBattle ? 'battle' : 'work'];
+  const pendingRankGuide = ['紡織工', '爆彈師'].includes(name);
+  const stages = pendingRankGuide ? [] : window.HENGXING_RANK_ROUTES[isBattle ? 'battle' : 'work'];
   const stagesBox = document.getElementById('job-rank-stages');
   stagesBox.replaceChildren();
-  if (serverOnlyJob) stagesBox.append(element('p', 'job-rank-gate', '本服已核對就職導師；此職業的玩家升階流程與條件仍待核對。'));
+  if (pendingRankGuide) stagesBox.append(element('p', 'job-rank-gate', '本服已核對就職導師；此職業的玩家升階流程與條件仍待核對。'));
   stages.forEach((stage, index) => {
     const box = element('details', 'job-rank-stage');
     if (index === 0) box.open = true;
@@ -133,7 +135,7 @@ function showGuide(name, scroll = true) {
   noteNode.hidden = !note;
   showTab('start');
   guidePanel.hidden = false;
-  history.replaceState(null, '', `#job-${encodeURIComponent(name)}`);
+  try { history.replaceState(null, '', `#job-${encodeURIComponent(name)}`); } catch { /* 離線檔案仍可瀏覽 */ }
   if (scroll) guidePanel.scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
@@ -162,6 +164,9 @@ document.getElementById('job-reset').addEventListener('click', () => {
   search.focus();
 });
 render();
-if (location.hash.startsWith('#job-')) {
-  try { showGuide(decodeURIComponent(location.hash.slice(5)), false); } catch { /* 無效網址仍可使用職業目錄 */ }
+function showLinkedJob() {
+  if (!location.hash.startsWith('#job-')) return;
+  try { showGuide(decodeURIComponent(location.hash.slice(5)), true); } catch { /* 無效網址仍可使用職業目錄 */ }
 }
+window.addEventListener('hashchange', showLinkedJob);
+showLinkedJob();

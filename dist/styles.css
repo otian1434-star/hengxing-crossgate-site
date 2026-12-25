@@ -246,3 +246,7 @@ a.hero-launch:is(:hover,:focus-visible) time{text-decoration:underline;text-unde
 }
 @media(max-width:400px){.hero-actions:has(.sponsor-link[href]) .button:nth-child(-n+2){font-size:.92rem}}
 @media(min-width:1101px) and (max-width:1270px){#top .nav{gap:14px;font-size:.84rem}}
+
+.quest-scope {display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;margin:.5rem 0;color:#243e62;font-size:15px;font-weight:700;}
+.quest-scope input {flex:none;width:18px;height:18px;accent-color:#265496;}
+.quest-scope[hidden] {display:none;}

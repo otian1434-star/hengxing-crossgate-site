@@ -5,6 +5,24 @@ import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => JSON.parse(readFileSync(path.join(root, 'data', name), 'utf8'));
 const payload = { updatedAt: new Date().toISOString().slice(0, 10), classic: read('classic.json'), materials: read('materials.json'), gathering: read('gathering.json'), pets: read('pets.json'), quests: read('quests.json'), maps: read('maps.json') };
+// Reuse the published server skill cards. Fail the build on an unmatched name.
+const skillHTML = readFileSync(path.join(root, 'skills.html'), 'utf8');
+const { cards } = JSON.parse(skillHTML.split('<script id="skill-data" type="application/json">')[1].split('</script>')[0]);
+const playerCards = new Map(cards.filter(c => c.normal).map(c => [c.name, c]));
+const aliases = {
+  武器修理:'修理武器', 防具修理:'修理防具', 偷竊:'竊盜', 戰慄襲心:'戰栗襲心',
+  造帽子:'製帽子', 造長袍:'製長袍', 造鞋子:'製鞋', 造靴子:'製長靴', 造鎧甲:'造鎧',
+  中毒抵抗:'抗毒', 昏睡抵抗:'抗昏睡', 遺忘抵抗:'抗遺忘', 酒醉抵抗:'抗酒醉', 石化抵抗:'抗石化', 混亂抵抗:'抗混亂'
+};
+for (const skill of payload.classic.skills) {
+  const name = aliases[skill.name] || skill.name;
+  const card = playerCards.get(name);
+  if (!card) throw new Error('缺少或重複的人物技能 ' + name);
+  playerCards.delete(name);
+  Object.assign(skill, { serverName:name, serverLocations:card.locations, serverBaseFp:card.rows[0].mp,
+    slots:card.slot, cost:card.price, serverDescription:card.desc });
+}
+if (playerCards.size) throw new Error('資料室缺少技能 ' + [...playerCards.keys()].join('、'));
 const publicPayload = JSON.parse(JSON.stringify(payload, (key, value) => key === 'source' ? undefined : value));
 writeFileSync(path.join(root, 'database-data.js'), `window.HENGXING_DATABASE = ${JSON.stringify(publicPayload)};\n`);
 writeFileSync(path.join(root, 'quests-data.js'), `window.HENGXING_QUESTS = ${JSON.stringify({ quests: payload.quests.map(({ source, ...quest }) => quest), guides: read('quest-guides.json') })};\n`);

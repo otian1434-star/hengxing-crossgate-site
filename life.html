@@ -14,9 +14,9 @@
   <meta property="og:image" content="https://otian1434-star.github.io/hengxing-crossgate-site/assets/life-01-entry.jpg?v=76125760af">
   <meta property="og:image:alt" content="電腦和手機的生產採集按鈕位置">
   <link rel="icon" href="./assets/logo.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=575dcc35dc">
   <link rel="stylesheet" href="./life.css?v=ef489d8a10">
-  <script src="./script.js" defer></script>
+  <script src="./script.js?v=2a44524b26" defer></script>
   <script src="./life.js?v=4a07c3dbcf" defer></script>
 </head>
 <body id="top">
@@ -38,7 +38,7 @@
         <div class="life-intro">
           <div>
             <p>想自己做裝備、料理或回復藥？<strong>遊民和所有職業都能採集、製造</strong>，不必先轉職。各項技能分開累積經驗，初始上限 <strong>4 級</strong>。角色聲望達標會自動提高上限，最高 10 級，不用解晉階任務。</p>
-            <p><strong>角色必須在線，不能離線採集。</strong>第一次玩可以從<a href="#mint">找蘋果薄荷</a>開始。已備妥材料可以直接看<a href="#sword">長劍配方</a>，也可以<a href="#fame">查詢聲望與技能上限</a>。</p>
+            <p><strong>角色必須在線，不能離線採集。</strong>第一次玩可以從<a href="#mint">找蘋果薄荷</a>開始，也可<a href="./database.html?category=採集#db-search">查本服採集點與經典參考</a>。已備妥材料可以直接看<a href="#sword">長劍配方</a>，也可以<a href="#fame">查詢聲望與技能上限</a>。</p>
           </div>
           <aside class="bank" aria-labelledby="bank-title">
             <h2 id="bank-title"><img src="./assets/item-copper-bar.gif" width="38" height="38" alt="">怎麼開通隨身銀行？</h2>
@@ -87,7 +87,8 @@
             </ol>
             <p>伐木可以採木材和藥草，狩獵可以找食材，挖掘可以找礦石。<strong>每 6.5 秒結算一次</strong>，平均每分鐘約 9.23 次，不消耗魔力。每次成功取得 1 份，落空也會消耗工時，並在等級上限內累積採集經驗。畫面顯示「上次落空」時，下一輪會自動繼續。</p>
             <p><strong>想看指定材料的機率，點上排的材料圖示。</strong> 狀態列的「成功率」是這一輪有收穫的總機率。大地圖依採集點的原生基礎權重判定。例如莎蓮娜（47，180）的魚翅是 5%，庫魯克斯島（388，532）是 10%。</p>
-            <p><strong>萬能採集地無法指定材料。</strong>系統先從已解鎖的材料中等機率選一種，再依採集手冊對應地點的機率判定。以伐木 1 級為例，取得材料的總機率約 <strong>73.25%</strong>，其中每次取得印度輕木的機率為 <strong>25%</strong>。</p>
+            <p><strong>月卡指定採集</strong>　在「生產與採集 → 採集」的素材屋下方選一種可採材料，按「開始採集」即可原地開工。指定只對目前角色生效，未採到時仍扣工時，也不會改給其他材料。切換採集技能後要重新選擇。</p>
+            <p><strong>一般採集</strong>　在萬能採集地未指定材料時，系統先從已解鎖的材料中等機率選一種，再依採集手冊對應地點的機率判定。以伐木 1 級為例，取得材料的總機率約 <strong>73.25%</strong>，其中每次取得印度輕木的機率為 <strong>25%</strong>。</p>
           </div>
           <figure>
             <a class="plate" href="./assets/life-02-gather.jpg?v=b865197915" target="_blank" rel="noopener" aria-label="放大圖 02，增加工時、前往素材屋與開始採集的位置" data-num="02" data-note="每 6.5 秒結算一次，成功才會取得材料。">
@@ -118,7 +119,7 @@
           <div class="copy">
             <div class="number"><img src="./assets/item-copper-bar.gif" width="40" height="40" alt="">步驟 04 <span>／ 08</span></div>
             <h2 id="collect-title">取出收穫，選好放哪裡</h2>
-            <p>上排顯示附近可能採到的物品，<strong>下排六格「採集物品背包」才是已經採到的收穫</strong>。取出前，先決定要放在哪裡。</p>
+            <p>上排顯示附近可能採到的物品，<strong>已採到的物品會放進下排的「採集物品背包」</strong>。一般有 6 格，<a href="./features.html#monthly-pass">月卡</a>有效期間有 7 格。取出前，先決定要放在哪裡。</p>
             <ul>
             <li>兩個都不勾，單人取出會放進背包。</li>
             <li>勾「存入倉庫」，存進同帳號共用的帳號倉庫。</li>

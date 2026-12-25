@@ -85,3 +85,25 @@ window.addEventListener('hashchange', () => openInstallGuide(location.hash));
 document.querySelectorAll('.download a[href^="#"]').forEach(link =>
   link.addEventListener('click', () => openInstallGuide(link.hash)));
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Both directories use the same server evidence and profession names.
+function serverQuestStatus(entry) {
+  const evidence = entry.serverEvidence || '';
+  if (evidence.includes('已核對部分互動')) return '本服有互動點';
+  if (evidence.includes('結案人')) return '本服有結案紀錄';
+  if (evidence.includes('已對到')) return '本服有任務追蹤';
+  return '';
+}
+function jobGuideURL(title) {
+  const job = title.replace(/就職$/, '');
+  if (['武器製造工','防具製造工'].includes(job)) return './jobs.html#group-craft';
+  const names = { 格鬥士:'格鬥家', 訓獸師:'馴獸師', 武器修理工:'武器修理師', 防具修理工:'防具修理師' };
+  return './jobs.html#job-' + encodeURIComponent(names[job] || job);
+}
+
+function matchesTrainingLevel(query, range) {
+  const level = query.match(/^(?:lv\.?\s*)?(\d{1,3})\s*級?$/i);
+  if (!level) return null;
+  const [low,high] = range.match(/\d+/g).map(Number);
+  return low <= Number(level[1]) && Number(level[1]) <= high;
+}
