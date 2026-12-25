@@ -37,6 +37,12 @@ export function playerSkills(html) {
   }
   // Minimum coverage of the reviewed catalogue. New skills and hints may be added.
   if (players.size < 129 || hints < 69) throw new Error('人物技能或學習提示缺漏，請核對圖鑑與交付資料');
+  const volley = players.get('亂射');
+  if (!volley || !volley.desc.includes('首箭 45%、第 2 箭 30%、第 3 箭 15%，第 4 箭起每箭 5%') ||
+      volley.rows.length !== 10 || volley.rows.some((row, i) =>
+        row.effect !== (i + 3) + ' 箭' || !row.detail.includes('同一目標約 ' + (90 + i * 5) + '%'))) {
+    throw new Error('亂射箭數或同一目標倍率不符，請核對本服設定');
+  }
   return players;
 }
 
@@ -57,6 +63,7 @@ export function checkSkillPages(dir) {
   for (const skill of database.classic.skills) {
     const card = players.get(skill.serverName);
     if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
+    if (card.name === '亂射' && skill.serverDescription !== card.desc) throw new Error('資料室亂射倍率未同步');
     const expected = learningPath(card);
     if (skill.learn !== expected.join(' ／ ') || JSON.stringify(skill.serverLocations) !== JSON.stringify(expected)) {
       throw new Error(skill.serverName + ' 的資料室學習方式與圖鑑不一致，請重新建置');
