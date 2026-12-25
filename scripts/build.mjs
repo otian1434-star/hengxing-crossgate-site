@@ -1,9 +1,11 @@
 import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { checkSkillPages } from './check-skills.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
+checkSkillPages(root);
 mkdirSync(output, { recursive: true });
 
 for (const file of ['index.html', 'skills.html', 'guide.html', 'life.html', 'life.css', 'life.js', 'features.html', 'atlas.html', 'jobs.html', 'database.html', 'quests.html', 'styles.css', 'guide.css', 'features.css', 'atlas.css', 'jobs.css', 'database.css', 'quests.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js', 'quests-data.js', 'quests.js']) {
@@ -26,4 +28,5 @@ for (const file of readdirSync(path.join(root, 'assets'))) {
     }
   } else copyFileSync(path.join(root, 'assets', file), path.join(output, 'assets', file));
 }
+checkSkillPages(output);
 console.log('已將可編輯的 HTML、CSS、JavaScript 與圖片同步到 dist/');

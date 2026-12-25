@@ -21,7 +21,7 @@
     add('材料', subtype, material, material.name, material.image, description, [material.usedBy.join(' '), material.categories.join(' '), ...routes.flatMap(route => Object.values(route).filter(value => typeof value === 'string'))].join(' '));
   });
   source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.serverRecommended || entry.serverAlternative || '經典參考 · ' + (entry.recommended || entry.location || '請看詳情')}`, [entry.location, entry.recommended, entry.serverRecommended, entry.serverAlternative, entry.serverName].join(' ')));
-  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.serverName || skill.name, `assets/${skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.serverDescription || skill.description}`, [skill.name, skill.learn, skill.serverLocations, skill.description].join(' ')));
+  source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.serverName || skill.name, `assets/${skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.serverDescription || skill.description}`, [skill.name, skill.serverLocations, skill.description].join(' ')));
   source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite || 'assets/pet-unknown.svg', `經典參考 · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
   source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${serverQuestStatus(quest) || '經典待核'} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
   source.maps.forEach(map => add('地圖', map.region, map, map.name, map.image || '', `${map.region} · ${map.summary || '查看地圖與抵達資訊'}`, map.route));
@@ -208,7 +208,7 @@
     } else if (item.category === '技能') {
       const link = create('a', 'db-guide-link', '查技能倍率、耗魔與各職階上限 →');
       link.href = './skills.html?skill=' + encodeURIComponent(item.title);
-      dialogContent.append(link,fieldList([['技能類別', entry.category], ['經典名稱', entry.name !== item.title ? entry.name : ''], ['技能格數', entry.slots], ['學習價格', entry.cost], ['本服一級基礎耗魔', entry.serverBaseFp], ['本服導師位置', entry.serverLocations?.join(' ／ ') || '未列出固定導師'], ['技能效果', entry.serverDescription || entry.description]]));
+      dialogContent.append(link,fieldList([['技能類別', entry.category], ['經典名稱', entry.name !== item.title ? entry.name : ''], ['技能格數', entry.slots], ['學習價格', entry.cost], ['本服一級基礎耗魔', entry.serverBaseFp], ['原版學習方式', entry.serverLocations?.join(' ／ ') || '未列出固定導師'], ['技能效果', entry.serverDescription || entry.description]]));
     } else if (item.category === '寵物') {
       dialogContent.append(fieldList([['圖鑑編號', entry.number], ['種族', entry.group], [entry.serverNote ? '圖鑑型態屬性' : '經典屬性', entry.element], ['本服核對', entry.serverNote], ['最高成長檔（經典）', entry.growth], ['經典圖鑑標記', entry.flags], ['本服騎乘造型登錄', entry.rideModel], ['封印狀態', entry.captureStatus], ['經典一級出沒地點', entry.location], ['經典初始技能', entry.startingSkills], ['經典出沒線索', entry.notes], ['造型圖', entry.sprite ? '' : '原版造型待核實；目前顯示本站通用圖示']]));
       const block = section('成長檔分配');

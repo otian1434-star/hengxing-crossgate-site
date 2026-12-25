@@ -1,0 +1,76 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = (dir, file) => readFileSync(path.join(dir, file), 'utf8');
+
+// Keep unrelated quest passes, e.g. 溫室進入證.
+export function rejectRetired(label, value) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  const found = text.replace(/[\s\u200b-\u200d]/gu, '').match(/[聖圣]十字勇者殿堂|技能屋|[寵宠]物屋[進进]入[證证]/u);
+  if (found) throw new Error(label + ' 混入未開放的地點或道具「' + found[0] + '」');
+}
+
+export const learningPath = card => card.route ? [card.route, ...card.locations] : card.locations;
+
+export function playerSkills(html) {
+  rejectRetired('skills.html', html);
+  const { cards } = JSON.parse(html.split('<script id="skill-data" type="application/json">')[1].split('</script>')[0]);
+  rejectRetired('技能圖鑑', cards);
+  const players = new Map();
+  let hints = 0;
+  for (const card of cards.filter(c => c.normal)) {
+    if (!card.name || players.has(card.name)) throw new Error('人物技能名稱空白或重複 ' + card.name);
+    if (card.route !== undefined) {
+      if (typeof card.route !== 'string' || !card.route.trim()) throw new Error(card.name + ' 的學習提示無效');
+      hints++;
+    }
+    // Check the mentor stop, not the coordinates of an earlier entrance.
+    const mentor = /^.+[（(]\s*\d+\s*[,，]\s*\d+\s*[）)]\s*\S+/u;
+    if (!Array.isArray(card.locations) || !card.locations.length ||
+        card.locations.some(place => typeof place !== 'string' || !mentor.test(place.split('→').at(-1).trim())) ||
+        learningPath(card).some(place => place.includes('32699'))) {
+      throw new Error(card.name + ' 的原版學習地點、座標或導師有誤');
+    }
+    players.set(card.name, card);
+  }
+  // Minimum coverage of the reviewed catalogue. New skills and hints may be added.
+  if (players.size < 129 || hints < 69) throw new Error('人物技能或學習提示缺漏，請核對圖鑑與交付資料');
+  return players;
+}
+
+export function checkSkillPages(dir) {
+  const players = playerSkills(read(dir, 'skills.html'));
+  for (const file of ['database.html', 'database.js', 'quests.html', 'quests.js']) {
+    rejectRetired(file, read(dir, file));
+  }
+  const load = file => {
+    const js = read(dir, file);
+    rejectRetired(file, js);
+    const data = JSON.parse(js.slice(js.indexOf('=') + 1).trim().replace(/;$/, ''));
+    rejectRetired(file, data);
+    return data;
+  };
+  const database = load('database-data.js');
+  load('quests-data.js');
+  for (const skill of database.classic.skills) {
+    const card = players.get(skill.serverName);
+    if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
+    const expected = learningPath(card);
+    if (skill.learn !== expected.join(' ／ ') || JSON.stringify(skill.serverLocations) !== JSON.stringify(expected)) {
+      throw new Error(skill.serverName + ' 的資料室學習方式與圖鑑不一致，請重新建置');
+    }
+    players.delete(skill.serverName);
+  }
+  if (players.size) throw new Error('資料室缺少技能 ' + [...players.keys()].join('、'));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  for (const file of ['classic.json', 'quests.json', 'quest-guides.json']) {
+    rejectRetired(file, JSON.parse(read(root, 'data/' + file)));
+  }
+  checkSkillPages(root);
+  checkSkillPages(path.join(root, 'dist'));
+  console.log('技能學習方式、資料室、任務獎勵及路線檢查通過（官網與 dist）');
+}
