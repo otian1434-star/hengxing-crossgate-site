@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=575dcc35dc">
-  <link rel="stylesheet" href="./features.css?v=bab12225b2">
+  <link rel="stylesheet" href="./features.css?v=011be0bfe9">
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -151,7 +151,8 @@
       <div class="feature-note">
         <strong>接取與交付</strong>
         <p>到法蘭城東門附近（239，83）找「每日任務軍官」。委託階級依當天首次接取時的角色等級決定，每天於臺灣時間 00:00 重置。例如，Lv.49 接取初階委託後升到 Lv.50，當天仍按初階目標交付並領獎。</p>
-        <p>在「任務導覽 → 每日」查看進度。完成後回到軍官處，核對物品、寵物或擊殺數與獎勵，再按「確認交付並領獎」。物資可分放在多個背包格，交付寵物前請核對名稱與等級。</p>
+        <p>在「任務導覽 → 每日」查看進度。完成後回到軍官處，核對物品、寵物或擊殺數與獎勵，再按「確認交付並領獎」。物資可分放在多個背包格，交付寵物前請核對欄位、名稱與等級。</p>
+        <p><a class="pet-link" href="#daily-pet">查看寵物培育委託的交件名單與推薦地點 →</a></p>
       </div>
       <div class="feature-card-grid">
       <article class="info-card info-card-wide" id="daily-rewards" aria-label="每日任務獎勵">
@@ -178,8 +179,43 @@
         <p class="card-footnote">表列魔幣為固定獎勵，盲盒隨機開出的魔幣另計。交付前請確認背包有空位，領獎後身上的魔幣也不會超過上限。</p>
       </article>
       <article class="info-card info-card-wide"><h3>軍需物資徵收</h3><p>每次從食物、藥水、材料或裝備抽一項，以軍官指定品名與數量為準。</p><div class="info-columns three"><div><h4>初階 · Lv.30～49</h4><ul><li>麵包 9 個或生命力回復藥（200）9 瓶。</li><li>銅條 20、印度輕木 40、麻布 20，擇一指定。</li><li>同款 3 級武器或防具 2 件。</li></ul></div><div><h4>中階 · Lv.50～69</h4><ul><li>漢堡 40 個或生命力回復藥（400）9 瓶。</li><li>銀條 20、鐵杉 40、毛氈 20，擇一指定。</li><li>同款 5 或 6 級武器／防具 2 件。</li></ul></div><div><h4>高階 · Lv.70 以上</h4><ul><li>指定壽喜鍋餐盒或魚翅湯餐盒 1 個，或生命力回復藥（600）9 瓶。</li><li>白金條 20、梣 40、莎蓮娜線 20，擇一指定。</li><li>指定 7 或 8 級武器／防具 1 件。</li></ul></div></div></article>
-      <article class="info-card"><h3>魔物生態調查</h3><ul><li><b>初階：</b>指定海底洞窟擊殺水龍蜥 40 隻。</li><li><b>中階：</b>雪山擊殺當日指定的喪屍或地獄妖犬 50 隻；只計指定物種。</li><li><b>高階：</b>當日指定區域與物種擊殺 60 隻；地點可能是詛咒的迷宮地下 31～39 樓（咒三）、冰之洞窟或龍城外圍。</li><li>在指定區域交戰獲勝後累計；每 5 隻提示一次，達標也提醒。釘選後按「導航」前往獵區。</li></ul></article>
-      <article class="info-card"><h3>寵物培育委託</h3><ul><li><b>初階：</b>野生樹精或水龍蜥 1 隻，不限等級、檔次；須有本服可核對的野外封印紀錄，孵化寵不符資格。</li><li><b>中階：</b>Lv.25 以上黃蜂或螳螂 1 隻。</li><li><b>高階：</b>Lv.40 以上水藍鼠、大地鼠或丘比特 1 隻。</li><li>交件前設為待命。畫面只列合格寵物；同種多隻時核對欄位。</li></ul></article>
+      <article class="info-card info-card-wide"><h3>魔物生態調查</h3><ul><li><b>初階：</b>指定海底洞窟擊殺水龍蜥 40 隻。</li><li><b>中階：</b>雪山擊殺當日指定的喪屍或地獄妖犬 50 隻；只計指定物種。</li><li><b>高階：</b>當日指定區域與物種擊殺 60 隻；地點可能是詛咒的迷宮地下 31～39 樓（咒三）、冰之洞窟或龍城外圍。</li><li>在指定區域交戰獲勝後累計；每 5 隻提示一次，達標也提醒。釘選後按「導航」前往獵區。</li></ul></article>
+      <article class="info-card info-card-wide" id="daily-pet" aria-labelledby="daily-pet-title">
+        <h3 id="daily-pet-title">寵物培育委託</h3>
+        <p>角色達 Lv.30 後，到法蘭城東門附近（239，83）找「每日任務軍官」。每個角色每天可完成一次，臺灣時間 00:00 重置。</p>
+        <p>委託階級依當天第一次接取每日任務時的<strong>角色等級</strong>決定。中階和高階看的是<strong>交件當下的寵物等級</strong>，可以先抓低等寵物，練到指定等級再交。</p>
+        <div class="info-columns three pet-tiers">
+          <div>
+            <h4>初階 · 角色 Lv.30～49</h4>
+            <p>交 1 隻野生<strong>樹精</strong>或<strong>水龍蜥</strong>。</p>
+            <p>不限等級與檔次，須有本服封印紀錄。</p>
+            <p class="pet-reward">1,500 魔幣、10 點綁定商城幣<br>每日幸運盲盒 1 盒</p>
+          </div>
+          <div>
+            <h4>中階 · 角色 Lv.50～69</h4>
+            <p>交 1 隻 <strong>Lv.25 以上</strong>的<span>死亡蜂</span>或<span>死灰螳螂</span>。</p>
+            <p class="pet-area">推薦地點 · 莎蓮娜</p>
+            <ul>
+              <li>死亡蜂（Lv.26～28）</li>
+              <li>死灰螳螂（Lv.27～29）</li>
+            </ul>
+            <p class="pet-reward">3,000 魔幣、15 點綁定商城幣<br>每日幸運盲盒 1 盒</p>
+          </div>
+          <div>
+            <h4>高階 · 角色 Lv.70 以上</h4>
+            <p>交 1 隻 <strong>Lv.40 以上</strong>的<span>翠綠菇</span>、<span>海底龜</span>或<span>異型蜂</span>。</p>
+            <p class="pet-area">推薦地點 · 米內葛爾島</p>
+            <ul>
+              <li>翠綠菇（Lv.40～42）</li>
+              <li>海底龜（Lv.42～44）</li>
+              <li>異型蜂（Lv.42～44）</li>
+            </ul>
+            <p class="pet-reward">5,000 魔幣、20 點綁定商城幣<br>每日幸運盲盒 2 盒</p>
+          </div>
+        </div>
+        <p class="pet-warning"><strong>軍官會收走選定的寵物。</strong>交件前請先讓寵物待命並卸下裝備，再確認欄位、名稱與等級。</p>
+        <p class="pet-update">更新前已接取、尚未交件的中階與高階委託也適用新名單。已完成的委託維持完成狀態。</p>
+      </article>
       <article class="info-card info-card-wide">
         <h3>每日幸運盲盒</h3>
         <p>每盒隨機開出一項獎勵。盲盒無法交易，每格最多可疊 99 盒。</p>

@@ -120,3 +120,27 @@
  .setting-table td{padding-left:0}
  .unavailable strong{display:block}
 }
+
+/* 每日任務 · 寵物培育委託 */
+#daily .pet-link{color:#20498e;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#daily-pet{scroll-margin-top:88px}
+#daily-pet .pet-tiers{margin:20px 0;gap:16px}
+.pet-tiers>div{display:flex;flex-direction:column;background:#f1f6ff;border-radius:12px;padding:16px 18px}
+.pet-tiers h4{color:#17427f;margin:0 0 10px;font-size:1.05rem}
+.pet-tiers strong{color:#173f80}
+.pet-tiers strong,.pet-tiers span{white-space:nowrap}
+.pet-tiers p{text-wrap:balance}
+.pet-tiers .pet-area{margin:0 0 2px;color:#365d8b;font-weight:700}
+.pet-tiers ul{margin:0 0 12px}
+.pet-tiers li+li{margin-top:0}
+.pet-tiers .pet-reward{margin:auto 0 0;padding-top:10px;border-top:1px solid #cfddf1;font-size:.94rem;font-weight:700;color:#173f80}
+#daily-pet .pet-warning{padding:12px 16px;background:#fff7e8;color:#69481c;border-left:4px solid #dfaa53;border-radius:0 8px 8px 0}
+#daily-pet .pet-update{margin-bottom:0;font-size:.94rem}
+@media(max-width:960px){
+  #daily-pet .pet-tiers{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+  #daily-pet{padding:18px 15px}
+  #daily-pet .pet-tiers{gap:12px}
+  .pet-tiers>div{padding:14px}
+}
