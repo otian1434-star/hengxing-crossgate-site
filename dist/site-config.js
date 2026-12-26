@@ -11,9 +11,9 @@ window.HENGXING_VERSION = '1.00.00';
 
 // 更換下載檔時，請同步核對首頁的容量、SHA-256 和三個手機 QR Code。
 window.HENGXING_DOWNLOADS = {
-  windows: 'https://update.hengxing2050.download/download/windows-1.00.00.zip',
+  windows: 'https://update.hengxing2050.download/download/windows-1.00.00-1889.zip',
   windowsRepair: './assets/恆星魔力-Windows更新修復工具.zip?v=134db2f5897a',
-  macos: 'https://update.hengxing2050.download/download/mac-1.00.00.zip',
+  macos: 'https://update.hengxing2050.download/download/mac-1.00.00-1889.zip',
   macUpdate: 'https://update.hengxing2050.download/download/mac-update.zip',
   macLauncher: 'https://drive.google.com/file/d/1Oz6N14B-CscG7GJWcTa3txODExyWyfjT/view?usp=sharing',
   android: 'https://update.hengxing2050.download/download/android.apk',
