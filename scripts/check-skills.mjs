@@ -43,6 +43,16 @@ export function playerSkills(html) {
         row.effect !== (i + 3) + ' 箭' || !row.detail.includes('同一目標約 ' + (90 + i * 5) + '%'))) {
     throw new Error('亂射箭數或同一目標倍率不符，請核對本服設定');
   }
+  const moon = players.get('追月');
+  if (moon?.perTarget !== 90 || moon.rows.length !== 10 || moon.rows[9].name !== '鴻雁追月' ||
+      moon.rows.some((row, i) => {
+        const level = i + 1, min = Math.ceil(level / 2), max = Math.floor(level / 2) + 1;
+        const targets = min === max ? String(min) : min + '～' + max;
+        return row.lv !== level || row.mp !== 5 * level || row.val !== max ||
+          row.effect !== targets + ' 隻' || row.detail !== '每隻 90% ・ 最高總倍率 ' + max * 90 + '%';
+      })) {
+    throw new Error('請核對追月的目標數、單體倍率、最高總倍率及耗魔');
+  }
   const kill = players.get('暗殺');
   if (kill?.prof?.忍者 !== 10 || kill.prof.士兵 !== 4 || kill.rows.length !== 10 ||
       kill.rows.some((row, i) => row.lv !== i + 1 || row.val !== 2 * row.lv) ||
@@ -74,7 +84,7 @@ export function checkSkillPages(dir) {
   for (const skill of database.classic.skills) {
     const card = players.get(skill.serverName);
     if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
-    if (['亂射', '暗殺'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
+    if (['亂射', '暗殺', '追月'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
     const expected = learningPath(card);
     if (skill.learn !== expected.join(' ／ ') || JSON.stringify(skill.serverLocations) !== JSON.stringify(expected)) {
       throw new Error(skill.serverName + ' 的資料室學習方式與圖鑑不一致，請重新建置');
