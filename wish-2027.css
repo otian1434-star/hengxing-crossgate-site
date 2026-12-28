@@ -104,7 +104,10 @@ h2{font-size:clamp(1.8rem,3.08vw,2.7rem);line-height:1.5;letter-spacing:.06em}
 .loot b{font-size:1.14rem;font-weight:700}
 .pets{background:linear-gradient(180deg,#0a133088,#17264a9c);border:1px solid var(--line);border-radius:12px;max-width:1020px;margin:auto;padding:25px 6% 28px}
 .pets h3{color:white;font-size:1.36rem;font-weight:600;letter-spacing:.065em}
-.pets h3 strong{color:var(--gold);white-space:nowrap}
+.bag-chance{margin-top:8px;font-size:clamp(.95rem,1.5vw,1.1rem);line-height:1.9;text-wrap:balance}
+.bag-chance strong{color:var(--gold);white-space:nowrap}
+#lucky-bag{scroll-margin-top:24px}
+@media(max-width:520px){.bag-chance span{display:block}}
 .pets ul{grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
 .habitat{position:relative;display:grid;align-items:end;justify-items:center;height:120px;padding-bottom:8px}
 .habitat:before{content:"";position:absolute;width:110px;height:28px;border-radius:50%;bottom:0;background:radial-gradient(ellipse,#7bbfffff 4%,#568cd56e 55%,#37609855 60%,transparent 65%);box-shadow:inset 0 0 0 1px #72bff955}
