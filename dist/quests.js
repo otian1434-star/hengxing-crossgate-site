@@ -118,6 +118,11 @@
       route.append(extra);
     }
     detail.append(route);
+    if (entry.reward === '轉職保證書') {
+      const guide = node('a', 'quest-job-link', '轉職保證書說明與名聲試算 →');
+      guide.href = './job-change.html';
+      detail.append(guide);
+    }
     if (entry.name.endsWith('就職')) {
       const job = node('a', 'quest-job-link', '閱讀本站職業流程 →');
       job.href = jobGuideURL(entry.name);

@@ -220,6 +220,11 @@
       const questLink = create('a', 'db-guide-link', '閱讀本站任務路線 →');
       questLink.href = `./quests.html#${entry.id}`;
       dialogContent.append(questLink);
+      if (entry.reward === '轉職保證書') {
+        const guide = create('a', 'db-guide-link', '轉職保證書說明與名聲試算 →');
+        guide.href = './job-change.html';
+        dialogContent.append(' ', guide);
+      }
       if (entry.name.endsWith('就職')) {
         const link = create('a', 'db-guide-link', '看本站就職與升階流程 →');
         link.href = jobGuideURL(entry.name);
