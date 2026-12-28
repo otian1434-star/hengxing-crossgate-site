@@ -43,6 +43,17 @@ export function playerSkills(html) {
         row.effect !== (i + 3) + ' 箭' || !row.detail.includes('同一目標約 ' + (90 + i * 5) + '%'))) {
     throw new Error('亂射箭數或同一目標倍率不符，請核對本服設定');
   }
+  const kill = players.get('暗殺');
+  if (kill?.prof?.忍者 !== 10 || kill.prof.士兵 !== 4 || kill.rows.length !== 10 ||
+      kill.rows.some((row, i) => row.lv !== i + 1 || row.val !== 2 * row.lv) ||
+      kill.pve?.length !== 15 || kill.pve.some(({range, rates}, band) =>
+        range !== (10 * band + 1) + '～' + (band === 14 ? 200 : 10 * (band + 1)) ||
+        rates.length !== 10 || rates.some((rate, i) => {
+          const step = i - band + 3;
+          return rate !== (step >= 1 ? 8 * step : Math.max(1, 4 * 2 ** step));
+        }))) {
+    throw new Error('請核對暗殺職業上限、對玩家與對一般怪物的成功率');
+  }
   return players;
 }
 
@@ -63,7 +74,7 @@ export function checkSkillPages(dir) {
   for (const skill of database.classic.skills) {
     const card = players.get(skill.serverName);
     if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
-    if (card.name === '亂射' && skill.serverDescription !== card.desc) throw new Error('資料室亂射倍率未同步');
+    if (['亂射', '暗殺'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
     const expected = learningPath(card);
     if (skill.learn !== expected.join(' ／ ') || JSON.stringify(skill.serverLocations) !== JSON.stringify(expected)) {
       throw new Error(skill.serverName + ' 的資料室學習方式與圖鑑不一致，請重新建置');
