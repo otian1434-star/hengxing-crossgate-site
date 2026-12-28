@@ -250,3 +250,20 @@ a.hero-launch:is(:hover,:focus-visible) time{text-decoration:underline;text-unde
 .quest-scope {display:flex;align-items:center;gap:.6em;cursor:pointer;min-height:44px;margin:.5rem 0;color:#243e62;font-size:15px;font-weight:700;}
 .quest-scope input {flex:none;width:18px;height:18px;accent-color:#265496;}
 .quest-scope[hidden] {display:none;}
+
+/* 2027 恆星許願夜 */
+.hero-dates .wish-link b{color:#ffe7a4;font-size:clamp(1rem,1.35vw,1.28rem);letter-spacing:.02em}
+.wish-link:hover b,.wish-link:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+#new-year{display:block;position:relative;background:#0b1840 url('./assets/wish-2027-hero.webp') center 44%/cover no-repeat;overflow:hidden;isolation:isolate;color:#fffaf0;border-color:#ceae74}
+#new-year:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#041039ed 0%,#0a1944b3 38%,transparent 70%)}
+#new-year h3{font-size:clamp(1.5rem,2.7vw,2.5rem);color:#ffe4a5;line-height:1.45}
+#new-year p{color:white;font-size:1rem;text-shadow:0 1px 3px #081431}
+#new-year .text-link{color:#ffdc96;border-color:#d6b472;padding-bottom:4px}
+#new-year .text-link:after{content:"";position:absolute;inset:0}
+#new-year:focus-within{outline:3px solid #164f8d;outline-offset:4px}
+@media(max-width:700px){
+ #new-year{padding:clamp(136px,42vw,245px) 21px 23px;background-position:right top;background-size:100% auto}
+ #new-year:before{background:linear-gradient(0deg,#0b1840 0%,#0b1840 46%,transparent 75%)}
+ #new-year h3{margin-top:7px}
+ #new-year p{font-size:.94rem}
+}
