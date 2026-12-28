@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./wish-2027.css">
-  <script src="./wish-2027.js" defer></script>
+  <link rel="stylesheet" href="./wish-2027.css?v=c23c25e79a">
+  <script src="./wish-2027.js?v=90590086b1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至活動內容</a>
@@ -43,6 +43,7 @@
       <a href="./index.html" class="brand"><img src="./assets/logo.png" alt="恆星魔力官網" width="1774" height="887"></a>
       <nav aria-label="活動導覽">
         <a href="#info">活動資訊</a>
+        <a class="gift-nav" href="#gift-code"><svg class="icon" aria-hidden="true"><use href="#gift"/></svg>禮包碼</a>
         <a href="#story">活動故事</a>
         <a href="#rewards">限定獎勵</a>
       </nav>
@@ -96,6 +97,18 @@
         </dl>
       </div>
       <p class="deadline">臺灣時間 · <strong>1 月 10 日凌晨 00:00</strong> 截止</p>
+    </section>
+
+    <section id="gift-code" class="voucher wrap" aria-labelledby="gift-heading">
+      <div class="voucher-info">
+        <h2 id="gift-heading"><svg class="icon" aria-hidden="true"><use href="#gift"/></svg>跨年禮包碼</h2>
+        <p>臺灣時間 <time datetime="2026-12-31T00:00:00+08:00">2026/12/31 00:00</time> 起可使用</p>
+        <p class="voucher-hint" hidden>可先複製禮包碼，尚未開放兌換。</p>
+      </div>
+      <div class="voucher-action">
+        <code id="gift-value">henxin2027</code>
+        <button class="btn gold" type="button" data-copy="gift" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>複製禮包碼</button>
+      </div>
     </section>
 
     <section id="story" class="story wrap" aria-labelledby="tale">

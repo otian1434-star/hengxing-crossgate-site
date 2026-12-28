@@ -1,8 +1,10 @@
 (() => {
   const copy = {
+    gift: document.getElementById('gift-value').textContent,
     location: '法蘭城（236，84）跨年籌備官・星辰',
     link: document.querySelector('link[rel="canonical"]').href
   };
+  const confirmation = { gift: '已複製禮包碼', location: '已複製任務座標', link: '已複製活動連結' };
   const feedback = document.getElementById('feedback');
   let timer;
   for (const button of document.querySelectorAll('[data-copy]')) {
@@ -12,7 +14,7 @@
       const text = copy[key];
       try {
         await navigator.clipboard.writeText(text);
-        feedback.textContent = key === 'location' ? '已複製任務座標' : '已複製活動連結';
+        feedback.textContent = confirmation[key];
         clearTimeout(timer);
         timer = setTimeout(() => { feedback.textContent = ''; }, 2600);
       } catch {
@@ -21,10 +23,17 @@
     });
   }
   const end = Date.parse(document.querySelector('.dates time[datetime*="T"]').dateTime);
+  const opens = Date.parse(document.querySelector('#gift-code time').dateTime);
+  let statusTimer;
   function updateStatus() {
-    const remaining = end - Date.now();
-    if (remaining <= 0) document.querySelector('.ended').hidden = false;
-    else setTimeout(updateStatus, Math.min(remaining, 86400000));
+    clearTimeout(statusTimer);
+    const now = Date.now();
+    document.querySelector('.voucher-hint').hidden = now >= opens;
+    document.querySelector('.ended').hidden = now < end;
+    const next = now < opens ? opens : end;
+    if (now < next) statusTimer = setTimeout(updateStatus, Math.min(next - now, 86400000));
   }
+  document.addEventListener('visibilitychange', updateStatus);
+  window.addEventListener('pageshow', updateStatus);
   updateStatus();
 })();
