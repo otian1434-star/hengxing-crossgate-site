@@ -22,6 +22,36 @@
       }
     });
   }
+  // 僅在瀏覽器試算名額，不送出金額或建立訂單。
+  const amount = document.getElementById('amount');
+  const slots = document.getElementById('slots');
+  const defaultText = slots.textContent;
+  function estimate() {
+    const raw = amount.value.normalize('NFKC').trim();
+    const value = Number(raw.replaceAll(',', ''));
+    const valid = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw) && Number.isSafeInteger(value);
+    amount.setAttribute('aria-invalid', String(!!raw && !valid));
+    if (!raw) slots.textContent = defaultText;
+    else if (!valid) slots.textContent = '請輸入整數金額';
+    else if (value < 299) slots.textContent = '單筆未滿 299 元，尚無名額';
+    else slots.textContent = '可指定 ' + Math.floor(value / 299).toLocaleString('zh-TW') + ' 隻角色，各領 1 份';
+  }
+  amount.addEventListener('input', estimate);
+  estimate();
+  document.querySelector('.estimate').hidden = false;
+  const links = window.HENGXING_LINKS || {};
+  for (const a of document.querySelectorAll('[data-support]')) {
+    const key = a.dataset.support;
+    const host = key === 'sponsor' ? 'https://web-hosts.net' : 'https://lin.ee';
+    try {
+      const url = new URL(links[key]);
+      if (url.origin !== host || url.username || url.password) continue;
+      a.href = url.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    } catch { /* 缺少設定時，保留官網的贊助及客服入口。 */ }
+  }
+
   const end = Date.parse(document.querySelector('.dates time[datetime*="T"]').dateTime);
   const opens = Date.parse(document.querySelector('#gift-code time').dateTime);
   let statusTimer;

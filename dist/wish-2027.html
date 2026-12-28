@@ -20,8 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./wish-2027.css?v=c23c25e79a">
-  <script src="./wish-2027.js?v=90590086b1" defer></script>
+  <link rel="stylesheet" href="./wish-2027.css?v=e26ce25c56">
+  <script src="./site-config.js" defer></script>
+  <script src="./wish-2027.js?v=b964e7a9e9" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳至活動內容</a>
@@ -46,6 +47,7 @@
         <a class="gift-nav" href="#gift-code"><svg class="icon" aria-hidden="true"><use href="#gift"/></svg>禮包碼</a>
         <a href="#story">活動故事</a>
         <a href="#rewards">限定獎勵</a>
+        <a class="support-nav" href="#sponsor" aria-label="跨年贊助活動"><span>跨年</span>贊助</a>
       </nav>
       <a class="home" href="./index.html"><svg class="icon" aria-hidden="true"><use href="#back"/></svg>回官網</a>
     </div>
@@ -66,7 +68,7 @@
           <span class="to">至</span>
           <span><time datetime="2027-01-10T00:00:00+08:00">2027.01.10 <b>00:00</b></time></span>
         </div>
-        <p class="ended" hidden>本次活動已結束，謝謝你陪恆星魔力一起跨年。</p>
+        <p class="ended" hidden>跨年委託已結束，謝謝你陪恆星魔力一起跨年。</p>
         <div class="actions">
           <a class="btn gold" href="#info">活動資訊<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a class="btn outline" href="#rewards"><svg class="icon" aria-hidden="true"><use href="#gift"/></svg>限定獎勵</a>
@@ -96,7 +98,7 @@
           </div>
         </dl>
       </div>
-      <p class="deadline">臺灣時間 · <strong>1 月 10 日凌晨 00:00</strong> 截止</p>
+      <p class="deadline">跨年委託於 <strong>1 月 10 日凌晨 00:00</strong> 截止（臺灣時間）</p>
     </section>
 
     <section id="gift-code" class="voucher wrap" aria-labelledby="gift-heading">
@@ -144,6 +146,45 @@
           </ul>
         </div>
         <p class="surprise">你會得到什麼稱號，又會遇見哪些額外驚喜？留給你親自揭曉。</p>
+      </div>
+    </section>
+
+    <section id="sponsor" class="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <h2 id="support-title" class="ornate"><svg class="flourish" aria-hidden="true"><use href="#ornament"/></svg>跨年贊助活動<svg class="flourish" aria-hidden="true"><use href="#ornament"/></svg></h2>
+        <p class="period"><time datetime="2026-12-31">2026/12/31</time> 至 <time datetime="2027-01-10">2027/01/10</time></p>
+        <p class="support-lead"><span>單筆贊助每滿 <strong>299 元</strong>，</span><span>即可指定 <strong>1 隻角色</strong>領取額外獎勵。</span></p>
+        <p class="support-limit"><span>每隻角色在活動期間限領 1 份。</span><span>每份獎勵限由指定角色開啟並領取，</span><strong>贈品全數綁定</strong>。</p>
+
+        <div class="support-sheet">
+          <div class="support-prizes">
+            <h3>每份贈品</h3>
+            <ul>
+              <li><img src="./assets/wish-2027-pig.png" alt="" loading="lazy" width="48" height="44"><span>卡時（1 小時）</span><b>× 3</b></li>
+              <li><img src="./assets/wish-2027-box.png" alt="" loading="lazy" width="48" height="44"><span>每日幸運盲盒</span><b>× 3</b></li>
+            </ul>
+          </div>
+          <div class="support-split">
+            <h3>同一筆贊助，可以分給幾隻角色？</h3>
+            <p>名額按單筆金額計算，可請客服拆分發放，無須分次付款。</p>
+            <ul class="examples">
+              <li>單筆 <b>600 元</b><span aria-hidden="true">→</span>可指定 <strong>2 隻角色</strong>，各領 1 份</li>
+              <li>單筆 <b>1,500 元</b><span aria-hidden="true">→</span>可指定 <strong>5 隻角色</strong>，各領 1 份</li>
+            </ul>
+            <div class="estimate" hidden>
+              <label for="amount">試算單筆金額</label>
+              <div class="amount-box"><input id="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="輸入金額" aria-label="單筆贊助金額（元）"><span>元</span></div>
+              <output for="amount" id="slots" aria-live="polite">每滿 299 元可分配 1 個名額</output>
+            </div>
+          </div>
+        </div>
+
+        <p class="support-help"><span>若要分給多隻角色，請私訊 <strong>LINE 官方客服</strong>，</span><span>由 GM 協助拆分發放獎勵。</span></p>
+        <div class="actions">
+          <a class="btn gold" data-support="lineOfficial" href="./index.html#community">聯絡客服拆分獎勵 <span aria-hidden="true">↗</span></a>
+          <a class="btn outline" data-support="sponsor" href="./index.html#sponsor" aria-describedby="terms">前往贊助 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p id="terms"><span>贊助完全出於自願，比例為 1:1，</span><span>目前不支援信用卡付款。</span></p>
       </div>
     </section>
 
