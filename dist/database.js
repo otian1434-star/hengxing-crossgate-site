@@ -206,6 +206,7 @@
     } else if (item.category === '採集') {
       dialogContent.append(fieldList([['採集技能', entry.method], ['技能等級', entry.rank], ['本服採集點', entry.serverRecommended], ['本服替代點', entry.serverAlternative], ['本服道具名', entry.serverName], ['經典一般地點', entry.location], ['經典建議地點', entry.recommended], ['加工／補充', entry.extra]]));
     } else if (item.category === '技能') {
+      if (entry.learningGuide) dialogContent.append(createSkillRoute(item.title, entry.learningGuide));
       const link = create('a', 'db-guide-link', '查技能倍率、耗魔與各職階上限 →');
       link.href = './skills.html?skill=' + encodeURIComponent(item.title);
       dialogContent.append(link,fieldList([['技能類別', entry.category], ['經典名稱', entry.name !== item.title ? entry.name : ''], ['技能格數', entry.slots], ['學習價格', entry.serverOnly ? entry.cost.toLocaleString('en-US') + ' 魔幣' : entry.cost], ['本服一級基礎耗魔', entry.serverBaseFp], ['適用職業', entry.serverOnly ? entry.job : ''], [entry.serverOnly ? '技能學習' : '原版學習方式', entry.serverLocations?.join(' ／ ') || '未列出固定導師'], ['技能效果', entry.serverDescription || entry.description]]));

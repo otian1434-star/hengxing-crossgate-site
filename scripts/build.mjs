@@ -8,7 +8,7 @@ const output = path.join(root, 'dist');
 checkSkillPages(root);
 mkdirSync(output, { recursive: true });
 
-for (const file of ['index.html', 'wish-2027.html', 'wish-2027.css', 'wish-2027.js', 'skills.html', 'guide.html', 'life.html', 'life.css', 'life.js', 'features.html', 'atlas.html', 'jobs.html', 'job-change.html', 'job-change.css', 'job-change.js', 'database.html', 'quests.html', 'styles.css', 'guide.css', 'features.css', 'atlas.css', 'jobs.css', 'database.css', 'quests.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js', 'quests-data.js', 'quests.js']) {
+for (const file of ['index.html', 'wish-2027.html', 'wish-2027.css', 'wish-2027.js', 'skills.html', 'skill-route.js', 'skill-route.css', 'guide.html', 'life.html', 'life.css', 'life.js', 'features.html', 'atlas.html', 'jobs.html', 'job-change.html', 'job-change.css', 'job-change.js', 'database.html', 'quests.html', 'styles.css', 'guide.css', 'features.css', 'atlas.css', 'jobs.css', 'database.css', 'quests.css', 'site-config.js', 'script.js', 'jobs-data.js', 'jobs-guides.js', 'jobs-ranks.js', 'jobs.js', 'wiki-data.js', 'wiki.js', 'database-data.js', 'database.js', 'quests-data.js', 'quests.js']) {
   copyFileSync(path.join(root, file), path.join(output, file));
 }
 mkdirSync(path.join(output, 'assets'), { recursive: true });

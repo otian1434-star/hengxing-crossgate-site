@@ -1,0 +1,112 @@
+/* 技能圖鑑與資料室共用的學習路線 */
+.skill-route {
+  --route-ink: #204e47;
+  --route-line: #e0d4bd;
+  container-type: inline-size;
+  margin: 0 0 16px;
+  border: 1px solid #c5d8ce;
+  border-radius: 9px;
+  background: #fffdf7;
+  color: #3d342a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.db-dialog .skill-route { margin: 16px 0 4px }
+.skill-route summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  color: var(--route-ink);
+  background: #e6f3ed;
+  cursor: pointer;
+  list-style: none;
+}
+.skill-route summary::-webkit-details-marker { display: none }
+.skill-route summary:hover { background: #dcefe6 }
+.skill-route summary strong { display: block; font-size: 17px; line-height: 1.5 }
+.skill-route summary small { display: block; font-size: 13px; color: #42685e }
+.skill-route .route-toggle {
+  padding: 4px 13px;
+  color: white;
+  border-radius: 6px;
+  background: #09665d;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.skill-route .route-toggle::before { content: "展開 ⌄" }
+.skill-route[open] .route-toggle::before { content: "收合 ⌃" }
+.skill-route[open] summary { border-radius: 8px 8px 0 0 }
+.skill-route .route-body { padding: 0 20px 4px }
+.skill-route .route-jumps { display: flex; gap: 8px; flex-wrap: wrap; margin: 15px 0 0 }
+.skill-route button {
+  padding: 6px 14px;
+  border: 1px solid #c3d7cd;
+  border-radius: 6px;
+  background: #f3f9f5;
+  color: var(--route-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.skill-route button:hover { border-color: #09665d; background: #e5f2ec }
+.skill-route :focus-visible { outline: 2px solid #237669; outline-offset: 2px }
+.skill-route section { margin: 0; padding: 16px 0 }
+.skill-route section + section { border-top: 1px solid var(--route-line) }
+.skill-route h3 {
+  margin: 0 0 7px;
+  color: #6d481e;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  scroll-margin-top: 20px;
+}
+.skill-route ol { padding-left: 1.6em; margin: 0 }
+.skill-route li { padding-left: 5px; margin: 11px 0 0 }
+.skill-route li::marker { color: #85521f; font-weight: bold }
+.skill-route li b { color: var(--route-ink) }
+.skill-route p { margin: 0; line-height: 1.8; font-size: inherit; overflow-wrap: anywhere; text-spacing-trim: space-all }
+.skill-route p strong { font-weight: 700; color: #893e1e; white-space: nowrap }
+.skill-route .route-coord {
+  display: inline-block;
+  white-space: nowrap;
+  color: #19568b;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.skill-route .route-tip {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 3px solid #c3914b;
+  background: #fbf2df;
+  color: #593e25;
+}
+@container (min-width: 740px) {
+  .skill-route section {
+    display: grid;
+    grid-template-columns: 185px minmax(0,1fr);
+    column-gap: 20px;
+  }
+  .skill-route h3 { grid-column: 1; grid-row: 1; margin: 1px 0 0; align-self: start }
+  .skill-route section > :not(h3) { grid-column: 2 }
+  .skill-route h3 + ol > li:first-child { margin-top: 0 }
+}
+@container (max-width: 490px) {
+  .skill-route .route-body { padding: 0 12px 3px }
+  .skill-route summary { padding: 10px; gap: 6px }
+  .skill-route summary strong { font-size: 15px }
+  .skill-route summary small { font-size: 12px }
+  .skill-route .route-toggle { padding: 5px 8px; font-size: 13px }
+  .skill-route .route-jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px }
+  .skill-route button { padding: 7px 3px }
+  .skill-route li { padding-left: 0 }
+}
+@media print {
+  .skill-route .route-jumps, .skill-route .route-toggle { display: none }
+  .skill-route h3 { break-after: avoid }
+  .skill-route li, .skill-route p { break-inside: avoid }
+}
