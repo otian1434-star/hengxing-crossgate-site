@@ -56,9 +56,11 @@ export function playerSkills(html) {
   const blade = players.get('飛刃亂舞');
   const caps = { 盜賊:[4,6,8,10,10], 馴獸師:[2,4,5,5,5], 士兵:[2,4,5,5,5], 醫生:[2,3,4,4,4] };
   if (!blade?.blade || blade.weapons !== '小刀' || blade.price !== 5000 || blade.slot !== 1 ||
-      blade.locations[0] !== '頭目的房間（16, 11）飛刃導師' || Object.keys(blade.prof).length !== 4 ||
+      blade.locations[0] !== '頭目的房間（16, 15）飛刃導師' || Object.keys(blade.prof).length !== 4 ||
       Object.entries(caps).some(([job, ranks]) =>
         blade.prof[job] !== ranks.at(-1) || JSON.stringify(blade.ranks[job]) !== JSON.stringify(ranks)) ||
+      JSON.stringify(blade.targetRates) !== JSON.stringify({ 4:75, 5:72, 6:70 }) ||
+      !blade.desc.includes('每刀 70%，合計 420%') ||
       blade.rows.length !== 10 || blade.rows[9].name !== '狂刃風暴' ||
       blade.rows.some((r,i) => {
         const lv = i + 1;
@@ -66,7 +68,7 @@ export function playerSkills(html) {
           r.lo !== (lv === 1 ? 1 : Math.floor(lv / 2) + 1) || r.hi !== (lv === 1 ? 1 : Math.ceil(lv / 2) + 1) ||
           r.rate !== (lv === 1 ? 100 : lv % 2 ? 75 : 80);
       })) {
-    throw new Error('請核對飛刃亂舞的導師、學費、技能欄、職階上限、刀數、基礎倍率、命中、必殺與耗魔');
+    throw new Error('請核對飛刃亂舞的導師、學費、技能欄、職階上限、刀數、基礎與多目標倍率、命中、必殺與耗魔');
   }
   // 盜賊就職與飛刃學習的資料分開核對，避免帶入其他路線或把兩位導師對調。
   const sections = blade.learningGuide?.sections || [];
@@ -79,7 +81,7 @@ export function playerSkills(html) {
       coords(sections[2]) !== '176,105 406,407' || !sections[2].tip.includes('第 2 步') ||
       coords(rescue) !== '135,158 48,55 176,105 406,407 11,6 18,4 13,8' ||
       rescue.map(answers).join('/') !== '否否/否/是/否是' || !rescue[3][1].includes('不會自動轉職') ||
-      !sections[4].text.includes('飛刃導師（16,11）') || !sections[4].tip.includes('（16,10）的歐魯桑') ||
+      !sections[4].text.includes('站在（16,16），面向（16,15）手持小刀的飛刃導師') || !sections[4].tip.includes('（16,10）的歐魯桑') ||
       !sections[5].text.includes('第 4 步') || !sections[5].tip.includes('裘拜安')) {
     throw new Error('請核對飛刃亂舞的學習路線、座標、對話、導師與任務重接提示');
   }
