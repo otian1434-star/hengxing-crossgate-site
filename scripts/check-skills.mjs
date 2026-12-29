@@ -36,7 +36,7 @@ export function playerSkills(html) {
     players.set(card.name, card);
   }
   // Minimum coverage of the reviewed catalogue. New skills and hints may be added.
-  if (players.size < 129 || hints < 69) throw new Error('人物技能或學習提示缺漏，請核對圖鑑與交付資料');
+  if (players.size < 130 || hints < 69) throw new Error('人物技能或學習提示缺漏，請核對圖鑑與交付資料');
   const volley = players.get('亂射');
   if (!volley || !volley.desc.includes('首箭 45%、第 2 箭 30%、第 3 箭 15%，第 4 箭起每箭 5%') ||
       volley.rows.length !== 10 || volley.rows.some((row, i) =>
@@ -52,6 +52,21 @@ export function playerSkills(html) {
           row.effect !== targets + ' 隻' || row.detail !== '每隻 90% ・ 最高總倍率 ' + max * 90 + '%';
       })) {
     throw new Error('請核對追月的目標數、單體倍率、最高總倍率及耗魔');
+  }
+  const blade = players.get('飛刃亂舞');
+  const caps = { 盜賊:[4,6,8,10,10], 馴獸師:[2,4,5,5,5], 士兵:[2,4,5,5,5], 醫生:[2,3,4,4,4] };
+  if (!blade?.blade || blade.weapons !== '小刀' || blade.price !== 5000 || blade.slot !== 1 ||
+      blade.locations[0] !== '頭目的房間（16, 11）飛刃導師' || Object.keys(blade.prof).length !== 4 ||
+      Object.entries(caps).some(([job, ranks]) =>
+        blade.prof[job] !== ranks.at(-1) || JSON.stringify(blade.ranks[job]) !== JSON.stringify(ranks)) ||
+      blade.rows.length !== 10 || blade.rows[9].name !== '狂刃風暴' ||
+      blade.rows.some((r,i) => {
+        const lv = i + 1;
+        return r.lv !== lv || r.mp !== 5 * lv || r.hit !== -lv || r.crit !== 3 * Math.ceil(lv / 2) ||
+          r.lo !== (lv === 1 ? 1 : Math.floor(lv / 2) + 1) || r.hi !== (lv === 1 ? 1 : Math.ceil(lv / 2) + 1) ||
+          r.rate !== (lv === 1 ? 100 : lv % 2 ? 75 : 80);
+      })) {
+    throw new Error('請核對飛刃亂舞的導師、學費、技能欄、職階上限、刀數、基礎倍率、命中、必殺與耗魔');
   }
   const kill = players.get('暗殺');
   if (kill?.prof?.忍者 !== 10 || kill.prof.士兵 !== 4 || kill.rows.length !== 10 ||
@@ -84,7 +99,7 @@ export function checkSkillPages(dir) {
   for (const skill of database.classic.skills) {
     const card = players.get(skill.serverName);
     if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
-    if (['亂射', '暗殺', '追月'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
+    if (['亂射', '暗殺', '追月', '飛刃亂舞'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
     const expected = learningPath(card);
     if (skill.learn !== expected.join(' ／ ') || JSON.stringify(skill.serverLocations) !== JSON.stringify(expected)) {
       throw new Error(skill.serverName + ' 的資料室學習方式與圖鑑不一致，請重新建置');

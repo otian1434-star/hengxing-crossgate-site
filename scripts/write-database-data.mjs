@@ -9,6 +9,15 @@ const payload = { updatedAt: new Date().toISOString().slice(0, 10), classic: rea
 // Reuse the published server skill cards. Fail the build on an unmatched name.
 const skillHTML = readFileSync(path.join(root, 'skills.html'), 'utf8');
 const playerCards = playerSkills(skillHTML);
+// 本服新增的招式只維護在圖鑑，重新匯入經典資料時仍會保留。
+for (const card of playerCards.values()) {
+  if (!card.serverCategory) continue;
+  payload.classic.skills.push({
+    id:'skill-' + card.i, name:card.name, category:card.serverCategory, serverOnly:true,
+    job:Object.keys(card.prof).map(name => name === '醫生' ? '醫師' : name).join('、'),
+    firstRankMp:String(card.rows[0].mp), description:card.desc, keywords:[card.keywords, card.rows.at(-1).name].join(' ')
+  });
+}
 const guides = read('quest-guides.json');
 rejectRetired('資料室原始資料', payload);
 rejectRetired('quest-guides.json', guides);
