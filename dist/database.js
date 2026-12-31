@@ -11,7 +11,7 @@
   };
   const skillArt = { 戰鬥攻擊:'item-sword.gif', 戰鬥防禦:'item-equip-shield.gif', 戰鬥輔助:'item-potion.gif', 屬性攻擊魔法:'item-crystal.gif', 狀態變化魔法:'item-staff.gif', 戰鬥輔助魔法:'item-staff.gif', 特殊技能:'item-seal-card.gif', 生產製作:'item-axe.gif' };
   const jobArt = { 戰士戰鬥系:'item-sword.gif', 法術戰鬥系:'item-staff.gif', 寵物系:'item-pet-card.gif', 原料採集系:'item-atlas-ore.gif', 後援醫護系:'item-extra-bandage.gif', 裝備製造系:'item-copper-bar.gif' };
-  const questArt = quest => /就職|轉職|晉階|升階/.test(quest.name) ? 'item-sword.gif' : /寵物|改造|封印|捕捉/.test(quest.name) ? 'item-pet-card.gif' : quest.boss ? 'item-weapon-sword.gif' : quest.maze ? 'item-crystal.gif' : 'item-atlas-crystal.gif';
+  const questArt = quest => quest.cheeseWine ? 'item-atlas-food.gif' : /就職|轉職|晉階|升階/.test(quest.name) ? 'item-sword.gif' : /寵物|改造|封印|捕捉/.test(quest.name) ? 'item-pet-card.gif' : quest.boss ? 'item-weapon-sword.gif' : quest.maze ? 'item-crystal.gif' : 'item-atlas-crystal.gif';
   source.classic.recipes.forEach(recipe => add(recipe.category, recipe.type, recipe, recipe.name, recipe.image, `R${recipe.rank} · ${recipe.effect || recipe.kind}`, recipe.materials.map(material => material.name).join(' ')));
   source.materials.forEach(material => {
     const routes = material.acquisition;
@@ -23,7 +23,7 @@
   source.gathering.forEach(entry => add('採集', entry.method, entry, entry.name, entry.image, `${entry.method} · ${entry.serverRecommended || entry.serverAlternative || '經典參考 · ' + (entry.recommended || entry.location || '請看詳情')}`, [entry.location, entry.recommended, entry.serverRecommended, entry.serverAlternative, entry.serverName].join(' ')));
   source.classic.skills.forEach(skill => add('技能', skill.category, skill, skill.serverName || skill.name, `assets/${skill.id === 'skill-blade-dance' ? 'item-knife.gif' : skillArt[skill.category] || 'item-crystal.gif'}`, `${skill.category} · ${skill.serverDescription || skill.description}`, [skill.name, skill.serverLocations, skill.description, skill.keywords].join(' ')));
   source.pets.forEach(pet => add('寵物', pet.group, pet, pet.name, pet.sprite || 'assets/pet-unknown.svg', `經典參考 · ${pet.element || '屬性待查'} · 成長檔 ${pet.growth || '待查'}`, [pet.flags, pet.location, pet.notes, pet.startingSkills].join(' ')));
-  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${serverQuestStatus(quest) || '經典待核'} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward].join(' ')));
+  source.quests.forEach(quest => add('任務', quest.region, quest, quest.name, `assets/${questArt(quest)}`, `${serverQuestStatus(quest) || '經典待核'} · ${quest.summary || '查看條件與獎賞'}`, [quest.requirement, quest.start, quest.reward, ...(quest.aliases || []), ...(quest.route || [])].join(' ')));
   source.maps.forEach(map => add('地圖', map.region, map, map.name, map.image || '', `${map.region} · ${map.summary || '查看地圖與抵達資訊'}`, map.route));
   const dropIcons = { '魔石':'item-magic-stone.gif', '綠頭盔':'item-green-helmet.gif', '紅頭盔':'item-red-helmet.gif', '怪物圖鑑卡':'item-goblin-card.gif', '艾裡克的大劍／樹苗':'item-eric-sword.gif', '神聖油':'item-holy-oil.gif' };
   (window.HENGXING_WIKI?.drops || []).forEach(drop => add('掉落', drop.target, drop, drop.name, `assets/${dropIcons[drop.name] || 'item-atlas-crystal.gif'}`, `${drop.target} · ${drop.where}`, drop.use));
@@ -217,7 +217,8 @@
       dialogContent.append(block);
     } else if (item.category === '任務') {
       dialogContent.append(create('p', 'db-quest-summary', entry.summary || '此任務的簡介待補。'));
-      dialogContent.append(fieldList([['本服核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects], ['經典地區', entry.region], ['經典起始地點', entry.start], ['經典必要條件', entry.requirement], ['經典建議等級', entry.suggestedLevel], ['經典任務獎賞', entry.reward], ['經典時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
+      if (entry.cheeseWine) dialogContent.append(createCheeseGuide(entry.route));
+      else dialogContent.append(fieldList([['本服核對範圍', entry.serverEvidence], ['已核互動物件／結案人', entry.serverObjects], ['經典地區', entry.region], ['經典起始地點', entry.start], ['經典必要條件', entry.requirement], ['經典建議等級', entry.suggestedLevel], ['經典任務獎賞', entry.reward], ['經典時間限制', entry.timeLimit], ['頭目戰', entry.boss ? '有' : '無'], ['迷宮', entry.maze ? '有' : '無']]));
       const questLink = create('a', 'db-guide-link', '閱讀本站任務路線 →');
       questLink.href = `./quests.html#${entry.id}`;
       dialogContent.append(questLink);

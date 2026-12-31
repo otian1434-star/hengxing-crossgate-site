@@ -88,6 +88,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // Both directories use the same server evidence and profession names.
 function serverQuestStatus(entry) {
+  if (entry.serverStatus) return entry.serverStatus;
   const evidence = entry.serverEvidence || '';
   if (evidence.includes('已核對部分互動')) return '本服有互動點';
   if (evidence.includes('結案人')) return '本服有結案紀錄';

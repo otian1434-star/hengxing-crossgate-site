@@ -111,7 +111,12 @@ function showGuide(name, scroll = true) {
     const specialThird = index === 2 && ['偵探','仙人'].includes(name);
     const fourthItem = index === 3 ? window.HENGXING_FOURTH_ITEMS?.[name] : null;
     content.append(element('p', 'job-rank-mission', `任務｜${specialThird ? '魔法大學接字遊戲' : stage.mission}`), element('p', 'job-rank-gate', `先確認｜${stage.gate}${fourthItem ? `；此職業需準備：${fourthItem}` : ''}`));
-    if (specialThird) {
+    if (stage.cheeseWine) {
+      content.append(createCheeseGuide(stage.steps));
+      const link = element('a', 'cheese-link', '開啟起司與美酒任務手冊 →');
+      link.href = './quests.html#quest-109';
+      content.append(link);
+    } else if (specialThird) {
       content.append(stepList([
         '到魔法大學 2 樓教師室找考試官，領取考試用紙條。',
         '依紙條提示，在校內調查名稱能接續前一項末字的物品與人物；每答對一項紙條便會更新。',

@@ -4,7 +4,7 @@
   const guides = new Map(payload.guides.map(guide => [guide.id, guide]));
   const typeFor = quest => {
     const text = `${quest.name} ${quest.summary}`;
-    if (/就職|轉職|晉階|升階/.test(text)) return '職業';
+    if (quest.cheeseWine || /就職|轉職|晉階|升階/.test(text)) return '職業';
     if (/主線|開啟者|勳章|龍之沙漏|輪迴/.test(text)) return '主線／系列';
     if (/寵物|改造|封印|捕捉/.test(text)) return '寵物';
     if (/技能|學習|魔法/.test(text)) return '技能';
@@ -14,7 +14,7 @@
   const typeArt = { '職業':'item-sword.gif', '主線／系列':'item-crystal.gif', '寵物':'item-pet-card.gif', '技能':'item-staff.gif', '活動／兌換':'item-atlas-ring.gif', '地區／支線':'item-atlas-crystal.gif' };
   const entries = payload.quests.map(quest => {
     const guide = guides.get(quest.id) || { route: [] };
-    return { ...quest, guide, type: typeFor(quest), search: [quest.name, quest.region, quest.requirement, quest.summary, quest.start, quest.reward, quest.serverEvidence, quest.serverObjects, ...guide.route].join(' ').toLowerCase() };
+    return { ...quest, guide, type: typeFor(quest), search: [quest.name, ...(quest.aliases || []), quest.region, quest.requirement, quest.summary, quest.start, quest.reward, quest.serverEvidence, quest.serverObjects, ...guide.route].join(' ').toLowerCase() };
   });
   const $ = id => document.getElementById(id);
   const query = $('quest-query');
@@ -53,7 +53,7 @@
     top.append(art);
     button.append(top, node('strong', '', entry.name), node('span', 'quest-card-summary', entry.summary || '查看起點、條件與獎賞'));
     const foot = node('span', 'quest-card-foot');
-    foot.append(node('span', '', entry.suggestedLevel && !/^[-—╳]+$/.test(entry.suggestedLevel) ? entry.suggestedLevel : '等級未標示'), node('span', '', '閱讀任務 →'));
+    foot.append(node('span', '', entry.cheeseWine ? '最快 20 分鐘' : entry.suggestedLevel && !/^[-—╳]+$/.test(entry.suggestedLevel) ? entry.suggestedLevel : '等級未標示'), node('span', '', '閱讀任務 →'));
     button.append(foot);
     button.addEventListener('click', () => open(entry, true));
     return button;
@@ -84,11 +84,27 @@
   function open(entry, setHash) {
     detail.replaceChildren();
     const top = node('div', 'quest-detail-top');
-    top.append(node('p', 'eyebrow', `${entry.region} · ${entry.type}`));
+    top.append(node('p', 'eyebrow', entry.region + ' · ' + (entry.cheeseWine ? '生產系二轉' : entry.type)));
     const title = node('h2', '', entry.name);
     title.id = 'quest-dialog-title';
     top.append(title, node('p', 'quest-detail-summary', entry.summary || '經典版任務資料'));
     detail.append(top);
+    if (entry.cheeseWine) {
+      detail.append(createCheeseGuide(entry.guide.route));
+      const jobs = node('a', 'quest-job-link', '查看各職業升階條件 →');
+      jobs.href = './jobs.html';
+      detail.append(jobs);
+    } else {
+      appendClassicQuest(entry);
+    }
+    if (setHash) {
+      try { history.replaceState(null, '', '#' + entry.id); }
+      catch { location.hash = entry.id; }
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function appendClassicQuest(entry) {
     if (!serverQuestStatus(entry)) detail.append(node('p','quest-route-note','經典版參考。本服尚未核對這條路線，請先確認任務是否開放。'));
     if (entry.guide.serverNote) detail.append(node('p', 'quest-route-note', entry.guide.serverNote));
     const fields = node('dl', 'quest-fields');
@@ -128,12 +144,6 @@
       job.href = jobGuideURL(entry.name);
       detail.append(job);
     }
-    if (setHash) {
-      try { history.replaceState(null, '', `#${entry.id}`); }
-      catch { location.hash = entry.id; }
-    }
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
   }
   classic.addEventListener('change', update);
   query.addEventListener('input', update);

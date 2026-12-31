@@ -21,6 +21,13 @@ for (const card of playerCards.values()) {
 const guides = read('quest-guides.json');
 rejectRetired('資料室原始資料', payload);
 rejectRetired('quest-guides.json', guides);
+// 讓資料室也能依四個步驟的地名、人物與座標搜尋生產系二轉。
+const cheese = payload.quests.find(q => q.id === 'quest-109');
+const guide = guides.find(q => q.id === 'quest-109');
+if (!cheese?.cheeseWine || !guide || guide.route.length !== 4) {
+  throw new Error('請確認起司與美酒的本服資料未被經典路線覆蓋');
+}
+cheese.route = guide.route;
 const aliases = {
   武器修理:'修理武器', 防具修理:'修理防具', 偷竊:'竊盜', 戰慄襲心:'戰栗襲心',
   造帽子:'製帽子', 造長袍:'製長袍', 造鞋子:'製鞋', 造靴子:'製長靴', 造鎧甲:'造鎧',

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172d55">
-  <meta name="description" content="恆星魔力任務手冊：搜尋 332 筆經典版魔力寶貝任務，查看起點、條件、等級、獎賞與路線關鍵點。">
+  <meta name="description" content="恆星魔力任務手冊：搜尋 332 筆魔力寶貝任務，查看起點、條件、等級、獎賞與路線關鍵點。">
   <title>任務手冊｜恆星魔力</title>
   <link rel="icon" type="image/png" href="./assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,22 +12,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=575dcc35dc">
   <link rel="stylesheet" href="./quests.css">
+  <link rel="stylesheet" href="./cheese-wine.css?v=f8a58fb918">
 </head>
 <body>
   <a class="skip" href="#quest-search">跳至任務查詢</a>
   <header class="header quest-header"><a class="brand" href="./index.html" aria-label="恆星魔力，回到首頁"><img src="./assets/logo.png" alt="恆星魔力"></a><button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主要導覽"><a href="./index.html">首頁</a><a href="./guide.html">新手導覽</a><a href="./jobs.html">全職業介紹</a><a href="./atlas.html">遊戲百科</a><a href="./database.html">法蘭資料室</a><a href="./quests.html" aria-current="page">任務手冊</a></nav><a class="header-cta" href="#quest-search">查任務 <span aria-hidden="true">⌕</span></a></header>
   <main>
-    <section class="quest-hero"><div class="wrap quest-hero-inner"><p class="eyebrow light">HENGXING · QUEST ARCHIVE</p><h1>下一段冒險，<br><em>從這裡找路。</em></h1><p>先找本服有紀錄的任務，再查看起點、條件與經典路線。</p><div class="quest-hero-actions"><a class="button button-gold" href="#quest-search">搜尋任務</a><span><strong id="quest-total">189</strong> 筆有本服紀錄</span></div></div></section>
-    <section class="quest-note"><div class="wrap"><strong>任務資料核對說明</strong><p>預設列出 185 筆有互動點與 4 筆有結案紀錄的任務。這些紀錄只涵蓋部分步驟，完整路線、獎賞與開放條件仍需在遊戲內確認。勾選下方選項，可另查 143 筆待核對的經典任務。</p></div></section>
+    <section class="quest-hero"><div class="wrap quest-hero-inner"><p class="eyebrow light">HENGXING · QUEST ARCHIVE</p><h1>下一段冒險，<br><em>從這裡找路。</em></h1><p>先找本服有紀錄的任務，再查看起點、條件與經典路線。</p><div class="quest-hero-actions"><a class="button button-gold" href="#quest-search">搜尋任務</a><span><strong id="quest-total">190</strong> 筆本服任務資料</span></div></div></section>
+    <section class="quest-note"><div class="wrap"><strong>任務資料核對說明</strong><p>生產系二轉「<a href="#quest-109">起司與美酒</a>」已更新，最快 20 分鐘可交件。另有 185 筆互動或追蹤紀錄及 4 筆結案紀錄，部分步驟仍需在遊戲內確認。勾選下方選項可再查 142 筆經典任務。</p></div></section>
     <section class="quest-shell wrap" id="quest-search" aria-labelledby="quest-heading"><div class="quest-intro"><div><p class="eyebrow">QUEST DIRECTORY</p><h2 id="quest-heading">任務查詢</h2></div><p>可搜尋任務名稱、起點、道具或獎賞；也能按地區與玩法縮小範圍。</p></div>
       <div class="quest-toolbar"><label>搜尋任務<input id="quest-query" type="search" placeholder="例如：樹精長老、劍士、黑之記憶" autocomplete="off"></label><label>地區<select id="quest-region"><option value="">全部地區</option></select></label><label>玩法<select id="quest-type"><option value="">全部玩法</option></select></label></div>
       <label class="quest-scope"><input type="checkbox" id="quest-classic"> 同時顯示尚未核對的經典任務</label>
       <div class="quest-results-head"><p id="quest-status" role="status" aria-live="polite"></p><button type="button" id="quest-reset">清除篩選</button></div><div class="quest-grid" id="quest-results"></div><div class="quest-empty" id="quest-empty" hidden>找不到符合的任務，試試較短的關鍵字。</div><div class="quest-more"><button type="button" id="quest-more" hidden>載入更多任務</button></div>
     </section>
-    <section class="quest-about"><div class="wrap"><h2>任務手冊說明</h2><p>目前收錄 <strong>332 筆</strong>經典任務，涵蓋法蘭王國、亞諾曼王國、蘇國、艾爾巴尼亞王國、神聖大陸、天界之域、蘭國與逆星。每筆都列出起始地點、條件、建議等級、獎賞及路線關鍵點。部分任務有不同分支或版本差異；本站會持續依恆星魔力的實際內容修訂。</p><p>互動點與結案紀錄來自 2026-12-04 的資料比對。是否開放及實際獎賞，以恆星魔力遊戲內與本站公告為準。</p></div></section>
+    <section class="quest-about"><div class="wrap"><h2>任務手冊說明</h2><p>目前收錄 <strong>332 筆</strong>任務，涵蓋法蘭王國、亞諾曼王國、蘇國、艾爾巴尼亞王國、神聖大陸、天界之域、蘭國與逆星。每筆都列出起始地點、條件、建議等級、獎賞及路線關鍵點。部分任務有不同分支或版本差異；本站會持續依恆星魔力的實際內容修訂。</p><p>互動點與結案紀錄來自 2026-12-04 的資料比對。是否開放及實際獎賞，以恆星魔力遊戲內與本站公告為準。</p></div></section>
   </main>
   <dialog id="quest-dialog" class="quest-dialog" aria-labelledby="quest-dialog-title"><button id="quest-close" class="quest-close" type="button" aria-label="關閉任務詳細資料">×</button><div id="quest-detail"></div></dialog>
   <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="./index.html"><img src="./assets/logo.png" alt="恆星魔力"></a><p>與夥伴一起，讓冒險發光。</p><a href="./database.html">法蘭資料室</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> 恆星魔力</span><span>經典資料僅供參考，實際設定以恆星遊戲內為準。</span></div></footer>
-  <script src="./script.js?v=2a44524b26" defer></script><script src="./quests-data.js?v=cd114abffb" defer></script><script src="./quests.js?v=69f75faaf8" defer></script>
+  <script src="./cheese-wine.js?v=e2371e54c1" defer></script>
+  <script src="./script.js?v=b75cbc5d6e" defer></script><script src="./quests-data.js?v=70a0b1b574" defer></script><script src="./quests.js?v=779214ba02" defer></script>
 </body>
 </html>
