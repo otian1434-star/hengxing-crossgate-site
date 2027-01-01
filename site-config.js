@@ -3,7 +3,9 @@ window.HENGXING_LINKS = {
   sponsor: 'https://web-hosts.net/%E6%81%86%E6%98%9F%E9%AD%94%E5%8A%9B.html',
   lineOfficial: 'https://lin.ee/UrhHHMC',
   lineCommunity: 'https://line.me/ti/g2/Rg5MKdm4tx6eAiYRTd0vbagkFPIq6hXHq5epjw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default',
-  discord: 'https://discord.gg/eTRmebFXZ'
+  discord: 'https://discord.gg/kCXCCZbRk',
+  discordExpiresAt: '2027-01-09T16:55:35+08:00',
+  discordFallback: 'https://discord.gg/e6C3UqK8Rh'
 };
 
 // 正式遊戲版號與平台內部建置號分開。

@@ -38,8 +38,7 @@ function startSlides() {
 dots.forEach((dot, i) => dot.addEventListener('click', () => { clearInterval(timer); showSlide(i); startSlides(); }));
 startSlides();
 const socialLinks = window.HENGXING_LINKS || {};
-document.querySelectorAll('[data-social]').forEach(link => {
-  const url = socialLinks[link.dataset.social];
+function setSocialLink(link, url) {
   if (!url) return;
   try {
     const parsed = new URL(url);
@@ -52,7 +51,28 @@ document.querySelectorAll('[data-social]').forEach(link => {
     const status = link.querySelector('.social-state');
     if (status) status.textContent = link.dataset.social === 'lineOfficial' ? '加入官方好友' : link.dataset.social === 'lineCommunity' ? '加入玩家社群' : '前往社群';
   } catch { /* An incomplete URL stays unavailable. */ }
+}
+
+document.querySelectorAll('[data-social]').forEach(link => {
+  setSocialLink(link, socialLinks[link.dataset.social]);
 });
+
+// 首頁與特色頁共用邀請。跨過有效期的分頁或從瀏覽器快取返回時也要更新。
+const discordLinks = document.querySelectorAll('[data-social="discord"]');
+const inviteEnd = Date.parse(socialLinks.discordExpiresAt);
+if (discordLinks.length && Number.isFinite(inviteEnd) && socialLinks.discordFallback) {
+  let expiryTimer;
+  function syncInvite() {
+    clearTimeout(expiryTimer);
+    const remaining = inviteEnd - Date.now();
+    const href = remaining > 0 ? socialLinks.discord : socialLinks.discordFallback;
+    discordLinks.forEach(a => setSocialLink(a, href));
+    if (remaining > 0) expiryTimer = setTimeout(syncInvite, Math.min(remaining, 86400000));
+  }
+  syncInvite();
+  window.addEventListener('pageshow', syncInvite);
+  document.addEventListener('visibilitychange', syncInvite);
+}
 if (window.HENGXING_VERSION) {
   document.querySelectorAll('[data-game-version]').forEach(el => {
     el.textContent = window.HENGXING_VERSION;
