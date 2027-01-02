@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { learningPath, playerSkills, rejectRetired } from './check-skills.mjs';
+import { learningPath, playerSkills, rejectRetired, skillDescription } from './check-skills.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => JSON.parse(readFileSync(path.join(root, 'data', name), 'utf8'));
@@ -40,7 +40,7 @@ for (const skill of payload.classic.skills) {
   const locations = learningPath(card);
   playerCards.delete(name);
   Object.assign(skill, { serverName:name, learn:locations.join(' ／ '), serverLocations:locations, serverBaseFp:card.rows[0].mp,
-    slots:card.slot, cost:card.price, serverDescription:card.desc, learningGuide:card.learningGuide });
+    slots:card.slot, cost:card.price, serverDescription:skillDescription(card), learningGuide:card.learningGuide });
 }
 if (playerCards.size) throw new Error('資料室缺少技能 ' + [...playerCards.keys()].join('、'));
 const publicPayload = JSON.parse(JSON.stringify(payload, (key, value) => key === 'source' ? undefined : value));

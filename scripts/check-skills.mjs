@@ -14,6 +14,15 @@ export function rejectRetired(label, value) {
 
 export const learningPath = card => card.route ? [card.route, ...card.locations] : card.locations;
 
+// 與圖鑑共用氣功彈的數值，資料室也能直接查到每顆和合計倍率。
+export function skillDescription(card) {
+  if (!card.orbRates) return card.desc;
+  const [base] = card.orbRates;
+  const rates = card.orbRates.slice(3).map((rate, i) =>
+    (i + 4) + ' 隻每顆約 ' + rate + '%（合計約 ' + (i + 4) * rate + '%）');
+  return card.desc + '攻擊 1～3 隻時每顆約 ' + base + '%（合計約 ' + base + '～' + 3 * base + '%），' + rates.join('，') + '。';
+}
+
 export function playerSkills(html) {
   rejectRetired('skills.html', html);
   const { cards } = JSON.parse(html.split('<script id="skill-data" type="application/json">')[1].split('</script>')[0]);
@@ -42,6 +51,18 @@ export function playerSkills(html) {
       volley.rows.length !== 10 || volley.rows.some((row, i) =>
         row.effect !== (i + 3) + ' 箭' || !row.detail.includes('同一目標約 ' + (90 + i * 5) + '%'))) {
     throw new Error('亂射箭數或同一目標倍率不符，請核對本服設定');
+  }
+  const orb = players.get('氣功彈');
+  const counts = [[1,1],[1,2],[2,2],[2,3],[3,3],[3,4],[3,5],[4,5],[4,6],[5,7]];
+  if (JSON.stringify(orb?.orbRates) !== JSON.stringify([125,125,125,118,110,104,100]) ||
+      orb.rows.length !== counts.length || orb.rows.at(-1).name !== '活殺氣功彈' ||
+      !['5～7 顆', '敵人數量', '不會重複命中', '可觸發必殺'].every(s => orb.desc.includes(s)) ||
+      orb.rows.some((row, i) => {
+        const [lo, hi] = counts[i];
+        return row.lv !== i + 1 || row.lo !== lo || row.val !== hi ||
+          row.effect !== (lo === hi ? String(lo) : lo + '～' + hi) + ' 顆';
+      })) {
+    throw new Error('請核對氣功彈各級顆數、目標數限制、每顆倍率和必殺說明');
   }
   const moon = players.get('追月');
   if (moon?.perTarget !== 90 || moon.rows.length !== 10 || moon.rows[9].name !== '鴻雁追月' ||
@@ -116,7 +137,7 @@ export function checkSkillPages(dir) {
   for (const skill of database.classic.skills) {
     const card = players.get(skill.serverName);
     if (!card) throw new Error('資料室技能重複或無對應圖鑑 ' + skill.name);
-    if (['亂射', '暗殺', '追月', '飛刃亂舞'].includes(card.name) && skill.serverDescription !== card.desc) throw new Error('資料室技能說明未同步 ' + card.name);
+    if (['氣功彈', '亂射', '暗殺', '追月', '飛刃亂舞'].includes(card.name) && skill.serverDescription !== skillDescription(card)) throw new Error('資料室技能說明未同步 ' + card.name);
     if (JSON.stringify(skill.learningGuide) !== JSON.stringify(card.learningGuide)) {
       throw new Error(skill.serverName + ' 的玩家學習路線與圖鑑不一致，請重新建置');
     }
